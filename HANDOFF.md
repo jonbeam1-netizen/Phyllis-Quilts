@@ -14,7 +14,7 @@
 New pictures (`new pics`, 2026-12-29), all to be redrawn for the site. Jon said go on 2026-12-29. None of them is on the site already.
 
 4. `20160523_211323`: 5 x 5 blocks, each a four-patch standing on its point; peach and blue blocks outside, grey, red and navy inside, tan centre and tan binding. Jon: one of her first quilts, from when she was younger. The fabrics are hard to see; try my best and make it look good.
-5. `20160512_213951`: squares on point in rings around a small plaid centre (striped, navy, cream, blues, green plaid, aqua, navy, tan plaid), blue edge triangles, dark blue binding. Jon: same as 4, one of her first. The photo is blurry and cuts off part of the quilt.
+5. `20160512_213951`: squares on point in rings around a small plaid centre (striped, navy, cream, blues, green plaid, aqua, navy, tan plaid), blue edge triangles, dark blue binding. Jon: same as 4, one of her first. The photo is blurry and cuts off part of the quilt. Jon sent four sharp close-ups of its fabrics (`new pics/quilt5-close-1..4.jpg`): redraw the fabrics from those. Jon: the backing of this one is just plain dark blue, no print.
 6. `20231004_203135`: 3 x 4 turquoise and red stars on black, red strips, yellow swirl border. Edges not bound yet in the photo.
 7. `20240415_162633`: twisting ribbons in plum, grey and green-purple on black. An unfinished top in the photo, zigzag at the bottom edge. Jon: probably not done yet in this picture; finish it and make it look good. (So: straight edges, quilting and a binding, which are my choice.)
 8. `20260830_180208`: bright kites and small squares on blue dots, lime binding.
