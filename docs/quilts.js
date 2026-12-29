@@ -13,7 +13,7 @@ export default [
   "name": "Rose Garden",
   "w": 2034,
   "h": 1741,
-  "inch": 92,
+  "inch": 82,
   "bind": "#4a2250"
  },
  {
@@ -30,7 +30,7 @@ export default [
   "name": "Snail Trail Stars",
   "w": 1492,
   "h": 2038,
-  "inch": 86,
+  "inch": 66,
   "strip": "e06.jpg",
   "once": 1
  },
@@ -39,7 +39,7 @@ export default [
   "name": "Little Cowboy",
   "w": 2048,
   "h": 2048,
-  "inch": 60,
+  "inch": 48,
   "bind": "#18181c"
  },
  {
@@ -47,7 +47,7 @@ export default [
   "name": "Red and Aqua Stars",
   "w": 2036,
   "h": 2036,
-  "inch": 92,
+  "inch": 74,
   "bind": "#f4c4ba"
  },
  {
@@ -63,7 +63,7 @@ export default [
   "name": "Blue and Green Diamonds",
   "w": 1738,
   "h": 2036,
-  "inch": 88,
+  "inch": 70,
   "bind": "#c4dae8"
  },
  {
@@ -79,7 +79,7 @@ export default [
   "name": "Cowboy Boot",
   "w": 1682,
   "h": 2048,
-  "inch": 92,
+  "inch": 78,
   "strip": "e13.jpg",
   "each": 0.41
  },
@@ -96,7 +96,7 @@ export default [
   "name": "Autumn Blocks",
   "w": 1745,
   "h": 2034,
-  "inch": 94,
+  "inch": 72,
   "bind": "#ece4ce"
  },
  {
@@ -104,7 +104,7 @@ export default [
   "name": "Raspberry",
   "w": 1569,
   "h": 2034,
-  "inch": 96,
+  "inch": 78,
   "bind": "#faccd8"
  },
  {
@@ -112,7 +112,7 @@ export default [
   "name": "Blue and Orange Stars",
   "w": 2034,
   "h": 2034,
-  "inch": 92,
+  "inch": 78,
   "bind": "#5c88d6"
  },
  {
@@ -120,7 +120,7 @@ export default [
   "name": "Black and White Steps",
   "w": 1622,
   "h": 2030,
-  "inch": 108,
+  "inch": 80,
   "strip": "e00.jpg",
   "each": 0.36
  },
@@ -131,6 +131,42 @@ export default [
   "h": 2046,
   "inch": 70,
   "bind": "#70225c"
+ },
+ {
+  "id": "16",
+  "name": "Four Patch Diamonds",
+  "w": 2004,
+  "h": 2004,
+  "inch": 62.6,
+  "strip": "e16.jpg",
+  "each": 0.512
+ },
+ {
+  "id": "17",
+  "name": "Blue Around the World",
+  "w": 2023,
+  "h": 2023,
+  "inch": 84.33149339882605,
+  "strip": "e17.jpg",
+  "each": 0.512
+ },
+ {
+  "id": "18",
+  "name": "Twisting Ribbons",
+  "w": 1560,
+  "h": 2048,
+  "inch": 99.85,
+  "strip": "e18.jpg",
+  "each": 0.512
+ },
+ {
+  "id": "19",
+  "name": "Christmas Stars",
+  "w": 1575,
+  "h": 2010,
+  "inch": 69,
+  "strip": "e19.jpg",
+  "each": 0.512
  },
  {
   "id": "20",
@@ -145,7 +181,7 @@ export default [
   "name": "Kites and Dots",
   "w": 1526,
   "h": 2000,
-  "inch": 78,
+  "inch": 67,
   "strip": "e21.jpg",
   "each": 0.51
  },
@@ -154,7 +190,7 @@ export default [
   "name": "Peach Roses",
   "w": 1715,
   "h": 2000,
-  "inch": 80,
+  "inch": 73,
   "strip": "e22.jpg",
   "each": 0.51
  },
@@ -163,9 +199,9 @@ export default [
   "name": "Peppermint Trees",
   "w": 1674,
   "h": 2000,
-  "inch": 73,
+  "inch": 66,
   "strip": "e23.jpg",
-  "each": 0.168
+  "each": 0.152
  },
  {
   "id": "25",
@@ -181,7 +217,7 @@ export default [
   "name": "Blue and Lime Sampler",
   "w": 1576,
   "h": 2000,
-  "inch": 66,
+  "inch": 76,
   "strip": "e26.jpg",
   "each": 0.34600000000000003
  }
