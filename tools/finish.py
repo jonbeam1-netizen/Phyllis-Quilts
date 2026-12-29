@@ -6,6 +6,9 @@ from PIL import Image,ImageFilter
 from quilts import Q
 from flatten import build,ROOT
 LONG=2048
+COW=dict(white=[(500,330),(330,520),(560,350),(500,690)],blue=[(555,225),(340,665),(695,385)],navy=[(610,285),(160,280),(300,600)],red=[(640,310),(550,130),(340,745)],
+ gold=[(565,265),(420,710),(260,370),(180,740)],green=[(650,340),(130,440),(130,130)],olive=[(265,165),(265,430),(240,650)],sage=[(245,580),(245,830)],black=[(82,400),(460,900)],
+ hat=[(450,430)],maroon=[(355,235),(530,770)],brown=[(600,440)],vest=[(470,495)],cactus=[(610,595)])   # sunlit spots of each fabric in the Little Cowboy photo
 def arr(q,long=LONG,m=0): im,k,mm=build(q,long,m); return np.asarray(im,float),k,mm
 def even(a,s=.5,r=.16):
     L=a.mean(2);im=Image.fromarray(L.astype('float32'),'F');h,w=L.shape;f=64/max(h,w)
@@ -49,8 +52,10 @@ def make(n):
     elif n==9:
         a,k,_=arr(q);r=int(1.1*k);a=even(a[r:],.85,.07);a=np.concatenate([a[-r:][::-1],a]);a=levels(a,mix=.3,sat=.95);a=a[5:-5,8:-8]
     elif n==10:
-        a,k,_=arr(q);a=even(a,.35);c=lambda v:int(v*k);f=a[:,::-1]
-        a[:c(.6),:c(1.22)]=f[:c(.6),:c(1.22)];a[:c(1.72),:c(.58)]=f[:c(1.72),:c(.58)];a[:c(1.2),:c(.76)]=f[:c(1.2),:c(.76)];a=levels(a,mix=.8);a=a[9:-9,9:-9]
+        import shade;a,k,_=arr(q);y,x=np.mgrid[:a.shape[0],:a.shape[1]]*1000/a.shape[0];bad=(x<150)&(y<90)|(x<78)&(y<180)
+        a=shade.relight(a,COW,bad)[0];c=lambda v:int(v*a.shape[0]/1000);f=a[:,::-1].copy()   # top-left corner is folded away in the photo: use the top-right one
+        t=rs(f[c(78):c(173),:c(104)],c(95),c(180)-c(80));a[c(80):c(180),:c(95)]=t;t=rs(f[:c(103),:c(155)],c(150),c(105));a[:c(105),:c(150)]=t
+        a=levels(a,mix=.6);a=a[9:-9,9:-9]
     elif n==13:
         a,k,_=arr(q);a=even(a,.4);c=lambda v:int(v*k)
         bl=a[c(7.54):c(8.48),c(.49):c(1.42)];br=a[c(7.54):c(8.48),c(5.81):c(6.7)]

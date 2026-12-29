@@ -1,8 +1,8 @@
 # Phyllis Quilts: hand-off
 
 **Status**
-- Version: 3 (2026-12-28), live at https://jonbeam1-netizen.github.io/Phyllis-Quilts/
-- Last change: round corners on the Wedding Ring; new hanger (walnut pole, brass rings and clips, rope); four bed-size quilts redrawn from scratch; true sizes
+- Version: 4 (2026-12-28), live at https://jonbeam1-netizen.github.io/Phyllis-Quilts/
+- Last change: sun and shade taken out of Little Cowboy; round corners on the Wedding Ring; new hanger (walnut pole, brass rings and clips, rope)
 - Next: whatever is open below
 - Waiting on Jon: real sizes, real names, a shorter link (yes or no)
 
@@ -20,4 +20,6 @@
 - Original photos are never published (house, people). Only `docs` pictures are, without hidden photo data.
 
 **How it is made**
+When a picture changes, raise the `?v=` numbers in `docs/app.js` and `docs/index.html`, or phones keep the old one. `tools/shade.py` takes sun and shade out of a photo.
+
 `tools/finish.py [n]` makes the flat fronts in `build`, `tools/prints.py` the backs, `tools/fabric.py` two photo bindings, then `tools/assets.py` writes `docs/img` and `docs/quilts.js`. Drawn quilts: `tools/ring.py`, `tools/pieced.py`, fabrics in `tools/fabrics.py`. Viewer: `docs/app.js`.
