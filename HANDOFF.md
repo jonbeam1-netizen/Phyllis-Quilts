@@ -1,7 +1,7 @@
 # Phyllis Quilts: hand-off
 
 **Status**
-- Version: 26 (2026-12-28), live at https://jonbeam1-netizen.github.io/Phyllis-Quilts/
+- Version: 27 (2026-12-28), live at https://jonbeam1-netizen.github.io/Phyllis-Quilts/
 - Last change: on a phone held upright the sewing room now shows too (slimmer buttons, desk, chair, ironing board, basket, all four wall quilts)
 - Next: whatever is open below
 - Waiting on Jon: real sizes, real names, a shorter link (yes or no)
