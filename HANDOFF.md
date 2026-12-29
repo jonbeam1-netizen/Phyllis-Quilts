@@ -11,6 +11,21 @@
 2. Quilt names are made up by Claude. Phyllis may have her own.
 3. Shorter link: `phyllisquilts.github.io` needs a free GitHub organisation made by Jon.
 
+New pictures (`new pics`, 2026-12-29), all to be redrawn for the site. Jon said go on 2026-12-29. None of them is on the site already.
+
+4. `20160523_211323`: 5 x 5 blocks, each a four-patch standing on its point; peach and blue blocks outside, grey, red and navy inside, tan centre and tan binding. Jon: one of her first quilts, from when she was younger. The fabrics are hard to see; try my best and make it look good.
+5. `20160512_213951`: squares on point in rings around a small plaid centre (striped, navy, cream, blues, green plaid, aqua, navy, tan plaid), blue edge triangles, dark blue binding. Jon: same as 4, one of her first. The photo is blurry and cuts off part of the quilt.
+6. `20231004_203135`: 3 x 4 turquoise and red stars on black, red strips, yellow swirl border. Edges not bound yet in the photo.
+7. `20240415_162633`: twisting ribbons in plum, grey and green-purple on black. An unfinished top in the photo, zigzag at the bottom edge. Jon: probably not done yet in this picture; finish it and make it look good. (So: straight edges, quilting and a binding, which are my choice.)
+8. `20260830_180208`: bright kites and small squares on blue dots, lime binding.
+9. `20260919_111308`: peach and green blocks, black border with roses, peach corners.
+10. `20260919_111520`: two sister quilts, trees and red pinwheels, candy-stripe binding; the two green borders are swapped between them.
+11. `20261111_134632`: Santa faces with holly leaves and berries, plus two matching pillow covers lying on top. Jon: do not add the pillows. (So: draw the Santas, leaves and berries they cover, following the rest of the pattern.)
+12. `20261216_105731`: red, green and cream Christmas stars, red picture border.
+13. `20261222_100655`: two teddy bears sewn from Christmas Hawaiian shirts (Jon): palms, fish, hibiscus, pineapples, beach Santas, stockings; brown button eyes, black nose. Not a quilt. Jon: quilt teddy bears she made; put one sitting on the chair in the sewing room. (To check when building: on an upright phone the chair is partly off screen with its back showing, so the bear could be hidden there. No brand words or readable shirt text on the fabric.)
+14. `FriendshpSampler`: 12 different blocks in blue and lime, plus two matching pillows. Jon: call it something else than the file name. My pick: Blue and Lime Sampler.
+15. Done: `new pics` is in `.gitignore`, so the photos can not be published by mistake.
+
 **Decisions**
 - No photo is pasted anywhere on the site (Jon: "no jumbled up picture anymore"). When something looks messed up, redraw it, do not patch it.
 - The layouts are copied block by block from the photos. My own choices: the parts the photos do not show (sides of Wedding Ring, Rose Patchwork, Navy and Gold Stars, Christmas Trees; the crumpled bottom of Red and Aqua Stars; the folded corner star of Little Cowboy), some of the small prints inside the Blue and Green Diamonds blocks and its outer strips, and the small print on the Cowboy Boot posters.

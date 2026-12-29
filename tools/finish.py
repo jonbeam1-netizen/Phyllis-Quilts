@@ -7,7 +7,8 @@ LONG=2048
 WHERE={0:'tops.steps',1:'pieced.aqua',2:'tops.diamonds',3:'tops.orange',4:'pieced.rose',5:'tops.autumn',6:'tops.snail',7:'pieced.navy',8:'ring.make',9:'tops.raspberry',10:'pieced.cowboy',11:'pieced.trees',12:'tops.garden',13:'tops.boot',14:'tops.hearts',15:'tops.fruit'}
 def make(n):
     import importlib,pieced
-    m,f=WHERE[n].split('.');a=getattr(importlib.import_module(m),f)()
+    if n in WHERE: m,f=WHERE[n].split('.');a=getattr(importlib.import_module(m),f)()
+    else: import more;a=more.info()[n]['make']()
     if n==8: a,e=a
     else:
         e=pieced.SEAMS;p=(a.shape[0]-e.shape[0])//2,(a.shape[1]-e.shape[1])//2;e=np.pad(e,((p[0],a.shape[0]-e.shape[0]-p[0]),(p[1],a.shape[1]-e.shape[1]-p[1])))
@@ -16,4 +17,4 @@ def make(n):
 if __name__=='__main__':
     os.makedirs(ROOT+'/build',exist_ok=True)
     with Pool(5) as p:
-        for r in p.imap_unordered(make,[int(x) for x in sys.argv[1:]] or range(16)): print(r,flush=True)
+        for r in p.imap_unordered(make,[int(x) for x in sys.argv[1:]] or [*WHERE,*__import__('more').info()]): print(r,flush=True)

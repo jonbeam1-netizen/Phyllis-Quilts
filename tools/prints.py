@@ -177,6 +177,7 @@ def make(n):
                 c.leaf(T,0,-14,-2.3,20,9,(104,176,68));c.leaf(T,0,-14,-.8,20,9,(104,176,68))
             else: c.dot(T,0,0,20,(238,128,36));c.dot(T,0,0,16,(250,190,96));[c.leaf(T,2*math.cos(a),2*math.sin(a),a,13,6.5,(238,140,44)) for a in np.arange(8)*TAU/8]
         for x,y,_ in c.spots(28,pre=[(a,q,92) for a,q,_ in b]): c.dot(c.at(x,y),0,0,2.8,(188,120,170))
+    else: import more;q=more.info()[n];c=Cloth(n+1,*q['cloth']);q['back'](c)
     c.done(n);return n
 def binds():
     # grey and white chevron, seen on the edge of the black and white quilt
@@ -184,4 +185,4 @@ def binds():
 if __name__=='__main__':
     binds()
     with Pool(5) as p:
-        for r in p.imap_unordered(make,[int(x) for x in sys.argv[1:]] or range(16)): print(r,end=' ',flush=True)
+        for r in p.imap_unordered(make,[int(x) for x in sys.argv[1:]] or [*range(16),*__import__('more').info()]): print(r,end=' ',flush=True)

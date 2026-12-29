@@ -1,5 +1,5 @@
 """Turns the finished pictures into the small web files in docs/img, plus the list of quilts."""
-import json,os,numpy as np
+import json,os,sys,more,numpy as np
 from multiprocessing import Pool
 from PIL import Image,ImageDraw,ImageFilter
 from flatten import ROOT
@@ -12,6 +12,7 @@ LIST=[(8,'Wedding Ring',[22,24,26]),(12,'Rose Garden',[74,34,80]),(4,'Rose Patch
  (9,'Raspberry',[250,204,216]),(3,'Blue and Orange Stars',[92,136,214]),(0,'Black and White Steps',None),(14,'Hearts',[112,34,92])]
 # longest side in inches. JUDGED FROM THE PHOTOS (bed, couch, fence, people), not measured: put real ones here when known
 INCH={8:106,12:92,4:108,6:86,10:60,1:92,15:66,2:88,11:102,13:92,7:106,5:94,9:96,3:92,0:108,14:70}
+NEW=more.info();LIST+=[(n,q['name'],q.get('bind')) for n,q in NEW.items()];INCH.update({n:q['inch'] for n,q in NEW.items()})
 def front(n):
     im=Image.open(f'{ROOT}/build/flat{n:02d}.png').convert('RGB');w,ht=im.size;f=1024/max(w,ht);size=(round(w*f),round(ht*f));p=1024/INCH[n]
     sm=np.asarray(Image.open(f'{ROOT}/build/seam{n:02d}.png').resize(size,Image.BOX),float)/255;sm=np.clip(sm*2.2,0,1)
@@ -22,15 +23,18 @@ def front(n):
     g=a.mean(2,keepdims=True);a=a*(1-.09*l)+np.where(g<105,g+75,g*.66)*.09*l
     Image.fromarray(a.clip(0,255).astype('uint8')).save(O+f'q{n:02d}.jpg',quality=84,optimize=True,progressive=True,subsampling=0);return n
 if __name__=='__main__':
-    with Pool(5) as P: P.map(front,[l[0] for l in LIST])
+    some=[int(x) for x in sys.argv[1:]]                                  # with numbers: only those quilts get new pictures
+    with Pool(4) as P: P.map(front,some or [l[0] for l in LIST])
     t=np.asarray(Image.fromarray((loops()*255).astype('uint8')).resize((512,512),Image.LANCZOS),float)/255;line=np.tile(np.clip(t*1.3,0,1),(2,2));H=height(None,line,1024/52.5,99);normals(H,1024/52.5).save(O+'nb.jpg',quality=88,subsampling=0);h=tone(H,1024/52.5)
     out=[]
     for n,name,col in LIST:
         im=Image.open(f'{ROOT}/build/flat{n:02d}.png').convert('RGB')
-        w,ht=im.size;c=im if n!=8 else im.crop((80,80,w-80,ht-80));s=min(c.size);t=c.crop(((c.width-s)//2,(c.height-s)//2,(c.width+s)//2,(c.height+s)//2)).resize((144,144),Image.LANCZOS);t.save(O+f't{n:02d}.jpg',quality=80)
-        b=Image.open(f'{ROOT}/build/back{n:02d}.png').convert('RGB')
-        a=np.asarray(b,float);l=line[...,None]*.8;dark=a.mean()<120;thread=a.mean((0,1))*(.35 if dark else .8)+(150 if dark else 0);a=a*h[...,None];a=a*(1-l*.36)+thread*l*.36   # stitching shows on the back
-        Image.fromarray(a.clip(0,255).astype('uint8')).save(O+f'b{n:02d}.jpg',quality=82,optimize=True)
+        w,ht=im.size
+        if not some or n in some:
+            c=im if n!=8 else im.crop((80,80,w-80,ht-80));s=min(c.size);t=c.crop(((c.width-s)//2,(c.height-s)//2,(c.width+s)//2,(c.height+s)//2)).resize((144,144),Image.LANCZOS);t.save(O+f't{n:02d}.jpg',quality=80)
+            b=Image.open(f'{ROOT}/build/back{n:02d}.png').convert('RGB')
+            a=np.asarray(b,float);l=line[...,None]*.8;dark=a.mean()<120;thread=a.mean((0,1))*(.35 if dark else .8)+(150 if dark else 0);a=a*h[...,None];a=a*(1-l*.36)+thread*l*.36   # stitching shows on the back
+            Image.fromarray(a.clip(0,255).astype('uint8')).save(O+f'b{n:02d}.jpg',quality=82,optimize=True)
         e={'id':f'{n:02d}','name':name,'w':w,'h':ht,'inch':INCH[n]}
         if n==8: e['w']=e['h']=6;e['rings']=6
         if col: e['bind']='#%02x%02x%02x'%tuple(col)
@@ -38,6 +42,7 @@ if __name__=='__main__':
             Y,B=(240,226,140),(172,206,238);e['strip']='e06.jpg';e['once']=1;S=np.zeros((16,2048,3));W,H=w,ht;per=2*(W+H);x=np.arange(2048)/2048*per
             q=lambda a,b,c:S.__setitem__((slice(None),(x>=a)&(x<b)),c)
             q(0,.38*W,Y);q(.38*W,W+.15*H,B);q(W+.15*H,W+.78*H,Y);q(W+.78*H,W+H+.53*W,B);q(W+H+.53*W,2*W+H+.03*H,Y);q(2*W+H+.03*H,2*W+H+.63*H,B);q(2*W+H+.63*H,per+1,Y);Image.fromarray(S.astype('uint8')).save(O+'e06.jpg',quality=92,subsampling=0)
+        elif n in NEW: e['strip']=f'e{n:02d}.jpg';e['each'],s=NEW[n]['strip']();s.convert('RGB').save(O+e['strip'],quality=90,subsampling=0)
         else:
             e['strip']=f'e{n:02d}.jpg';e['each'],s={0:lambda:(.36,Image.open(f'{ROOT}/build/bind00.png').convert('RGB').crop((0,0,192,32))),4:lambda:(.53,Image.fromarray(cloth('F').astype('uint8')).crop((0,100,512,138))),13:lambda:(.41,Image.fromarray(cloth('vN').astype('uint8')).crop((0,60,512,112)))}[n]();s.save(O+e['strip'],quality=90,subsampling=0)
         out.append(e)
