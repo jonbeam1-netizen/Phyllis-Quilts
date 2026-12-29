@@ -104,12 +104,18 @@ function shape(q){           // lay the quilt out flat: where every point of the
   crumple(q,n);
 }
 const drape={wave:0,swing:0,swingV:0,twist:0,twistV:0,phase:0};
+const still=new Float32Array(COUNT*6);
+function settle(){           // everything about the folds that does not move, worked out once per quilt
+  const phase=drape.phase,am=.036;
+  for(let k=0;k<COUNT;k++){const x=flat[k*2],y=flat[k*2+1],l=loose[k],f=Math.pow(l,.85)*(.55+.45*l),a=x*3.1+phase,edge=Math.abs(x)/(Wd/2),o=k*6,g=am*(.12+f);
+    still[o]=a*1.9;still[o+1]=g;still[o+2]=g*(.55*Math.sin(a*4.1+1.3+l*.7)+.25*Math.sin(a*7.3+y*1.1))+.05*l*l*edge*edge*Math.sin(phase+x*2)+wrinkle[k*3+2];
+    still[o+3]=x*(1-.022*f)+wrinkle[k*3]-.0096*f*Math.cos(a*1.9);still[o+4]=top0-y-wrinkle[k*3+1]+.004*Math.sin(a*1.9)*l;still[o+5]=x*2+y;}}
 function hang(t){            // folds, breeze, and the lag when it is spun
-  const{swing,twist,phase}=drape,am=.036;
-  for(let k=0;k<COUNT;k++){const x=flat[k*2],y=flat[k*2+1],l=loose[k],f=Math.pow(l,.85)*(.55+.45*l),a=x*3.1+phase,edge=Math.abs(x)/(Wd/2);
-    const z=am*(.12+f)*(Math.sin(a*1.9+Math.sin(t*.55+l*1.2)*.32)+.55*Math.sin(a*4.1+1.3+l*.7)+.25*Math.sin(a*7.3+y*1.1))+.012*l*Math.sin(t*.8+x*2+y)+swing*l*l+.05*l*l*edge*edge*Math.sin(phase+x*2)+wrinkle[k*3+2];
-    const xx=x*(1-.022*f)+wrinkle[k*3]-.008*f*Math.cos(a*1.9)*1.2,tw=twist*l*l,c=Math.cos(tw),s=Math.sin(tw);
-    mid[k*3]=xx*c+z*s;mid[k*3+1]=top0-y-wrinkle[k*3+1]+.004*Math.sin(a*1.9)*l;mid[k*3+2]=z*c-xx*s;}
+  const{swing,twist}=drape;
+  for(let k=0;k<COUNT;k++){const l=loose[k],o=k*6;
+    const z=still[o+2]+still[o+1]*Math.sin(still[o]+Math.sin(t*.55+l*1.2)*.32)+.012*l*Math.sin(t*.8+still[o+5])+swing*l*l;
+    const xx=still[o+3],tw=twist*l*l,c=Math.cos(tw),s=Math.sin(tw);
+    mid[k*3]=xx*c+z*s;mid[k*3+1]=still[o+4];mid[k*3+2]=z*c-xx*s;}
   for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){const k=j*COLS+i,l=(i?k-1:k)*3,r=(i<NU?k+1:k)*3,u=(j?k-COLS:k)*3,d=(j<NV?k+COLS:k)*3;
     const ax=mid[r]-mid[l],ay=mid[r+1]-mid[l+1],az=mid[r+2]-mid[l+2],bx=mid[u]-mid[d],by=mid[u+1]-mid[d+1],bz=mid[u+2]-mid[d+2];
     let x=ay*bz-az*by,y=az*bx-ax*bz,z=ax*by-ay*bx;const m=1/(Math.hypot(x,y,z)||1);nor[k*3]=x*m;nor[k*3+1]=y*m;nor[k*3+2]=z*m;}
@@ -129,11 +135,11 @@ function hang(t){            // folds, breeze, and the lag when it is spun
 
 /* ---------- pictures ---------- */
 const store=new Map(), aniso=gl?Math.min(8,gl.capabilities.getMaxAnisotropy()):1;
-const puffB=loader.load('img/nb.jpg?v=8');puffB.wrapS=puffB.wrapT=T.RepeatWrapping;puffB.anisotropy=aniso;
+const puffB=loader.load('img/nb.jpg?v=9');puffB.wrapS=puffB.wrapT=T.RepeatWrapping;puffB.anisotropy=aniso;
 mB.normalMap=puffB;mB.normalScale.set(1.15,1.15);mF.normalScale.set(1.15,1.15);
 function fetchTex(file,wrap,relief){
   if(store.has(file)){const p=store.get(file);store.delete(file);store.set(file,p);return p;}
-  const p=loader.loadAsync('img/'+file+'?v=8').then(t=>{if(!relief)t.colorSpace=T.SRGBColorSpace;t.anisotropy=aniso;if(wrap)t.wrapS=t.wrapT=T.RepeatWrapping;return t;});
+  const p=loader.loadAsync('img/'+file+'?v=9').then(t=>{if(!relief)t.colorSpace=T.SRGBColorSpace;t.anisotropy=aniso;if(wrap)t.wrapS=t.wrapT=T.RepeatWrapping;return t;});
   p.catch(()=>store.delete(file));store.set(file,p);return p;}
 const files=q=>[['q'+q.id+'.jpg',0],['b'+q.id+'.jpg',1],['n'+q.id+'.jpg',0,1],...(q.strip?[[q.strip,1]]:[])];
 function tidy(){             // phones run out of memory if every quilt stays loaded
@@ -148,12 +154,12 @@ async function show(i,first){
   now=(i+QUILTS.length)%QUILTS.length;const q=QUILTS[now],mine=++ticket;
   $('name').textContent=q.name;$('count').textContent=`${now+1} of ${QUILTS.length}`;history.replaceState(null,'','#'+(now+1));
   [...$('tray').children].forEach((b,n)=>{b.setAttribute('aria-current',n===now);if(n===now)b.scrollIntoView({inline:'center',block:'nearest',behavior:first?'auto':'smooth'});});
-  if(!gl){$('plain').querySelector('img').src='img/q'+q.id+'.jpg?v=8';return;}
+  if(!gl){$('plain').querySelector('img').src='img/q'+q.id+'.jpg?v=9';return;}
   const slow=setTimeout(()=>$('wait').classList.add('on'),180);
   try{
     const[f,b,n,s]=await Promise.all(files(q).map(x=>fetchTex(...x)));if(mine!==ticket)return;
     mF.map=f;mF.normalMap=n;mB.map=b;mT.map=s||null;mT.color.set(s?'#ffffff':q.bind);for(const m of[mF,mB,mT])m.needsUpdate=true;
-    shape(q);drape.phase=now*1.7+.6;cloth.visible=true;zoomTo=1;panXTo=panYTo=0;if(!first){turnTo=Math.round(turnTo/TAU)*TAU-.2;turn=turnTo-1.1;}else{turn=-1.5;}tiltTo=.03;drape.swingV=.5;label();fit();
+    shape(q);drape.phase=now*1.7+.6;settle();cloth.visible=true;zoomTo=1;panXTo=panYTo=0;if(!first){turnTo=Math.round(turnTo/TAU)*TAU-.2;turn=turnTo-1.1;}else{turn=-1.5;}tiltTo=.03;drape.swingV=.5;label();fit();
     for(const d of[1,-1])files(QUILTS[(now+d+QUILTS.length)%QUILTS.length]).forEach(x=>fetchTex(...x).catch(()=>{}));tidy();
   }catch(e){if(mine===ticket)$('count').textContent='That picture did not load. Tap an arrow to try again.';}
   finally{clearTimeout(slow);if(mine===ticket)$('wait').classList.remove('on');}
@@ -185,7 +191,7 @@ for(const n of['gesturestart','gesturechange'])document.addEventListener(n,e=>e.
 const flip=()=>{used();const side=isBack();turnTo=Math.round(turnTo/Math.PI)*Math.PI+Math.PI;if(!side!==isBack())turnTo+=Math.PI;zoomTo=1;panXTo=panYTo=0;tiltTo=.03;label();};
 $('flip').onclick=flip;$('prev').onclick=()=>show(now-1);$('next').onclick=()=>show(now+1);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(now+1);else if(e.key==='ArrowLeft')show(now-1);else if(e.key==='f'||e.key==='F')flip();});
-QUILTS.forEach((q,i)=>{const b=document.createElement('button'),m=new Image();m.src='img/t'+q.id+'.jpg?v=8';m.alt='';b.append(m);b.setAttribute('aria-label',q.name);b.onclick=()=>show(i);$('tray').append(b);});
+QUILTS.forEach((q,i)=>{const b=document.createElement('button'),m=new Image();m.src='img/t'+q.id+'.jpg?v=9';m.alt='';b.append(m);b.setAttribute('aria-label',q.name);b.onclick=()=>show(i);$('tray').append(b);});
 
 /* ---------- every frame ---------- */
 let last=performance.now(),before=turn;
