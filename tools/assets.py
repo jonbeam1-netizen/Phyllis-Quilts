@@ -11,7 +11,7 @@ LIST=[(8,'Wedding Ring',[22,24,26]),(12,'Rose Garden',[74,34,80]),(4,'Rose Patch
  (15,'Fruit Stand',[66,20,56]),(2,'Blue and Green Diamonds',[196,218,232]),(11,'Christmas Trees',[24,84,52]),(13,'Cowboy Boot',None),(7,'Navy and Gold Stars',[30,28,72]),(5,'Autumn Blocks',[236,228,206]),
  (9,'Raspberry',[250,204,216]),(3,'Blue and Orange Stars',[92,136,214]),(0,'Black and White Steps',None),(14,'Hearts',[112,34,92])]
 # longest side in inches. JUDGED FROM THE PHOTOS (bed, couch, fence, people), not measured: put real ones here when known
-INCH={8:98,12:82,4:104,6:76,10:60,1:80,15:60,2:76,11:94,13:80,7:100,5:83,9:86,3:80,0:75,14:70}
+INCH={8:106,12:92,4:108,6:86,10:60,1:92,15:66,2:88,11:102,13:92,7:106,5:94,9:96,3:92,0:108,14:70}
 def front(n):
     im=Image.open(f'{ROOT}/build/flat{n:02d}.png').convert('RGB');w,ht=im.size;f=1024/max(w,ht);size=(round(w*f),round(ht*f));p=1024/INCH[n]
     sm=np.asarray(Image.open(f'{ROOT}/build/seam{n:02d}.png').resize(size,Image.BOX),float)/255;sm=np.clip(sm*2.2,0,1)

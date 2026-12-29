@@ -1,8 +1,8 @@
 # Phyllis Quilts: hand-off
 
 **Status**
-- Version: 10 (2026-12-28), live at https://jonbeam1-netizen.github.io/Phyllis-Quilts/
-- Last change: all 16 quilts are drawn from scratch, and they hang like real crumpled quilts (puffed patches, puckered stitching, wrinkles, softer edges)
+- Version: 22 (2026-12-28), live at https://jonbeam1-netizen.github.io/Phyllis-Quilts/
+- Last change: the quilts hang in a drawn sewing room with real-size furniture, on a slim steel curtain rod; almost all quilts made bigger; one fixed room and camera for all quilts
 - Next: whatever is open below
 - Waiting on Jon: real sizes, real names, a shorter link (yes or no)
 
@@ -16,8 +16,13 @@
 - The layouts are copied block by block from the photos. My own choices: the parts the photos do not show (sides of Wedding Ring, Rose Patchwork, Navy and Gold Stars, Christmas Trees; the crumpled bottom of Red and Aqua Stars; the folded corner star of Little Cowboy), some of the small prints inside the Blue and Green Diamonds blocks and its outer strips, and the small print on the Cowboy Boot posters.
 - The crumple is real relief, not a painted shadow. Dark smudges in the picture itself looked dirty on pale patches, so keep `tone()` in `tools/relief.py` very light.
 - The binding (trim sewn over the edge) is not the backing. Backings are drawn prints in each quilt's own colours; the real backs were not photographed.
-- Big quilts must look big. World scale: 1 unit = 50 inches. Smaller quilts stay a bit smaller on screen.
+- Big quilts must look big. World scale: 1 unit = 50 inches. Every quilt is shown at the same scale.
 - Original photos are never published (house, people). Only `docs` pictures are.
+
+- The room (`docs/room.js`) is like her sewing room, not an exact copy (Jon: "make it look good and similar"). It shows how big the quilts are, so everything in it is built in real inches. No family pictures, mail, papers or brand names in it, and the photos of the room are never published.
+- One setting for all quilts (Jon: things must not "teleport around"): the room, rod height and camera never change between quilts (`WIDE` and `TALL` in `docs/app.js`), only the quilt does. On a phone the furniture stands under the quilt.
+- No stripes on the wall, no thick or very long pole: they made the quilts look small or silly. The wall texture stays as it is. The tub of fabric was removed.
+- The small wall pictures are mini quilts and get the quilted look too.
 
 **How it is made**
 When a picture changes, raise the `?v=` numbers in `docs/app.js` and `docs/index.html`, or phones keep the old one.

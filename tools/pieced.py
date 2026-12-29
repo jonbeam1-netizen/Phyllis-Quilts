@@ -196,4 +196,4 @@ def aqua():
             sash(9+7*a,3+7*b,ENDS['top'][a] if b==0 else ARMS[b-1][a][3],ENDS['bottom'][a] if b==4 else ARMS[b][a][2],True)
             sash(3+7*b,9+7*a,ENDS['left'][a] if b==0 else ARMS[a][b-1][1],ENDS['right'][a] if b==4 else ARMS[a][b][0],False)
         for b in range(4): sq(9+7*a,9+7*b,1,'d0')
-    return np.pad(t.done(),((32,32),(32,32),(0,0)),mode='reflect')       # the trim covers this much
+    return np.pad(t.done(),((18,18),(18,18),(0,0)),mode='reflect')       # the trim covers this much

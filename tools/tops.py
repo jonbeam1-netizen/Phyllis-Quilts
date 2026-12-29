@@ -10,7 +10,7 @@ class Sheet:                                                         # grid unit
     def ring(s,d,t,f):                                               # a mitred border: d in from the edge, t wide
         W,H=s.w,s.h;e=d+t
         for q in([(d,d),(W-d,d),(W-e,e),(e,e)],[(d,H-d),(W-d,H-d),(W-e,H-e),(e,H-e)],[(d,d),(e,e),(e,H-e),(d,H-d)],[(W-d,d),(W-e,e),(W-e,H-e),(W-d,H-d)]): s.p(q,f)
-    def done(s,inch): a=s.t.done();m=round(1.26/inch*max(a.shape));return np.pad(a,((m,m),(m,m),(0,0)),mode='reflect')   # the trim covers that much
+    def done(s,inch): a=s.t.done();m=round(.8/inch*max(a.shape));return np.pad(a,((m,m),(m,m),(0,0)),mode='reflect')   # the trim covers that much
 def autumn():
     m=5.5;s=Sheet(60+2*m,72+2*m,31);s.ring(0,4,'aB');s.ring(4,1.5,'aR')
     for i in range(5):
@@ -24,7 +24,7 @@ def autumn():
             else:                                                    # framed square
                 s.b(3,3,6,6,'aB',o)
                 for T in TURN(12): s.b(0,0,3,3,'aN',o,T);s.b(3,0,6,1,'aT',o,T);s.b(3,1,6,1,'aR',o,T);s.b(3,2,6,1,'aN',o,T)
-    return s.done(83)
+    return s.done(94)
 def garden():
     m=2.5;s=Sheet(36+2*m,30+2*m,32);s.ring(0,1.6,'gK');s.ring(1.6,.9,'gP')
     for i in range(6):
@@ -38,7 +38,7 @@ def garden():
             else:                                                    # purple star
                 s.b(2,2,2,2,'gV',o);s.p([(3,2),(4,3),(3,4),(2,3)],'gP',o)
                 for T in TURN(6): s.b(0,0,2,2,'gW',o,T);s.p([(0,0),(1,0),(0,1)],'gL',o,T);s.b(2,0,2,2,'gV',o,T);s.p([(2,0),(4,0),(4,1),(3,2),(2,1)],'gD',o,T)
-    return s.done(82)
+    return s.done(92)
 def raspberry():
     m=2.5;s=Sheet(28+2*m,38+2*m,33);D=lambda x,y,r:[(x,y-r),(x+r,y),(x,y+r),(x-r,y)];s.ring(0,m,'rB');X=lambda i:m+4+10*i
     for i in range(3):                                               # plain raspberry behind everything, seamed like the blocks
@@ -61,7 +61,7 @@ def raspberry():
             for T in R: s.p([(0,-2),(2,0),(1,0),(0,-1)],'rS',o,T)
             for T in R: s.p(D(1.5,0,.5),'rM',o,T);s.p([(3,-2),(2,-1),(2.5,-.5),(2,0),(2.5,.5),(2,1),(3,2)],'rW',o,T);s.p([(3,-2),(5,0),(3,2)],'rS',o,T)
             s.p(D(0,0,1),'rW',o)
-    return s.done(86)
+    return s.done(96)
 def orange():
     m=5;s=Sheet(80,80,34);s.ring(0,2,'bG');s.ring(2,2,'bW');s.ring(4,1,'bB')
     for T in TURN(80):
@@ -82,7 +82,7 @@ def orange():
                     s.b(4.5,0,1,4.5,'bB',o,T);s.b(0,0,3,3,'bW',o,T);s.p([(0,0),(2.6,0),(0,2.6)],'bO',o,T)
                     s.b(3,0,1.5,3,'bW',o,T);s.p([(3,0),(4.5,3),(3,3)],'bG',o,T);s.b(0,3,3,1.5,'bW',o,T);s.p([(0,3),(3,3),(3,4.5)],'bG',o,T)
                     s.b(3,3,1.5,1.5,'bW',o,T);s.p([(3,3),(4.5,3),(3,4.5)],'bO',o,T)
-    return s.done(80)
+    return s.done(92)
 def snail():
     s=Sheet(32,44,35);s.b(0,0,32,44,'nN');s.ring(2,1,'nN');X=lambda i:3+6*i;P=lambda i,j:'nY' if (i+j)%2==0 else 'nB'
     def stone(i,j,f='nN'): o=(X(i),X(j));s.b(0,0,2,2,P(i,j),o);s.p([(1,0),(2,1),(1,2),(0,1)],f,o)
@@ -113,7 +113,7 @@ def snail():
             for k,T in enumerate(R):                                 # k 0 top, 1 right, 2 bottom, 3 left; corners start at the upper left
                 a,b=('nO','nN') if (k+odd)%2==0 else ('nN','nO');M=lambda *z:[T(x,y) for x,y in z]
                 q(M((-1,-1),(0,-1),(-1,0)),'nN' if edge else a);q(M((0,-1),(.5,-.5),(-.5,-.5)),a);q(M((-.5,-.5),(0,-.5),(-.5,0)),b);q(M((0,-.5),(.25,-.25),(0,0),(-.25,-.25)),b)
-    return s.done(76)
+    return s.done(86)
 # blue and green diamonds, as in the photo. frames: 4 tips (top right bottom left), 4 sides (nw ne se sw), 4 middle; stars: 4 corners, 4 inner, 4 tips
 DIA={(0,0):'frsn kkbg spfr',(0,1):'kbgg bgkg nspf',(0,2):'srfn kbgg rsnf',(0,3):'kkgb ggkg prsn',(0,4):'fnns gbbk nprs',(1,0):'kgbb gkgg prns',(1,1):'fnrs kbbg nfrs',(1,2):'kbkb gkgg rnfp',(1,3):'fnsr kgbb nfrp',(1,4):'kbkg ggbg nsfp',
  (2,0):'prnf kggb rfnp',(2,1):'bkgk ggkg nfsp',(2,2):'rnpf kbgg rnfp',(2,3):'bkgk gggk prns',(2,4):'pnrs kgbk rsnp',(3,0):'gkbk ggbg srnp',(3,1):'prsn gkbb rsfn',(3,2):'bkgg gggk rppf',(3,3):'rnps bbgk snrp',(3,4):'bggk gkgg nrps',
@@ -147,7 +147,7 @@ def diamonds():
             for k,T in enumerate(S):
                 g([(0,-1),(.25,-.75),(-.25,-.75)],tip[k],T);g([(-.25,-.75),(.25,-.75),(0,-.5)],inn[k],T);g([(-.25,-.75),(0,-.5),(-.25,-.25)],e[k],T);g([(.25,-.75),(.25,-.25),(0,-.5)],e[(k+4)%12],T)
                 g([(-.25,-.75),(-.25,-.25),(-.75,-.25)],cor[k],T);g([(0,0),(-.5,0),(0,-.5)],e[(k+8)%12],T)
-    return s.done(76)
+    return s.done(88)
 def steps():
     m=.36;s=Sheet(11+2*m,14+2*m,37);s.ring(0,m,'kD')
     for c in range(11):
@@ -162,7 +162,7 @@ def steps():
                 if star and r in(3,4): chev='br' if r==3 else 'tr'
                 s.b(0,0,1,1,'kD' if star and r not in(3,4) else 'kF',o)
                 if chev: s.p({'br':[(1,0),(1,1),(0,1)],'tl':[(0,0),(1,0),(0,1)],'tr':[(0,0),(1,0),(1,1)],'bl':[(0,0),(0,1),(1,1)]}[chev],'kH',o);s.t.P[-1]=(*s.t.P[-1][:2],0)
-    return s.done(75)
+    return s.done(108)
 # hearts, row by row: upper left, top, corner, right, lower left, bottom left, bottom right, big heart, small heart; then the little corner squares
 HEARTS='rVAWTRYGA DNLAWLRTG WLRWLrMDT GTrLOVWYM/RAMDGYNWr MDTNrOLAW VYLOAMrWL ARWLDTWML/TWYGRATON WOVrNDLTR TMNTYWDLO YGTVLNOLW/NTDMVWARY OLGTMWVrD LWARTGTNV LrWYWLGVT'
 def hearts():
@@ -190,7 +190,7 @@ def fruit():
             else:                                                    # lettuce and plums, turn about
                 u=0 if k2=='q' else (0 if first(i) else 1);v=0 if k1=='q' else (0 if first(j) else 1);e=num(j) if k1=='q' else num(i) if k2=='q' else 1;f='fV' if (u+v+e)%2==0 else 'fQ'
             s.b(x,y,w,h,f)
-    return s.done(60)
+    return s.done(66)
 FD='C:/Windows/Fonts/'
 def poster(k,w,h):                                                   # the four little printed pictures, drawn again
     from PIL import Image,ImageDraw,ImageFont

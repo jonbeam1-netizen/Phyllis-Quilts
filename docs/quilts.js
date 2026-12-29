@@ -4,16 +4,16 @@ export default [
   "name": "Wedding Ring",
   "w": 6,
   "h": 6,
-  "inch": 98,
+  "inch": 106,
   "rings": 6,
   "bind": "#16181a"
  },
  {
   "id": "12",
   "name": "Rose Garden",
-  "w": 2048,
-  "h": 1757,
-  "inch": 82,
+  "w": 2034,
+  "h": 1741,
+  "inch": 92,
   "bind": "#4a2250"
  },
  {
@@ -21,16 +21,16 @@ export default [
   "name": "Rose Patchwork",
   "w": 1736,
   "h": 2048,
-  "inch": 104,
+  "inch": 108,
   "strip": "e04.jpg",
   "each": 0.53
  },
  {
   "id": "06",
   "name": "Snail Trail Stars",
-  "w": 1507,
-  "h": 2048,
-  "inch": 76,
+  "w": 1492,
+  "h": 2038,
+  "inch": 86,
   "strip": "e06.jpg",
   "once": 1
  },
@@ -45,9 +45,9 @@ export default [
  {
   "id": "01",
   "name": "Red and Aqua Stars",
-  "w": 2048,
-  "h": 2048,
-  "inch": 80,
+  "w": 2036,
+  "h": 2036,
+  "inch": 92,
   "bind": "#f4c4ba"
  },
  {
@@ -55,15 +55,15 @@ export default [
   "name": "Fruit Stand",
   "w": 2048,
   "h": 2048,
-  "inch": 60,
+  "inch": 66,
   "bind": "#421438"
  },
  {
   "id": "02",
   "name": "Blue and Green Diamonds",
-  "w": 1753,
-  "h": 2048,
-  "inch": 76,
+  "w": 1738,
+  "h": 2036,
+  "inch": 88,
   "bind": "#c4dae8"
  },
  {
@@ -71,7 +71,7 @@ export default [
   "name": "Christmas Trees",
   "w": 1720,
   "h": 1932,
-  "inch": 94,
+  "inch": 102,
   "bind": "#185434"
  },
  {
@@ -79,7 +79,7 @@ export default [
   "name": "Cowboy Boot",
   "w": 1682,
   "h": 2048,
-  "inch": 80,
+  "inch": 92,
   "strip": "e13.jpg",
   "each": 0.41
  },
@@ -88,47 +88,47 @@ export default [
   "name": "Navy and Gold Stars",
   "w": 2041,
   "h": 2041,
-  "inch": 100,
+  "inch": 106,
   "bind": "#1e1c48"
  },
  {
   "id": "05",
   "name": "Autumn Blocks",
-  "w": 1761,
-  "h": 2048,
-  "inch": 83,
+  "w": 1745,
+  "h": 2034,
+  "inch": 94,
   "bind": "#ece4ce"
  },
  {
   "id": "09",
   "name": "Raspberry",
-  "w": 1585,
-  "h": 2048,
-  "inch": 86,
+  "w": 1569,
+  "h": 2034,
+  "inch": 96,
   "bind": "#faccd8"
  },
  {
   "id": "03",
   "name": "Blue and Orange Stars",
-  "w": 2048,
-  "h": 2048,
-  "inch": 80,
+  "w": 2034,
+  "h": 2034,
+  "inch": 92,
   "bind": "#5c88d6"
  },
  {
   "id": "00",
   "name": "Black and White Steps",
-  "w": 1644,
-  "h": 2048,
-  "inch": 75,
+  "w": 1622,
+  "h": 2030,
+  "inch": 108,
   "strip": "e00.jpg",
   "each": 0.36
  },
  {
   "id": "14",
   "name": "Hearts",
-  "w": 1464,
-  "h": 2048,
+  "w": 1455,
+  "h": 2046,
   "inch": 70,
   "bind": "#70225c"
  }
