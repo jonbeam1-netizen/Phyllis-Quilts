@@ -15,8 +15,8 @@ export function furnish(T,envMap){
   const chrome=std({color:'#c9ced2',metalness:1,roughness:.22,envMap,envMapIntensity:1.3}),steel=std({color:'#7d8388',metalness:.55,roughness:.42,envMap}),dark=std({color:'#23262a',roughness:.6}),white=std({color:'#f6f6f4',roughness:.32,envMap,envMapIntensity:.45});
 
   /* carpet and white skirting board */
-  const pile=canvas(256,256,g=>{g.fillStyle='#a2978d';g.fillRect(0,0,256,256);for(let i=0;i<15000;i++){const v=rnd();g.fillStyle=v<.4?'rgba(92,80,72,.32)':v<.75?'rgba(214,204,192,.34)':'rgba(150,136,124,.4)';g.fillRect(rnd()*256,rnd()*256,1+rnd()*2,1+rnd()*2);}});pile.repeat.set(26,9);
-  const floor=new T.Mesh(new T.PlaneGeometry(16,5.4),std({map:pile,roughness:1}));floor.rotation.x=-PI/2;floor.position.z=.95;floor.receiveShadow=true;all.add(floor);
+  const pile=canvas(256,256,g=>{g.fillStyle='#a2978d';g.fillRect(0,0,256,256);for(let i=0;i<15000;i++){const v=rnd();g.fillStyle=v<.4?'rgba(92,80,72,.32)':v<.75?'rgba(214,204,192,.34)':'rgba(150,136,124,.4)';g.fillRect(rnd()*256,rnd()*256,1+rnd()*2,1+rnd()*2);}});pile.repeat.set(26,20);
+  const floor=new T.Mesh(new T.PlaneGeometry(16,12),std({map:pile,roughness:1}));floor.rotation.x=-PI/2;floor.position.z=4.25;floor.receiveShadow=true;all.add(floor);
   const paint=std({color:'#f3f1ea',roughness:.55});box(all,16,.066,.018,paint,0,.033,WALL+.009);box(all,16,.012,.012,paint,0,.07,WALL+.006);
 
   /* sewing desk, 29 inches high, with the white machine on it */
@@ -125,12 +125,13 @@ export function furnish(T,envMap){
   // side: is there space next to the quilt? half: half its width. low: its bottom edge. gap: from there to the floor. see: half the visible width at the quilt. d: how far away the viewer is
   function place(side,half,low,gap,see,d){
     all.position.y=low-gap;const tall=gap>.9,k=(d-WALL)/d,near=(half+.08)*k;
-    chair.visible=lamp.visible=wall.visible=side;desk.visible=press.visible=side||tall;kit.visible=side||!tall;
+    chair.visible=lamp.visible=wall.visible=desk.visible=press.visible=side||tall;kit.visible=true;
     if(side){
       press.position.set(-half-.4,0,-.06);press.rotation.y=1.12;desk.position.set(near+.42,0,WALL+.235);desk.rotation.y=0;chair.position.set(near+.66,0,-.78);chair.rotation.y=PI-.9;
       kit.position.set(-near-.14,0,WALL+.3);kit.rotation.y=.2;
       yin.position.set(-near*50-17,56,0);sign.position.set(-near*50-44,57,0);minis.forEach((o,i)=>{o.position.set(-near*50-12-i*18.5,83+(i%2?-2.5:0),0);});sign.visible=see*k>near+1.02;minis[2].visible=see*k>near+1.1;drape.position.set((near+.5)*50,86,0);}
-    else if(tall){desk.position.set(-see+.5,0,-.42);desk.rotation.y=.22;press.position.set(see-.45,0,-.04);press.rotation.y=2.05;}
+    else if(tall){desk.position.set(-see+.5,0,-.42);desk.rotation.y=.22;press.position.set(see-.45,0,-.04);press.rotation.y=2.05;chair.position.set(-see+.12,0,.1);chair.rotation.y=PI-1.2;kit.position.set(see-.5,0,-.75);kit.rotation.y=-.25;
+const e=see*k*50;minis.forEach((o,i)=>o.position.set(e-[10,14,9.5][i],110-i*22.5,0));yin.position.set(-e+14.5,53,0);sign.position.set(-e-17,101,0);drape.position.set(e+25,112,0);sign.visible=true;}   // the last three show when you pinch out
     else{const x=Math.min(half-.17,see-.22);kit.position.set(-x,0,0);kit.rotation.y=.3;}
   }
   return{all,place};

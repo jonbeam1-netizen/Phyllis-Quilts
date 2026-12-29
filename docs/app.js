@@ -1,5 +1,5 @@
 import * as T from './lib/three.module.min.js';
-import{furnish}from'./room.js?v=25';
+import{furnish}from'./room.js?v=26';
 import QUILTS from './quilts.js';
 const $=id=>document.getElementById(id), stage=$('stage'), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), TAU=Math.PI*2;
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches, touch=matchMedia('(pointer: coarse)').matches;
@@ -129,11 +129,11 @@ function hang(t){            // folds, breeze, and the lag when it is spun
 
 /* ---------- pictures ---------- */
 const store=new Map(), aniso=gl?Math.min(8,gl.capabilities.getMaxAnisotropy()):1;
-const puffB=loader.load('img/nb.jpg?v=25');puffB.wrapS=puffB.wrapT=T.RepeatWrapping;puffB.anisotropy=aniso;
+const puffB=loader.load('img/nb.jpg?v=26');puffB.wrapS=puffB.wrapT=T.RepeatWrapping;puffB.anisotropy=aniso;
 mB.normalMap=puffB;mB.normalScale.set(1.15,1.15);mF.normalScale.set(1.15,1.15);
 function fetchTex(file,wrap,relief){
   if(store.has(file)){const p=store.get(file);store.delete(file);store.set(file,p);return p;}
-  const p=loader.loadAsync('img/'+file+'?v=25').then(t=>{if(!relief)t.colorSpace=T.SRGBColorSpace;t.anisotropy=aniso;if(wrap)t.wrapS=t.wrapT=T.RepeatWrapping;return t;});
+  const p=loader.loadAsync('img/'+file+'?v=26').then(t=>{if(!relief)t.colorSpace=T.SRGBColorSpace;t.anisotropy=aniso;if(wrap)t.wrapS=t.wrapT=T.RepeatWrapping;return t;});
   p.catch(()=>store.delete(file));store.set(file,p);return p;}
 const files=q=>[['q'+q.id+'.jpg',0],['b'+q.id+'.jpg',1],['n'+q.id+'.jpg',0,1],...(q.strip?[[q.strip,1]]:[])];
 function tidy(){             // phones run out of memory if every quilt stays loaded
@@ -148,7 +148,7 @@ async function show(i,first){
   now=(i+QUILTS.length)%QUILTS.length;const q=QUILTS[now],mine=++ticket;
   $('name').textContent=q.name;$('count').textContent=`${now+1} of ${QUILTS.length}`;history.replaceState(null,'','#'+(now+1));
   [...$('tray').children].forEach((b,n)=>{b.setAttribute('aria-current',n===now);if(n===now)b.scrollIntoView({inline:'center',block:'nearest',behavior:first?'auto':'smooth'});});
-  if(!gl){$('plain').querySelector('img').src='img/q'+q.id+'.jpg?v=25';return;}
+  if(!gl){$('plain').querySelector('img').src='img/q'+q.id+'.jpg?v=26';return;}
   const slow=setTimeout(()=>$('wait').classList.add('on'),180);
   try{
     const[f,b,n,s]=await Promise.all(files(q).map(x=>fetchTex(...x)));if(mine!==ticket)return;
@@ -158,20 +158,20 @@ async function show(i,first){
   }catch(e){if(mine===ticket)$('count').textContent='That picture did not load. Tap an arrow to try again.';}
   finally{clearTimeout(slow);if(mine===ticket)$('wait').classList.remove('on');}
 }
-let vw=1,vh=1,padT=70,padB=170;
+let vw=1,vh=1,padT=70,padB=170,upright=false;   // upright: a phone held upright, where the room stands under the quilt
 function fit(){
   if(!gl)return;vw=innerWidth;vh=innerHeight;gl.setPixelRatio(Math.max(.9,Math.min(devicePixelRatio||1,2)*sharp));gl.setSize(vw,vh,false);cam.aspect=vw/vh;
   padT=vw>=900?8:document.querySelector('header').offsetHeight+4;padB=document.querySelector('footer').offsetHeight-14;
-  const free=Math.max(120,vh-padT-padB),tan=Math.tan(cam.fov*Math.PI/360),hNeed=TALL+.2,wNeed=WIDE+.04;
-  dist=Math.max(hNeed*vh/free/(2*tan),wNeed*vh/(vw*.99)/(2*tan))+.12;midY=(padB-padT)/2/vh*2*tan;   // sit in the space between title and buttons
+  const free=Math.max(120,vh-padT-padB),tan=Math.tan(cam.fov*Math.PI/360),hNeed=TALL+.2,wNeed=vw<vh*.85?2.58:WIDE+.04;
+  upright=vw<vh*.85;dist=Math.max((hNeed+(upright?.9:0))*vh/free/(2*tan),wNeed*vh/(vw*.99)/(2*tan))+.12;midY=(padB-padT)/2/vh*2*tan;   // sit in the space between title and buttons
   const see=tan*dist*vw/vh,side=see>WIDE/2+.5,spare=2*tan*dist*free/vh-hNeed,gap=side?.1:clamp(spare+.12,.44,.98);   // furniture beside the quilt, or under it on a narrow screen
   if(!side)midY+=clamp((spare-(gap>.9?Math.max(0,spare-.98):0))/2,0,1)/dist;
   ground=-TALL/2-gap;den.place(side,WIDE/2,-TALL/2,gap,see,dist);
   cam.updateProjectionMatrix();}
 addEventListener('resize',fit);addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n>0&&n<=QUILTS.length&&n-1!==now)show(n-1);});
 function toCentre(cx,cy){const tan=Math.tan(cam.fov*Math.PI/360),d=dist/zoomTo;return[(cx/vw*2-1)*tan*d*vw/vh,-(cy/vh*2-1)*tan*d-midY*d];}
-function zoomAt(z,cx,cy){z=clamp(z,1,7);const a=toCentre(cx,cy),r=zoomTo/z;panXTo+=a[0]*(1-r);panYTo+=a[1]*(1-r);zoomTo=z;keep();}
-function keep(){const k=1-1/zoomTo;panXTo=clamp(panXTo,-WIDE/2*k*1.15,WIDE/2*k*1.15);panYTo=clamp(panYTo,-TALL/2*k*1.15,TALL/2*k*1.15);}
+function zoomAt(z,cx,cy){z=clamp(z,upright?.66:1,7);const a=toCentre(cx,cy),r=zoomTo/z;panXTo+=a[0]*(1-r);panYTo+=a[1]*(1-r);zoomTo=z;keep();}
+function keep(){const k=Math.max(0,1-1/zoomTo);panXTo=clamp(panXTo,-WIDE/2*k*1.15,WIDE/2*k*1.15);panYTo=clamp(panYTo,-TALL/2*k*1.15,TALL/2*k*1.15);}
 const fingers=new Map();let pinch=null,tap=0,moved=0,tapAt=[0,0];
 function used(){lastTouch=performance.now();if(!touched){touched=true;setTimeout(()=>$('hint').classList.add('gone'),2500);}}
 stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);fingers.set(e.pointerId,[e.clientX,e.clientY]);stage.classList.add('held');if(fingers.size===1)moved=0;pinch=null;used();});
@@ -188,7 +188,7 @@ for(const n of['gesturestart','gesturechange'])document.addEventListener(n,e=>e.
 const flip=()=>{used();const side=isBack();turnTo=Math.round(turnTo/Math.PI)*Math.PI+Math.PI;if(!side!==isBack())turnTo+=Math.PI;zoomTo=1;panXTo=panYTo=0;tiltTo=.03;label();};
 $('flip').onclick=flip;$('prev').onclick=()=>show(now-1);$('next').onclick=()=>show(now+1);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(now+1);else if(e.key==='ArrowLeft')show(now-1);else if(e.key==='f'||e.key==='F')flip();});
-QUILTS.forEach((q,i)=>{const b=document.createElement('button'),m=new Image();m.src='img/t'+q.id+'.jpg?v=25';m.alt='';b.append(m);b.setAttribute('aria-label',q.name);b.onclick=()=>show(i);$('tray').append(b);});
+QUILTS.forEach((q,i)=>{const b=document.createElement('button'),m=new Image();m.src='img/t'+q.id+'.jpg?v=26';m.alt='';b.append(m);b.setAttribute('aria-label',q.name);b.onclick=()=>show(i);$('tray').append(b);});
 
 /* ---------- every frame ---------- */
 let last=performance.now(),before=turn;
