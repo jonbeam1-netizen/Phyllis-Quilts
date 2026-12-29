@@ -37,8 +37,8 @@ export default [
  {
   "id": "10",
   "name": "Little Cowboy",
-  "w": 1536,
-  "h": 1536,
+  "w": 2048,
+  "h": 2048,
   "inch": 60,
   "bind": "#18181c"
  },

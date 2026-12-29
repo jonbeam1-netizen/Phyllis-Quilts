@@ -6,9 +6,6 @@ from PIL import Image,ImageFilter
 from quilts import Q
 from flatten import build,ROOT
 LONG=2048
-COW=dict(white=[(500,330),(330,520),(560,350),(500,690)],blue=[(555,225),(340,665),(695,385)],navy=[(610,285),(160,280),(300,600)],red=[(640,310),(550,130),(340,745)],
- gold=[(565,265),(420,710),(260,370),(180,740)],green=[(650,340),(130,440),(130,130)],olive=[(265,165),(265,430),(240,650)],sage=[(245,580),(245,830)],black=[(82,400),(460,900)],
- hat=[(450,430)],maroon=[(355,235),(530,770)],brown=[(600,440)],vest=[(470,495)],cactus=[(610,595)])   # sunlit spots of each fabric in the Little Cowboy photo
 def arr(q,long=LONG,m=0): im,k,mm=build(q,long,m); return np.asarray(im,float),k,mm
 def even(a,s=.5,r=.16):
     L=a.mean(2);im=Image.fromarray(L.astype('float32'),'F');h,w=L.shape;f=64/max(h,w)
@@ -52,10 +49,7 @@ def make(n):
     elif n==9:
         a,k,_=arr(q);r=int(1.1*k);a=even(a[r:],.85,.07);a=np.concatenate([a[-r:][::-1],a]);a=levels(a,mix=.3,sat=.95);a=a[5:-5,8:-8]
     elif n==10:
-        import shade;a,k,_=arr(q);y,x=np.mgrid[:a.shape[0],:a.shape[1]]*1000/a.shape[0];bad=(x<150)&(y<90)|(x<78)&(y<180)
-        a=shade.relight(a,COW,bad)[0];c=lambda v:int(v*a.shape[0]/1000);f=a[:,::-1].copy()   # top-left corner is folded away in the photo: use the top-right one
-        t=rs(f[c(78):c(173),:c(104)],c(95),c(180)-c(80));a[c(80):c(180),:c(95)]=t;t=rs(f[:c(103),:c(155)],c(150),c(105));a[:c(105),:c(150)]=t
-        a=levels(a,mix=.6);a=a[9:-9,9:-9]
+        import pieced;a=pieced.cowboy()
     elif n==13:
         a,k,_=arr(q);a=even(a,.4);c=lambda v:int(v*k)
         bl=a[c(7.54):c(8.48),c(.49):c(1.42)];br=a[c(7.54):c(8.48),c(5.81):c(6.7)]
@@ -75,8 +69,8 @@ def make(n):
         a=frame(a,org,*[c(.95)]*4);a=frame(a,pur,*[c(.74)]*4);t=c(.72);g=rs(g,t,t)
         a[:t,:t]=g;a[:t,-t:]=g[:,::-1];a[-t:,:t]=g[::-1];a[-t:,-t:]=g[::-1,::-1];a=levels(a,mix=.7)
     a=a.clip(0,255).astype('uint8');im=Image.fromarray(a)
-    if max(im.size)>(LONG if n in(4,7,8,11) else 1536): s=(LONG if n in(4,7,8,11) else 1536)/max(im.size);im=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS)
-    im=im if n in(4,7,8,11) else im.filter(ImageFilter.UnsharpMask(1.6,60,2));im.save(f'{ROOT}/build/flat{n:02d}.png');return n,im.size
+    if max(im.size)>(LONG if n in(4,7,8,10,11) else 1536): s=(LONG if n in(4,7,8,10,11) else 1536)/max(im.size);im=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS)
+    im=im if n in(4,7,8,10,11) else im.filter(ImageFilter.UnsharpMask(1.6,60,2));im.save(f'{ROOT}/build/flat{n:02d}.png');return n,im.size
 if __name__=='__main__':
     os.makedirs(ROOT+'/build',exist_ok=True)
     with Pool(5) as p:
