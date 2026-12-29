@@ -1,10 +1,10 @@
 # Phyllis Quilts: hand-off
 
 **Status**
-- Version: live is 27 (2026-12-28) at https://jonbeam1-netizen.github.io/Phyllis-Quilts/. Ready but NOT published: 35 (2026-12-29), 26 quilts
-- Last change: ten new quilts (items 4 to 12 and 14), her teddy bear on the chair, new quilts made bigger
+- Version: 35 (2026-12-29), live at https://jonbeam1-netizen.github.io/Phyllis-Quilts/ , 26 quilts
+- Last change: ten new quilts (items 4 to 12 and 14), her teddy bear on the chair, new sizes, quilts grouped by colour with Christmas last, Wedding Ring corners fixed
 - Next: whatever is open below
-- Waiting on Jon: are the new sizes right, OK to publish, real names, a shorter link (yes or no)
+- Waiting on Jon: real sizes if Phyllis knows them, real names, a shorter link (yes or no)
 
 **Open list**
 1. Sizes (`INCH` in `tools/assets.py`, `inch=` in `bright.py`, `early.py`, `winter.py`): by eye, not measured. On 2026-12-29 Jon said a lot were off and that the fence is 6 feet. Claude measured against it and shrank ten earlier quilts; Jon: "bigger!!!!". So those ten went back to their old sizes, and the new ones were made bigger than first drawn. Do not shrink quilts from a fence measurement again.
@@ -30,7 +30,7 @@ New pictures (`new pics`, 2026-12-29), all to be redrawn for the site. Jon said 
 18. Jon: bigger! Christmas Stars 67 x 86, Four Patch Diamonds 78 x 78 (was 63). Made bigger along with them, not named by Jon: Kites and Dots 69 x 90, Peach Roses 79 x 92. Red and Aqua Stars: back to 92, then "bigger still": 104 x 104.
 19. Wedding Ring: Jon circled a nick in the trim at its round corners. Cause: a crease ran through them. Fixed in `crumple()` and `hang()` in `docs/app.js`.
 
-Items 4 to 14 and 16 to 18 are built and wait for Jon to look at them. Made up in the new quilts: hidden or blurry parts, all backs except the plain dark blue one of Blue Around the World, the finished edges of Twisting Ribbons and Turquoise Stars, and the little border pictures of Christmas Stars.
+Items 4 to 14 and 16 to 18 are built and published (Jon: "Publish it", 2026-12-29). Made up in the new quilts: hidden or blurry parts, all backs except the plain dark blue one of Blue Around the World, the finished edges of Twisting Ribbons and Turquoise Stars, and the little border pictures of Christmas Stars.
 
 **Decisions**
 - No photo is pasted anywhere on the site (Jon: "no jumbled up picture anymore"). When something looks messed up, redraw it, do not patch it.
