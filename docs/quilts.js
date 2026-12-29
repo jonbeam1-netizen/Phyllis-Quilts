@@ -131,5 +131,67 @@ export default [
   "h": 2046,
   "inch": 70,
   "bind": "#70225c"
+ },
+ {
+  "id": "20",
+  "name": "Turquoise Stars",
+  "w": 1579,
+  "h": 2000,
+  "inch": 66,
+  "bind": "#921628"
+ },
+ {
+  "id": "21",
+  "name": "Kites and Dots",
+  "w": 1526,
+  "h": 2000,
+  "inch": 78,
+  "strip": "e21.jpg",
+  "each": 0.51
+ },
+ {
+  "id": "22",
+  "name": "Peach Roses",
+  "w": 1715,
+  "h": 2000,
+  "inch": 80,
+  "strip": "e22.jpg",
+  "each": 0.51
+ },
+ {
+  "id": "23",
+  "name": "Peppermint Trees",
+  "w": 1674,
+  "h": 2000,
+  "inch": 73,
+  "strip": "e23.jpg",
+  "each": 0.168
+ },
+ {
+  "id": "24",
+  "name": "Peppermint Trees, Green Border",
+  "w": 1674,
+  "h": 2000,
+  "inch": 73,
+  "strip": "e24.jpg",
+  "each": 0.168
+ },
+ {
+  "id": "25",
+  "name": "Santa",
+  "w": 2000,
+  "h": 2000,
+  "inch": 105,
+  "strip": "e25.jpg",
+  "each": 8.4
+ },
+ {
+  "id": "26",
+  "name": "Blue and Lime Sampler",
+  "w": 1576,
+  "h": 2000,
+  "inch": 66,
+  "strip": "e26.jpg",
+  "each": 0.34600000000000003
  }
 ];
