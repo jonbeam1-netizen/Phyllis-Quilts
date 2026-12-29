@@ -23,13 +23,13 @@ export default [
   "h": 2048,
   "inch": 104,
   "strip": "e04.jpg",
-  "each": 0.16
+  "each": 0.53
  },
  {
   "id": "06",
   "name": "Snail Trail Stars",
-  "w": 1114,
-  "h": 1524,
+  "w": 1507,
+  "h": 2048,
   "inch": 76,
   "strip": "e06.jpg",
   "once": 1
@@ -53,16 +53,16 @@ export default [
  {
   "id": "15",
   "name": "Fruit Stand",
-  "w": 1536,
-  "h": 1536,
+  "w": 2048,
+  "h": 2048,
   "inch": 60,
   "bind": "#421438"
  },
  {
   "id": "02",
   "name": "Blue and Green Diamonds",
-  "w": 1300,
-  "h": 1526,
+  "w": 1753,
+  "h": 2048,
   "inch": 76,
   "bind": "#c4dae8"
  },
@@ -77,11 +77,11 @@ export default [
  {
   "id": "13",
   "name": "Cowboy Boot",
-  "w": 1229,
-  "h": 1536,
+  "w": 1682,
+  "h": 2048,
   "inch": 80,
   "strip": "e13.jpg",
-  "each": 2.0
+  "each": 0.41
  },
  {
   "id": "07",
@@ -118,8 +118,8 @@ export default [
  {
   "id": "00",
   "name": "Black and White Steps",
-  "w": 1166,
-  "h": 1524,
+  "w": 1644,
+  "h": 2048,
   "inch": 75,
   "strip": "e00.jpg",
   "each": 0.36
@@ -127,8 +127,8 @@ export default [
  {
   "id": "14",
   "name": "Hearts",
-  "w": 1044,
-  "h": 1520,
+  "w": 1472,
+  "h": 2048,
   "inch": 70,
   "bind": "#70225c"
  }

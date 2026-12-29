@@ -2,7 +2,7 @@
 import math,numpy as np
 from PIL import Image,ImageDraw,ImageFilter
 from fabrics import lay
-PPI=20
+PPI=20;SEAMS=None                                                    # SEAMS: the joins of the last quilt drawn, before padding
 class Top:
     def __init__(s,w,h,seed): s.w,s.h=w,h;s.k=PPI*2;s.lab=Image.new('I',(round(w*s.k),round(h*s.k)),0);s.d=ImageDraw.Draw(s.lab);s.P=[];s.R=np.random.default_rng(seed)
     def poly(s,pts,fab,turn=None):
@@ -16,7 +16,7 @@ class Top:
             m=(L[2*y0:2*y1,2*x0:2*x1]==i).reshape(y1-y0,2,x1-x0,2).mean((1,3)).astype('float32')
             if not m.any(): continue
             f=lay(fab,m.shape,tuple(s.R.integers(0,512,2)),turn)*s.R.uniform(.97,1.02);out[y0:y1,x0:x1]+=f*m[...,None];acc[y0:y1,x0:x1]+=m
-        e=np.zeros(L.shape,'float32');e[:,1:]+=L[:,1:]!=L[:,:-1];e[1:]+=L[1:]!=L[:-1]     # sewn seams: a soft dip along every join
+        global SEAMS;e=np.zeros(L.shape,'float32');e[:,1:]+=L[:,1:]!=L[:,:-1];e[1:]+=L[1:]!=L[:-1];SEAMS=(e[:H//2*2,:W//2*2].reshape(H//2,2,W//2,2).max((1,3))>0)     # sewn seams: a soft dip along every join
         e=np.asarray(Image.fromarray(((e>0)*255).astype('uint8')).filter(ImageFilter.GaussianBlur(2.6)).resize((W//2,H//2),Image.BOX),float)/255
         return out/np.maximum(acc,.01)[...,None]*(1-np.minimum(e*.75,.26))[...,None]
 def navy():

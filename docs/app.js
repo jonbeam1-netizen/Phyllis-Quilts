@@ -28,9 +28,10 @@ function shine(){            // a soft window-lit room for the brass and varnish
 if(gl){
   gl.outputColorSpace=T.SRGBColorSpace;gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFShadowMap;
   const wall=new T.Mesh(new T.PlaneGeometry(16,12),new T.MeshStandardMaterial({map:board(),roughness:.8}));wall.position.z=-1.75;wall.receiveShadow=true;scene.add(wall);
-  scene.add(new T.HemisphereLight('#fffaf0','#b9b2a4',2.05));
-  const sun=new T.DirectionalLight('#fff3de',1.75);sun.position.set(-2.6,2.5,4.2);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;
+  scene.add(new T.HemisphereLight('#fffaf0','#b0a99b',1.7));
+  const sun=new T.DirectionalLight('#fff3de',1.75);sun.position.set(-2.7,2.7,4);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;sun.shadow.bias=-.0006;sun.shadow.normalBias=.022;
   Object.assign(sun.shadow.camera,{left:-2.4,right:2.4,top:2.2,bottom:-2.4,near:.5,far:11});scene.add(sun);
+  const rake=new T.DirectionalLight('#ffeccd',1.15);rake.position.set(-5,2.6,1.5);scene.add(rake);      // low side light that brings out every pucker
 }
 const room=gl?shine():null, RODR=.025, RODY=.104, RINGR=.043;
 const woodMat=new T.MeshStandardMaterial({map:wood(),roughness:.34,envMap:room,envMapIntensity:.75});
@@ -47,8 +48,8 @@ const pins=Array.from({length:12},()=>{const g=new T.Group(),o=part(new T.TorusG
   const e=part(new T.TorusGeometry(.0085,.0026,8,18),brass,g);e.position.y=RODY-2*RINGR+RODR+.0005;const j=part(jaw,brass,g);j.position.y=-.002;hanger.add(g);return g;});
 
 /* ---------- the cloth ---------- */
-const NU=72,NV=84,THICK=.013,COLS=NU+1,ROWS=NV+1,COUNT=COLS*ROWS;
-const mid=new Float32Array(COUNT*3), nor=new Float32Array(COUNT*3), flat=new Float32Array(COUNT*2), loose=new Float32Array(COUNT);
+const NU=104,NV=120,THICK=.013,COLS=NU+1,ROWS=NV+1,COUNT=COLS*ROWS;
+const mid=new Float32Array(COUNT*3), nor=new Float32Array(COUNT*3), flat=new Float32Array(COUNT*2), loose=new Float32Array(COUNT), wrinkle=new Float32Array(COUNT*3);
 function sheet(back){
   const g=new T.BufferGeometry(),ix=[];g.setAttribute('position',new T.BufferAttribute(new Float32Array(COUNT*3),3).setUsage(T.DynamicDrawUsage));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(COUNT*3),3).setUsage(T.DynamicDrawUsage));g.setAttribute('uv',new T.BufferAttribute(new Float32Array(COUNT*2),2));
   for(let j=0;j<NV;j++)for(let i=0;i<NU;i++){const a=j*COLS+i,b=a+1,c=a+COLS,d=c+1;back?ix.push(a,b,c,b,d,c):ix.push(a,c,b,b,c,d);}
@@ -61,11 +62,25 @@ function trim(){
   for(let k=0;k<RN;k++)for(let r=0;r<RING-1;r++){const a=k*RING+r,b=a+1,c=a+RING,d=c+1;ix.push(a,c,b,b,c,d);}
   g.setIndex(ix);return g;}
 const gF=sheet(false),gB=sheet(true),gT=trim();
-const mF=new T.MeshStandardMaterial({roughness:.93}),mB=new T.MeshStandardMaterial({roughness:.93}),mT=new T.MeshStandardMaterial({roughness:.9,side:T.DoubleSide});
+const under={roughness:.93,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:6},mF=new T.MeshStandardMaterial(under),mB=new T.MeshStandardMaterial(under),mT=new T.MeshStandardMaterial({roughness:.9,side:T.DoubleSide});
 const cloth=new T.Group();for(const[g,m]of[[gF,mF],[gB,mB],[gT,mT]]){const o=new T.Mesh(g,m);o.castShadow=o.receiveShadow=true;o.frustumCulled=false;cloth.add(o);}
 hanger.add(cloth);cloth.visible=false;
 let Wd=1.6,Hd=2,top0=1;
 
+// soft random hills, the same every time for the same quilt
+function hills(seed){const g=new Float32Array(4096);let s=seed*7919+17;for(let i=0;i<4096;i++){s=(s*16807)%2147483647;g[i]=s/1073741823-1;}
+  return(x,y)=>{x+=20;y+=20;const i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j,u=a*a*a*(a*(a*6-15)+10),v=b*b*b*(b*(b*6-15)+10),q=(m,n)=>g[(m&63)+(n&63)*64];return(q(i,j)*(1-u)+q(i+1,j)*u)*(1-v)+(q(i,j+1)*(1-u)+q(i+1,j+1)*u)*v;};}
+function crumple(q,n){       // how a used quilt really hangs: slack between the clips, soft creases, dents, an edge that is not ruler straight
+  const h=hills(+q.id+3);
+  for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){const k=j*COLS+i,x=flat[k*2],y=flat[k*2+1],l=loose[k],free=.3+.7*Math.min(1,l*3.2);
+    const wx=x+.09*h(x*3+9,y*3),wy=y+.09*h(x*3,y*3+31);          // bend the creases so they wander
+    const fold=1-Math.abs(h(wx*3.1+wy*1.2,wy*2.2-wx*.7))*2.6,crease=1-Math.abs(h(wx*6.2-wy*2.6+5,wy*5.1+wx*2+40))*2.4,dent=h(x*9.5+3,y*9.5+11);
+    const calmEdge=q.rings?1:clamp(Math.min(Wd/2-Math.abs(x),y,Hd-y)/.07,.25,1);   // the sewn trim keeps the edge smoother
+    wrinkle[k*3+2]=free*(.017*fold+calmEdge*(.0095*crease+.0062*dent));
+    const e=Math.max(0,1-(Wd/2-Math.abs(x))/.16),b=Math.max(0,1-(Hd-y)/.16);
+    wrinkle[k*3]=.0045*h(x*5+50,y*5)+e*.005*h(7,y*7.5)*Math.sign(x);
+    const s=q.rings?i/NU*q.rings-.5:(i/NU-.02)/.96*(n-1),sag=q.rings?0:Math.max(0,.5-.5*Math.cos(s*TAU))*Math.exp(-y*9);
+    wrinkle[k*3+1]=.0045*h(x*5,y*5+70)+b*.006*h(x*7.5,3)+sag*.015;wrinkle[k*3+2]+=sag*.017*(Math.round(s-.5)%2?1:-.55);}}
 function shape(q){           // lay the quilt out flat: where every point of the cloth sits
   const big=q.inch/50;   // real size: 1 = 50 inches
   Wd=q.w>=q.h?big:big*q.w/q.h;Hd=q.w>=q.h?big*q.h/q.w:big;top0=Hd/2;
@@ -77,7 +92,7 @@ function shape(q){           // lay the quilt out flat: where every point of the
       flat[k*2]=(u-.5)*Wd*.93;flat[k*2+1]=(v*Hd-.0)*.93+.035*Hd;uF.setXY(k,(x+.35)/(R+.7),1-(y+.35)/(R+.7));}
     else{flat[k*2]=(u-.5)*Wd;flat[k*2+1]=v*Hd;uF.setXY(k,u,1-v);}
     loose[k]=clamp(flat[k*2+1]/Hd,0,1);uB.setXY(k,-flat[k*2]/1.05,-flat[k*2+1]/1.05);}
-  uF.needsUpdate=uB.needsUpdate=true;puffF.repeat.set(1.6*Wd,1.6*Hd);
+  uF.needsUpdate=uB.needsUpdate=true;
   const ut=gT.attributes.uv;let len=0;const per=[];
   for(let k=0;k<=RN;k++){per.push(len);const a=rim[k%RN],b=rim[(k+1)%RN];len+=Math.hypot(flat[a*2]-flat[b*2],flat[a*2+1]-flat[b*2+1]);}
   const side=k=>{const W=2*(q.w+q.h);return k<=NU?k/NU*q.w/W:k<=NU+NV?(q.w+(k-NU)/NV*q.h)/W:k<=2*NU+NV?(q.w+q.h+(k-NU-NV)/NU*q.w)/W:(2*q.w+q.h+(k-2*NU-NV)/NV*q.h)/W;};
@@ -86,14 +101,15 @@ function shape(q){           // lay the quilt out flat: where every point of the
   const X=Wd/2+.075,ry=top0+RODY;rod.scale.y=2*X;rod.position.y=ry;ends.forEach((e,i)=>e.position.set((i?1:-1)*X,ry,0));woodMat.map.repeat.set(1,1);
   cords.forEach((c,i)=>{const s=i?1:-1,x=s*(X-.032),y=ry+RODR+.012,h=1.6,l=Math.hypot(x*.8,h);c.scale.y=l;c.position.set(x*.6,y+h/2,0);c.rotation.z=Math.atan2(x*.8,h);knots[i].position.set(x,ry,0);ropeMap.repeat.set(2,34);});
   const n=R?R:clamp(Math.round(Wd/.19),5,12);pins.forEach((p,i)=>{p.visible=i<n;p.userData.k=Math.round(R?(i+.5)/n*NU:(.02+.96*i/(n-1))*NU);});
+  crumple(q,n);
 }
 const drape={wave:0,swing:0,swingV:0,twist:0,twistV:0,phase:0};
 function hang(t){            // folds, breeze, and the lag when it is spun
   const{swing,twist,phase}=drape,am=.036;
   for(let k=0;k<COUNT;k++){const x=flat[k*2],y=flat[k*2+1],l=loose[k],f=Math.pow(l,.85)*(.55+.45*l),a=x*3.1+phase,edge=Math.abs(x)/(Wd/2);
-    const z=am*(.12+f)*(Math.sin(a*1.9+Math.sin(t*.55+l*1.2)*.32)+.55*Math.sin(a*4.1+1.3+l*.7)+.25*Math.sin(a*7.3+y*1.1))+.012*l*Math.sin(t*.8+x*2+y)+swing*l*l+.05*l*l*edge*edge*Math.sin(phase+x*2);
-    const xx=x*(1-.022*f)-.008*f*Math.cos(a*1.9)*1.2,tw=twist*l*l,c=Math.cos(tw),s=Math.sin(tw);
-    mid[k*3]=xx*c+z*s;mid[k*3+1]=top0-y+.004*Math.sin(a*1.9)*l;mid[k*3+2]=z*c-xx*s;}
+    const z=am*(.12+f)*(Math.sin(a*1.9+Math.sin(t*.55+l*1.2)*.32)+.55*Math.sin(a*4.1+1.3+l*.7)+.25*Math.sin(a*7.3+y*1.1))+.012*l*Math.sin(t*.8+x*2+y)+swing*l*l+.05*l*l*edge*edge*Math.sin(phase+x*2)+wrinkle[k*3+2];
+    const xx=x*(1-.022*f)+wrinkle[k*3]-.008*f*Math.cos(a*1.9)*1.2,tw=twist*l*l,c=Math.cos(tw),s=Math.sin(tw);
+    mid[k*3]=xx*c+z*s;mid[k*3+1]=top0-y-wrinkle[k*3+1]+.004*Math.sin(a*1.9)*l;mid[k*3+2]=z*c-xx*s;}
   for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){const k=j*COLS+i,l=(i?k-1:k)*3,r=(i<NU?k+1:k)*3,u=(j?k-COLS:k)*3,d=(j<NV?k+COLS:k)*3;
     const ax=mid[r]-mid[l],ay=mid[r+1]-mid[l+1],az=mid[r+2]-mid[l+2],bx=mid[u]-mid[d],by=mid[u+1]-mid[d+1],bz=mid[u+2]-mid[d+2];
     let x=ay*bz-az*by,y=az*bx-ax*bz,z=ax*by-ay*bx;const m=1/(Math.hypot(x,y,z)||1);nor[k*3]=x*m;nor[k*3+1]=y*m;nor[k*3+2]=z*m;}
@@ -104,7 +120,7 @@ function hang(t){            // folds, breeze, and the lag when it is spun
     let tx=mid[b]-mid[c],ty=mid[b+1]-mid[c+1],tz=mid[b+2]-mid[c+2];     // along the edge, then outwards
     let ex=ty*nz-tz*ny,ey=tz*nx-tx*nz,ez=tx*ny-ty*nx;const m=-1/(Math.hypot(ex,ey,ez)||1);ex*=m;ey*=m;ez*=m;
     for(let r=0;r<RING;r++){let e,h,ne,nh;
-      if(r===0||r===RING-1){const s=r?-1:1;e=-.021;h=s*(THICK+.0012);ne=-.35;nh=s*.94;}
+      if(r===0||r===RING-1){const s=r?-1:1;e=-.021;h=s*(THICK+.0026);ne=-.35;nh=s*.94;}
       else{const g=(r-1)/(RING-3)*Math.PI-Math.PI/2;e=.0065*Math.cos(g)+(r===1||r===RING-2?-.004:0);h=-Math.sin(g)*(THICK+.0042);ne=Math.cos(g);nh=-Math.sin(g);}
       const o=(q*RING+r)*3;pT[o]=mid[a]+ex*e+nx*h;pT[o+1]=mid[a+1]+ey*e+ny*h;pT[o+2]=mid[a+2]+ez*e+nz*h;nT[o]=ex*ne+nx*nh;nT[o+1]=ey*ne+ny*nh;nT[o+2]=ez*ne+nz*nh;}}
   for(const g of[gF,gB,gT]){g.attributes.position.needsUpdate=true;g.attributes.normal.needsUpdate=true;}
@@ -113,13 +129,13 @@ function hang(t){            // folds, breeze, and the lag when it is spun
 
 /* ---------- pictures ---------- */
 const store=new Map(), aniso=gl?Math.min(8,gl.capabilities.getMaxAnisotropy()):1;
-const puffF=loader.load('img/puff.jpg'),puffB=loader.load('img/puff.jpg');for(const p of[puffF,puffB])p.wrapS=p.wrapT=T.RepeatWrapping;
-mF.bumpMap=puffF;mF.bumpScale=.9;mB.bumpMap=puffB;mB.bumpScale=1.1;
-function fetchTex(file,wrap){
+const puffB=loader.load('img/nb.jpg?v=8');puffB.wrapS=puffB.wrapT=T.RepeatWrapping;puffB.anisotropy=aniso;
+mB.normalMap=puffB;mB.normalScale.set(1.15,1.15);mF.normalScale.set(1.15,1.15);
+function fetchTex(file,wrap,relief){
   if(store.has(file)){const p=store.get(file);store.delete(file);store.set(file,p);return p;}
-  const p=loader.loadAsync('img/'+file+'?v=7').then(t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=aniso;if(wrap)t.wrapS=t.wrapT=T.RepeatWrapping;return t;});
+  const p=loader.loadAsync('img/'+file+'?v=8').then(t=>{if(!relief)t.colorSpace=T.SRGBColorSpace;t.anisotropy=aniso;if(wrap)t.wrapS=t.wrapT=T.RepeatWrapping;return t;});
   p.catch(()=>store.delete(file));store.set(file,p);return p;}
-const files=q=>[['q'+q.id+'.jpg',0],['b'+q.id+'.jpg',1],...(q.strip?[[q.strip,1]]:[])];
+const files=q=>[['q'+q.id+'.jpg',0],['b'+q.id+'.jpg',1],['n'+q.id+'.jpg',0,1],...(q.strip?[[q.strip,1]]:[])];
 function tidy(){             // phones run out of memory if every quilt stays loaded
   const keep=new Set();for(const d of[0,1,-1])for(const f of files(QUILTS[(now+d+QUILTS.length)%QUILTS.length]))keep.add(f[0]);
   for(const[f,p]of store)if(!keep.has(f)){store.delete(f);p.then(t=>t.dispose()).catch(()=>{});}}
@@ -132,11 +148,11 @@ async function show(i,first){
   now=(i+QUILTS.length)%QUILTS.length;const q=QUILTS[now],mine=++ticket;
   $('name').textContent=q.name;$('count').textContent=`${now+1} of ${QUILTS.length}`;history.replaceState(null,'','#'+(now+1));
   [...$('tray').children].forEach((b,n)=>{b.setAttribute('aria-current',n===now);if(n===now)b.scrollIntoView({inline:'center',block:'nearest',behavior:first?'auto':'smooth'});});
-  if(!gl){$('plain').querySelector('img').src='img/q'+q.id+'.jpg?v=7';return;}
+  if(!gl){$('plain').querySelector('img').src='img/q'+q.id+'.jpg?v=8';return;}
   const slow=setTimeout(()=>$('wait').classList.add('on'),180);
   try{
-    const[f,b,s]=await Promise.all(files(q).map(x=>fetchTex(...x)));if(mine!==ticket)return;
-    mF.map=f;mB.map=b;mT.map=s||null;mT.color.set(s?'#ffffff':q.bind);for(const m of[mF,mB,mT])m.needsUpdate=true;
+    const[f,b,n,s]=await Promise.all(files(q).map(x=>fetchTex(...x)));if(mine!==ticket)return;
+    mF.map=f;mF.normalMap=n;mB.map=b;mT.map=s||null;mT.color.set(s?'#ffffff':q.bind);for(const m of[mF,mB,mT])m.needsUpdate=true;
     shape(q);drape.phase=now*1.7+.6;cloth.visible=true;zoomTo=1;panXTo=panYTo=0;if(!first){turnTo=Math.round(turnTo/TAU)*TAU-.2;turn=turnTo-1.1;}else{turn=-1.5;}tiltTo=.03;drape.swingV=.5;label();fit();
     for(const d of[1,-1])files(QUILTS[(now+d+QUILTS.length)%QUILTS.length]).forEach(x=>fetchTex(...x).catch(()=>{}));tidy();
   }catch(e){if(mine===ticket)$('count').textContent='That picture did not load. Tap an arrow to try again.';}
@@ -169,7 +185,7 @@ for(const n of['gesturestart','gesturechange'])document.addEventListener(n,e=>e.
 const flip=()=>{used();const side=isBack();turnTo=Math.round(turnTo/Math.PI)*Math.PI+Math.PI;if(!side!==isBack())turnTo+=Math.PI;zoomTo=1;panXTo=panYTo=0;tiltTo=.03;label();};
 $('flip').onclick=flip;$('prev').onclick=()=>show(now-1);$('next').onclick=()=>show(now+1);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(now+1);else if(e.key==='ArrowLeft')show(now-1);else if(e.key==='f'||e.key==='F')flip();});
-QUILTS.forEach((q,i)=>{const b=document.createElement('button'),m=new Image();m.src='img/t'+q.id+'.jpg?v=7';m.alt='';b.append(m);b.setAttribute('aria-label',q.name);b.onclick=()=>show(i);$('tray').append(b);});
+QUILTS.forEach((q,i)=>{const b=document.createElement('button'),m=new Image();m.src='img/t'+q.id+'.jpg?v=8';m.alt='';b.append(m);b.setAttribute('aria-label',q.name);b.onclick=()=>show(i);$('tray').append(b);});
 
 /* ---------- every frame ---------- */
 let last=performance.now(),before=turn;

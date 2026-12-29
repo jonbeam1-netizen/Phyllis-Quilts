@@ -58,7 +58,7 @@ def make(U=305):
                 r=mean[nm][1:6];g=c.mean()/r.mean();z=np.abs(c/g-r).mean()+18*abs(np.log(g/.75))
                 if best is None or z<best[0]: best=(z,nm)
         return best
-    N=round(6.7*L);out=np.full((N,N,3),(236,227,203),'uint8');P=.35;rng=np.random.default_rng(21);last=[]
+    N=round(6.7*L);sew=np.zeros((N,N),'uint8');out=np.full((N,N,3),(236,227,203),'uint8');P=.35;rng=np.random.default_rng(21);last=[]
     for hz in(1,0):
         for r in range(-1,8):
             for c in range(-1,8):
@@ -76,6 +76,6 @@ def make(U=305):
                 j={(1,0):0,(0,1):-1,(-1,0):2,(0,-1):1}[d];o=np.rot90(o,j);M=np.rot90(wedge,j)
                 x0=round(((c if hz else c-.5)+P)*L);y0=round(((r-.5 if hz else r)+P)*L);X0,Y0=max(0,x0),max(0,y0);X1,Y1=min(N,x0+L),min(N,y0+L)
                 if X1<=X0 or Y1<=Y0: continue
-                sl=(slice(Y0-y0,Y1-y0),slice(X0-x0,X1-x0));t=out[Y0:Y1,X0:X1];t[M[sl]]=o[sl][M[sl]]
+                sl=(slice(Y0-y0,Y1-y0),slice(X0-x0,X1-x0));t=out[Y0:Y1,X0:X1];t[M[sl]]=o[sl][M[sl]];sew[Y0:Y1,X0:X1][M[sl]]=np.rot90(e>0,j)[sl][M[sl]]
     im=Image.fromarray(out).resize((round(6.7*U),)*2,Image.LANCZOS)
-    return np.asarray(im,float),why
+    return np.asarray(im,float),np.asarray(Image.fromarray(sew*255).resize(im.size,Image.BOX))>60

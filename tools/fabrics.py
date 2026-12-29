@@ -125,3 +125,262 @@ REC.update({
  'bO':((240,160,62),lambda c:bursts(c,(252,226,184),7,46)),'bB':((84,126,216),lambda c:dots(c,(222,232,250),2.3,24)),
 })
 ALT.update({'aB':(0,(172,104,38),.8),'aN':(0,(36,50,80),1),'aR':(0,(158,20,34),.9),'aG':(0,(196,224,178),.9),'aC':(0,(250,244,228),.6),'gR':(0,(228,66,96),.8),'gT':(0,(120,206,176),.9),'gV':(0,(48,18,48),.8),'rS':(0,(214,48,88),.9),'rM':(0,(190,14,78),.8),'rD':(0,(124,8,38),1),'rB':(0,(160,8,44),1)})
+from prints import heart
+def grid(nx,ny,off=False):                                           # even rows of places, seamless; off = every second row shifted
+    for j in range(ny):
+        for i in range(nx): yield (i+(.5 if off and j%2 else 0)+.25)*N/nx,(j+.5)*N/ny
+def mixc(a,b,t): return tuple(int(a[i]+(b[i]-a[i])*t) for i in range(3))
+def zigzag(c,col,n,m,amp,w):
+    for j in range(-1,n+1):
+        y=(j+.5)*N/n;c.d.line([(i*N/m/2,y+(amp if i%2 else -amp)*K) for i in range(-1,2*m+2)],fill=tuple(col),width=round(w*K),joint='curve')
+def scrolls(c,ink,soft):                                             # big black scrolls with beads, little curls, clubs and hearts
+    big=c.spots(168,3000)
+    for x,y,_ in big:
+        f=c.R.choice([-1,1]);T=c.at(x,y,c.R.random()*TAU);c.line(T,[(a,b*f) for a,b in spiral(72,1.7,54,.8)],ink,4);c.line(T,[((72+u*34)*math.cos(-u*1.7),(72+u*34)*math.sin(-u*1.7)*f) for u in np.linspace(0,1,16)],ink,4)
+        for a in np.linspace(.3,5.4,19): c.dot(T,84*math.cos(a),84*math.sin(a)*f,3.4,ink)
+        for a in np.linspace(.9,4.6,7): c.line(T,[(52*math.cos(a)+u,52*math.sin(a)*f+v) for u,v in spiral(9,1.2,14)],ink,2.4)
+        c.poly(T,heart(17),soft)
+        for a in(1.2,2.4,3.6): c.dot(T,29*math.cos(a),29*math.sin(a)*f,5,ink)
+    for x,y,_ in c.spots(50,4000,pre=[(a,b,150) for a,b,_ in big]):
+        T=c.at(x,y,c.R.random()*TAU);k=c.R.random()
+        if k<.62: c.line(T,spiral(19,1.5,24),ink,2.8);c.line(T,[(19,0),(24,14),(20,30)],ink,2.8)
+        elif k<.82: [c.dot(T,8*math.cos(a),8*math.sin(a),6.5,ink) for a in(0,2.1,4.2)];c.line(T,[(0,0),(-13,8)],ink,2.6)
+        else: c.poly(T,heart(12),soft)
+def tusks(c,g,hi):                                                   # black print with grey banded curls and little bones
+    big=c.spots(70,5000)
+    for x,y,_ in big:
+        f=c.R.choice([-1,1]);T=c.at(x,y,c.R.random()*TAU);P=[(a,b*f) for a,b in spiral(38,.95,30,.55)];c.line(T,P,g,11);c.line(T,P,(30,30,33),6.5)
+        for (a,b),(a2,b2) in zip(P[::3],P[1::3]): d=math.hypot(a2-a,b2-b) or 1;u,v=-(b2-b)/d*4.4,(a2-a)/d*4.4;c.line(T,[(a-u,b-v),(a+u,b+v)],hi,2.4)
+    for x,y,_ in c.spots(26,5000,pre=[(a,b,78) for a,b,_ in big]):
+        T=c.at(x,y,c.R.random()*TAU);c.leaf(T,-15,0,0,30,8,g);c.dot(T,14,7,2.6,hi)
+def beads(c,col,line):                                               # upright strings of drop beads
+    for i in range(34):
+        x=(i+.5)*N/34;c.d.line([(x,0),(x,N)],fill=tuple(line),width=3*K)
+        for j in range(18): T=c.at(x,(j+.5)*N/18);f=1 if i%2 else -1;c.leaf(T,0,-26*f,math.pi/2*f,36,17,col);c.dot(T,0,20*f,5,col)
+def meadow(c,big,small,butter=True):                                  # tossed daisies
+    P=c.spots(74,4000)
+    for i,(x,y,_) in enumerate(P):
+        T=c.at(x,y,c.R.random()*TAU);k=c.R.random();r=c.R.uniform(20,31)
+        if butter and k<.12:
+            for f in(-1,1): c.leaf(T,0,0,f*.75,38,26,(226,128,38));c.leaf(T,0,0,f*2.2,28,20,(238,152,54));c.line(T,[(4*f,2),(30*f,25*1)],(60,28,24),2.4)
+            c.line(T,[(-9,0),(13,0)],(50,24,24),5)
+        else: a,m=big[c.R.integers(len(big))];c.flower(T,0,0,r,12,a,m,w=.36)
+    for x,y,_ in c.spots(35,5000,pre=[(a,b,70) for a,b,_ in P]):
+        T=c.at(x,y,c.R.random()*TAU);k=c.R.random();s=small[c.R.integers(len(small))]
+        if k<.45: c.dot(T,0,0,c.R.uniform(4,9),s)
+        else: c.flower(T,0,0,14,6,s,(250,214,96),w=.5)
+def forest(c,fern,gold,bud,curl):                                     # gold hearts, ferns, mushrooms and buds on a dark ground
+    P=c.spots(128,4000)
+    for x,y,_ in P:
+        T=c.at(x,y,c.R.random()*TAU);c.poly(T,heart(50),gold);c.poly(T,heart(41),mixc(gold,(255,220,130),.45));c.poly(T,heart(35),gold);c.poly(T,heart(19),(214,112,44))
+        for i in range(9): a=.5+i*.27;c.dot(T,44*math.cos(a),44*math.sin(a)-4,2.6,(250,236,200))
+    for x,y,_ in c.spots(50,6000,pre=[(a,b,128) for a,b,_ in P]):
+        T=c.at(x,y,c.R.random()*TAU);k=c.R.random()
+        if k<.5:
+            c.line(T,[(-34,0),(34,0)],fern,2.6)
+            for i in range(7):
+                for f in(-1,1): c.leaf(T,-30+i*9,0,f*.95,25-i*2,7,fern)
+        elif k<.72: c.line(T,[(0,0),(3,26)],(240,232,220),5);c.poly(T,[(20*math.cos(t),16*math.sin(t)) for t in np.linspace(math.pi,TAU,14)],(208,58,60));[c.dot(T,u,v,2.8,(250,242,232)) for u,v in((-10,-5),(0,-10),(9,-5),(1,-3))]
+        else: c.line(T,[(-28,18),(-6,6),(6,0)],(150,150,60),2.6);c.leaf(T,-14,10,2.6,18,8,(150,150,60));c.dot(T,12,-3,9,bud);c.leaf(T,2,4,-.9,18,8,(170,170,70));c.leaf(T,2,4,.2,18,8,(170,170,70))
+    for x,y,_ in c.spots(120,2000): c.line(c.at(x,y,c.R.random()*TAU),spiral(20,1.4,20),curl,1.6)
+def tulips(c,stem,bud,gap=92,z=1):                                    # thin wandering stems with little three-petal buds
+    for x,y,_ in c.spots(gap,4000):
+        T=c.at(x,y,c.R.uniform(-.8,.8)+(math.pi if c.R.random()<.2 else 0));f=c.R.choice([-1,1]);c.line(T,[(0,0),(6*f*z,22*z),(2*f*z,46*z),(-10*f*z,66*z)],stem,2.2);c.line(T,[(5*f*z,30*z),(22*f*z,20*z)],stem,2)
+        for a in(-2.05,-1.57,-1.09): c.leaf(T,0,2,a,20*z,8*z,bud)
+        for a in(-.9,-.45): c.leaf(T,22*f*z,20*z,a if f>0 else math.pi-a,14*z,6*z,bud)
+def marble(c,cols,n=5200):                                            # linen-like mottling
+    for _ in range(n): x,y=c.R.random(2)*N;w,h=c.R.uniform(3,15),c.R.uniform(1,4);c.poly(c.at(x,y),[(-w,0),(0,-h),(w,0),(0,h)],tuple(cols[c.R.integers(len(cols))])+(90,))
+def check(c,line,n,w):
+    for i in range(n): v=(i+.5)*N/n;c.d.line([(v,0),(v,N)],fill=tuple(line),width=round(w*K));c.d.line([(0,v),(N,v)],fill=tuple(line),width=round(w*K))
+def bullseye(c):                                                      # olive rings and blue squares, turn about
+    for i,(x,y) in enumerate(grid(22,22)):
+        T=c.at(x,y)
+        if (i%22+i//22)%2: c.poly(T,[(18*math.cos(a+math.pi/8),18*math.sin(a+math.pi/8)) for a in np.arange(8)*math.pi/4],(38,38,62));c.poly(T,[(14.5*math.cos(a+math.pi/8),14.5*math.sin(a+math.pi/8)) for a in np.arange(8)*math.pi/4],(62,74,178))
+        else:
+            for r,k in((22,(232,224,186)),(18.5,(104,106,76)),(13.5,(236,230,200)),(9.5,(70,70,58)),(5,(240,234,208))): c.dot(T,0,0,r,k)
+def ribbons(c):                                                       # blue, green, white and teal stripes, little flowers on the white
+    y=0;S=[(46,(34,82,170)),(20,(150,200,110)),(44,(240,240,228)),(20,(150,200,110)),(30,(24,34,88)),(34,(34,104,120)),(12,(20,26,64)),(34,(38,92,150)),(16,(20,26,64))]
+    for r in range(4):
+        for h,k in S:
+            c.d.rectangle((0,y*K,N,(y+h)*K),fill=k)
+            if h==44:
+                for i in range(22): c.flower(c.at((i+.5)*N/22,(y+22)*K),0,0,14,5,(40,52,120),(240,240,228),w=.7)
+            y+=h
+def waves(c):                                                         # white with big blue rolling waves
+    P=c.spots(148,4000)
+    for x,y,_ in P:
+        f=c.R.choice([-1,1]);T=c.at(x,y,c.R.random()*TAU);Q=[(a,b*f) for a,b in spiral(70,1.45,50,.75)]
+        for a,b in Q[:34:3]: c.dot(T,a*1.09,b*1.09,9,(84,88,76))
+        c.line(T,Q,(58,70,170),22);c.line(T,Q[:44],(136,146,214),7);c.line(T,Q,(34,38,110),2.4)
+    for x,y,_ in c.spots(64,3000,pre=[(a,b,150) for a,b,_ in P]): c.line(c.at(x,y,c.R.random()*TAU),spiral(20,1.4,22),(58,70,170),6)
+def tossed(c,gap,z,col,mid):
+    for x,y,_ in c.spots(gap,5000): c.flower(c.at(x,y,c.R.random()*TAU),0,0,z*c.R.uniform(.7,1.15),6,col,mid,w=.6)
+WH=(250,240,246)
+REC.update({
+ # snail trail stars
+ 'nN':((32,42,78),lambda c:specks(c,[(70,92,150),(54,72,122),(92,114,170)],3.6,15)),'nB':((176,206,238),lambda c:curls(c,(192,218,244),18,44,2.4)),'nY':((240,226,142),lambda c:dots(c,(44,44,66),3.2,21)),'nO':((214,122,36),lambda c:sprigs(c,(226,140,54),20,46)),
+ # blue and green diamonds
+ 'dn':((26,28,108),lambda c:(curls(c,(98,108,212),24,70,4.5),sprigs(c,(98,108,212),25,66))),'df':((44,102,204),lambda c:(tossed(c,58,24,(30,42,126),(180,212,248)),dots(c,(140,182,238),4,22),curls(c,(108,156,230),11,44,2.4))),
+ 'dp':((243,242,248),waves),'dr':((122,124,92),bullseye),'ds':((34,82,170),ribbons),'dg':((122,186,56),lambda c:check(c,(82,138,36),64,3.2)),'dk':((76,72,56),lambda c:marble(c,[(96,92,72),(58,54,42)],4000)),'db':((36,114,200),lambda c:None),
+ 'dz':((210,224,226),lambda c:(sprigs(c,(164,198,216),24,40),sprigs(c,(186,210,220),18,34))),'dc':((240,231,214),lambda c:None),
+ # black and white steps
+ 'kD':((25,25,28),lambda c:tusks(c,(146,146,150),(214,214,212))),'kF':((243,241,234),lambda c:scrolls(c,(28,27,30),(136,134,138))),'kH':((243,242,239),lambda c:zigzag(c,(148,146,150),30,24,13,16)),
+ 'kO':((24,23,27),lambda c:[c.dot(c.at(x,y),0,0,10.5,(244,243,238)) for x,y in grid(24,28,True)]),
+ # hearts
+ 'hG':((58,160,62),lambda c:beads(c,(20,102,46),(34,126,52))),'hM':((178,34,130),lambda c:beads(c,(128,18,92),(150,24,108))),'hN':((246,150,52),lambda c:beads(c,(224,108,30),(232,124,36))),
+ 'hD':((18,64,54),lambda c:forest(c,(48,142,128),(204,142,46),(222,84,92),(34,86,74))),'hV':((84,22,62),lambda c:forest(c,(54,128,88),(200,132,48),(206,98,190),(112,44,88))),
+ 'hA':((124,22,70),lambda c:meadow(c,[(WH,(226,84,120)),((234,140,44),(196,90,30)),((238,152,60),(120,40,30))],[(232,134,44),(214,104,38),WH,(170,52,60)])),
+ 'hO':((202,110,38),lambda c:meadow(c,[(WH,(214,66,110)),((246,190,60),(208,116,34)),(WH,(238,170,60))],[(248,196,70),WH,(160,62,34),(234,146,50)],False)),
+ 'hR':((224,72,72),lambda c:tulips(c,(240,120,96),(250,168,70))),'hr':((226,66,72),lambda c:curls(c,(234,86,88),26,90,2)),'hY':((222,164,38),lambda c:tulips(c,(150,104,36),(154,70,120))),'hL':((138,134,34),lambda c:tulips(c,(184,176,66),(240,140,60))),
+ 'hT':((202,164,126),lambda c:marble(c,[(222,192,158),(178,136,100),(212,178,142)])),'hW':((220,206,196),lambda c:marble(c,[(234,224,216),(200,182,170),(226,214,204)])),
+ 'hS':((245,243,238),lambda c:[c.flower(c.at(x,y,c.R.random()*TAU),0,0,8,4,[(226,160,130),(176,190,160),(214,190,150)][c.R.integers(3)],(240,226,200),w=.6) for x,y,_ in c.spots(52,3000)]),
+})
+ALT.update({'nN':(0,(22,30,60),1),'nB':(0,(204,224,246),.9),'nY':(0,(248,238,170),.8),'nO':(0,(238,158,70),1),'db':(0,(62,140,222),.9),'dz':(0,(232,236,230),1),'dc':(0,(248,242,228),.7),'hr':(0,(236,84,84),.8),'hR':(0,(214,56,64),.7),'hY':(0,(234,184,60),.8),'hL':(0,(154,150,48),.9),'hT':(0,(184,144,108),1),'hW':(0,(204,186,174),1),
+ 'kF':(0,(236,233,224),.4),'kH':(0,(236,235,231),.4),'hS':(0,(238,235,228),.5),'dp':(0,(232,232,244),.5)})
+# ---------- painted fruit and vegetables, piled up
+def oval(rx,ry,a,n=26,bump=0,ph=0): return [((rx*math.cos(t)*(1+bump*math.sin(3*t+ph)))*math.cos(a)-ry*math.sin(t)*math.sin(a),(rx*math.cos(t)*(1+bump*math.sin(3*t+ph)))*math.sin(a)+ry*math.sin(t)*math.cos(a)) for t in np.linspace(0,TAU,n,endpoint=False)]
+def round3(c,T,pts,lo,md,hi,z,steps=8,shine=None):                    # any outline, shaded as a solid thing lit from the upper left
+    c.poly(T,[(x*1.07+z*.05,y*1.07+z*.08) for x,y in pts],tuple(int(v*.42) for v in lo)+(200,))
+    for i in range(steps):
+        t=i/(steps-1);k=1-.8*t;col=mixc(lo,md,t*2) if t<.5 else mixc(md,hi,t*2-1);c.poly(T,[(x*k-z*.24*t,y*k-z*.27*t) for x,y in pts],col)
+    if shine: c.poly(T,[(x-z*.36,y-z*.42) for x,y in oval(z*.13,z*.07,-.6)],shine)
+def pile(c,gap,one):
+    for x,y,_ in c.spots(gap,9000): one(c.at(x,y),c.R.random()*TAU,c.R.uniform(.88,1.12))
+def leafy(c,T,a,l,w,lo=(34,96,34),hi=(120,180,76)): c.leaf(T,0,0,a,l*1.05,w*1.12,tuple(int(v*.6) for v in lo));c.leaf(T,0,0,a,l,w,lo,hi);c.leaf(T,l*.12*math.cos(a)-2,l*.12*math.sin(a)-3,a,l*.7,w*.45,mixc(lo,hi,.6))
+def calyx(c,T,x,y,z,col,n=5,a=0): [c.leaf(T,x,y,a+i*TAU/n,z,z*.4,col) for i in range(n)]
+def ruffle(c,gap,z,lo,md,hi,vein):
+    def one(T,a,k):
+        p1,p2=c.R.random(2)*TAU;P=[(z*k*(1+.1*math.sin(5*t+p1)+.09*math.sin(9*t+p2))*math.cos(t),z*k*.78*(1+.1*math.sin(5*t+p1)+.09*math.sin(9*t+p2))*math.sin(t)) for t in np.linspace(0,TAU,46,endpoint=False)];co,si=math.cos(a),math.sin(a);P=[(x*co-y*si,x*si+y*co) for x,y in P]
+        round3(c,T,P,lo,md,hi,z*k*.5,6);R=lambda x,y:(x*co-y*si,x*si+y*co);c.line(T,[R(-z*.8*k,0),R(-z*.1,3),R(z*.7*k,0)],vein,3.4)
+        for u in(-.5,-.2,.1,.36):
+            for f in(-1,1): c.line(T,[R(u*z,0),R(u*z+z*.2,f*z*.26),R(u*z+z*.3,f*z*.52)],vein,1.8)
+    pile(c,gap,one)
+def lemons(c):
+    def one(T,a,k):
+        if c.R.random()<.2: leafy(c,T,a,74,34)
+        P=oval(56*k,42*k,a)+[];P=[(x+(9*math.cos(a) if x*math.cos(a)+y*math.sin(a)>50*k else 0),y+(9*math.sin(a) if x*math.cos(a)+y*math.sin(a)>50*k else 0)) for x,y in P];round3(c,T,P,(206,138,10),(250,204,34),(255,240,130),50,8,(255,253,226))
+    pile(c,72,one)
+def apples(c):
+    def one(T,a,k): round3(c,T,oval(60*k,57*k,a,bump=.03),(104,4,18),(192,18,38),(236,84,84),60,9,(255,226,220));calyx(c,T,18*math.cos(a),20*abs(math.sin(a))+8,13,(92,30,16),6,a)
+    pile(c,92,one)
+def strawb(c):
+    def one(T,a,k):
+        co,si=math.cos(a),math.sin(a);R=lambda x,y:(x*co-y*si,x*si+y*co);P=[R(38*k*(math.cos(t)),30*k*math.sin(t)*(1-.32*math.cos(t))) for t in np.linspace(0,TAU,26,endpoint=False)];round3(c,T,P,(164,18,22),(226,48,40),(250,120,92),32)
+        for i in range(-2,4):
+            for j in(-2,-1,0,1,2):
+                u,v=i*9+(j%2)*4.5-4,j*9
+                if u*u/900+v*v/520<1: c.dot(T,*R(u,v),1.9,(250,214,120))
+        calyx(c,T,*R(-34*k,0),19,(92,150,44),6,a);c.dot(T,*R(-35*k,0),4,(150,190,80))
+    pile(c,52,one)
+def apricots(c):
+    def one(T,a,k):
+        if c.R.random()<.18: leafy(c,T,a,58,28)
+        round3(c,T,oval(39*k,36*k,a),(198,70,14),(244,136,34),(255,196,96),38);c.line(T,[(30*math.cos(a+u)*(.3+abs(u)*.5),30*math.sin(a+u)*(.3+abs(u)*.5)) for u in np.linspace(-1.3,1.3,9)],(204,82,22),2.2)
+    pile(c,58,one)
+def smalltom(c):
+    def one(T,a,k):
+        round3(c,T,oval(24*k,23*k,a),(140,12,8),(220,38,20),(250,112,66),24,7,(255,232,214))
+        if c.R.random()<.45: calyx(c,T,6,6,12,(60,110,34),5,a)
+    pile(c,36,one)
+def peppers(c):
+    C=[((190,64,8),(246,134,28),(255,200,90)),((150,14,14),(224,46,32),(250,124,84)),((186,40,14),(238,88,36),(252,160,90)),((200,132,10),(250,196,40),(255,236,140))]
+    def one(T,a,k):
+        if c.R.random()<.2: leafy(c,T,a,58,34,(74,130,44),(180,214,116));return
+        co,si=math.cos(a),math.sin(a);P=[(x*co-y*si,x*si+y*co) for x,y in [(66*k*math.cos(t),19*k*math.sin(t)*(1.1-.55*math.cos(t))+6*math.cos(2*t)) for t in np.linspace(0,TAU,26,endpoint=False)]];round3(c,T,P,*C[c.R.integers(4)],22,8,(255,248,224));c.line(T,[(-62*k*co,-62*k*si),(-76*k*co+4,-76*k*si)],(84,130,44),6)
+    pile(c,46,one)
+def cherries(c):
+    def one(T,a,k): round3(c,T,oval(23*k,21*k,a),(98,2,16),(196,14,36),(240,82,88),22,7,(255,232,230));c.line(T,[(4,-6),(18*math.cos(a),18*math.sin(a)-8),(44*math.cos(a+.3),44*math.sin(a+.3)-8)],(214,196,110),2.6)
+    pile(c,34,one)
+def potatoes(c):
+    def one(T,a,k): round3(c,T,oval(54*k,41*k,a,bump=.06,ph=a*3),(128,92,38),(200,166,92),(232,208,144),46);[c.dot(T,x,y,2.2,(140,104,52)) for x,y in c.R.uniform(-26,26,(6,2))]
+    pile(c,70,one)
+def yellows(c):
+    def one(T,a,k): round3(c,T,oval(66*k,23*k,a,bump=.03),(204,146,16),(250,212,58),(255,240,150),24);c.dot(T,62*k*math.cos(a),62*k*math.sin(a),4.5,(120,92,30))
+    pile(c,44,one)
+def onions(c):
+    def one(T,a,k):
+        round3(c,T,oval(50*k,46*k,a),(62,6,38),(132,22,82),(206,104,158),46,9,(255,226,242));co,si=math.cos(a),math.sin(a)
+        for v in(-.7,-.42,-.15,.15,.42,.7): c.line(T,[((46*k*math.cos(t))*co-(44*k*v*math.sin(t))*si,(46*k*math.cos(t))*si+(44*k*v*math.sin(t))*co) for t in np.linspace(.12,math.pi-.12,12)],(206,130,174,130),1.8)
+        c.leaf(T,46*k*co,46*k*si,a,24,11,(196,150,110))
+    pile(c,70,one)
+def bigtom(c):
+    def one(T,a,k): round3(c,T,oval(52*k,46*k,a,bump=.02),(190,52,16),(244,106,46),(255,186,128),48,8,(255,244,232));calyx(c,T,12,10,15,(214,190,96),5,a);c.dot(T,12,10,3.5,(110,120,40))
+    pile(c,72,one)
+def corn(c):
+    def one(T,a,k):
+        co,si=math.cos(a),math.sin(a);R=lambda x,y:(x*co-y*si,x*si+y*co)
+        for f in(-1,1): c.leaf(T,*R(-88*k,0),a+f*.3,130*k,36,(166,176,70),(206,212,120))
+        P=[R(86*k*math.cos(t),27*k*math.sin(t)*(1-.25*math.cos(t))) for t in np.linspace(0,TAU,26,endpoint=False)];round3(c,T,P,(168,110,10),(236,184,36),(252,222,96),26,6)
+        for i in range(-8,8):
+            for j in(-2,-1,0,1,2):
+                u,v=i*10*k+(j%2)*5,j*9.5*k
+                if (u/82/k)**2+(v/(26*k*(1-.25*u/86/k)))**2<1: q=R(u,v);c.dot(T,*q,4.6*k,(196,138,20));c.dot(T,q[0]-.8,q[1]-1,3.7*k,(250,214,78));c.dot(T,q[0]-1.6,q[1]-1.8,1.4*k,(255,246,190))
+    pile(c,70,one)
+def garlic(c):
+    def one(T,a,k):
+        co,si=math.cos(a),math.sin(a);R=lambda x,y:(x*co-y*si,x*si+y*co);P=[R(43*k*math.cos(t)*(1+(.32 if abs(math.sin(t))<.2 and math.cos(t)>0 else 0)),39*k*math.sin(t)) for t in np.linspace(0,TAU,40,endpoint=False)];round3(c,T,P,(176,164,148),(238,232,222),(255,254,250),38)
+        for v in(-.62,-.22,.22,.62): c.line(T,[R(40*k*math.cos(t),36*k*v*math.sin(t)) for t in np.linspace(.1,math.pi-.1,11)],(196,176,170),2)
+        if c.R.random()<.4: c.dot(T,*R(-20,4),8,(134,98,60));c.dot(T,*R(-20,4),4,(94,64,38))
+    pile(c,58,one)
+def citrus(c):
+    def one(T,a,k):
+        q=c.R.random()
+        if q<.3: leafy(c,T,a,70,26,(60,130,40),(190,220,110));return
+        if q<.62:
+            o=c.R.random()<.72;A,B=((244,150,26),(252,196,84)) if o else ((150,190,50),(212,230,130));c.dot(T,2,3,50*k,(120,80,20));c.dot(T,0,0,48*k,A);c.dot(T,0,0,42*k,(255,246,214))
+            for i in range(9): t=a+i*TAU/9;c.poly(T,[(5*math.cos(t),5*math.sin(t))]+[(37*k*math.cos(t+u),37*k*math.sin(t+u)) for u in(-.28,-.1,.1,.28)],B if i%2 else A)
+        elif q<.72: calyx(c,T,0,0,27,(252,250,244),5,a);c.dot(T,0,0,6,(246,206,90))
+        else: round3(c,T,oval(47*k,44*k,a),*(((200,96,8),(250,166,34),(255,216,110)) if q<.9 else ((96,138,24),(168,206,64),(220,238,140))),44,8,(255,250,226))
+    pile(c,50,one)
+def peas(c):
+    def one(T,a,k): round3(c,T,[(x,y+7*math.cos(x/30)) for x,y in oval(58*k,12*k,a)],(66,122,34),(134,194,78),(196,230,140),13,5);c.line(T,[(54*k*math.cos(a)*u,54*k*math.sin(a)*u+7*math.cos(54*k*math.cos(a)*u/30)) for u in np.linspace(-1,1,9)],(84,142,46),1.6)
+    pile(c,27,one)
+def plums(c):
+    def one(T,a,k):
+        round3(c,T,oval(38*k,35*k,a),(28,8,28),(76,26,62),(138,84,132),36,8,(222,216,246));c.poly(T,[(x+13,y+14) for x,y in oval(13,5,-.8)],(104,96,164,120))
+        if c.R.random()<.3: c.line(T,[(0,-8),(12*math.cos(a),12*math.sin(a)-14),(34*math.cos(a),34*math.sin(a)-18)],(206,176,130),2.8)
+    pile(c,54,one)
+REC.update({
+ 'fL':((150,104,14),lemons),'fA':((48,4,12),apples),'fS':((92,16,16),strawb),'fC':((130,52,10),apricots),'fT':((86,8,6),smalltom),'fP':((110,30,14),peppers),'fH':((64,4,12),cherries),'fO':((74,52,26),potatoes),'fB':((178,126,18),yellows),
+ 'fN':((40,6,28),onions),'fM':((132,44,16),bigtom),'fZ':((66,46,18),corn),'fG':((86,72,60),garlic),'fU':((120,110,30),citrus),'fE':((48,88,28),peas),'fQ':((22,8,24),plums),
+ 'fV':((16,60,24),lambda c:ruffle(c,56,58,(26,104,42),(82,178,78),(158,222,128),(188,232,160))),'fK':((44,16,34),lambda c:(ruffle(c,74,60,(58,18,42),(112,52,78),(176,140,140),(222,220,180)),ruffle(c,120,50,(120,120,84),(186,200,146),(226,234,196),(240,242,216)))),
+ 'fX':((88,34,78),lambda c:marble(c,[(104,46,92),(72,24,64)],3000)),'fY':((240,92,40),lambda c:None),
+})
+ALT.update({'fX':(0,(60,16,52),.9),'fY':(0,(250,120,60),.7)})
+# ---------- cowboy boot prints
+def blob(P,n=5):
+    P=np.array(P,float);o=[]
+    for i in range(len(P)):
+        a,b,c,d=P[i-1],P[i],P[(i+1)%len(P)],P[(i+2)%len(P)]
+        for t in np.linspace(0,1,n,endpoint=False): o.append(tuple(.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t**3)))
+    return o
+HORSE=blob([(1.02,-.44),(.9,-.62),(.82,-.72),(.79,-.84),(.73,-.72),(.55,-.55),(.36,-.32),(.05,-.25),(-.28,-.31),(-.47,-.2),(-.51,-.02),(-.42,.14),(-.5,.36),(-.47,.64),(-.38,.65),(-.4,.38),(-.25,.15),(-.05,.13),(.16,.15),(.23,.22),(.2,.42),(.15,.64),(.25,.65),(.29,.42),(.37,.16),(.46,-.02),(.6,-.24),(.74,-.42),(.88,-.36),(.99,-.35)])
+FAR=[blob([(-.36,.02),(-.2,.08),(-.2,.24),(-.29,.4),(-.2,.6),(-.28,.63),(-.38,.4),(-.32,.22)]),blob([(.24,.05),(.42,.05),(.46,.22),(.58,.34),(.52,.52),(.46,.5),(.49,.37),(.36,.26)])]
+MANE=blob([(.82,-.78),(.7,-.74),(.5,-.62),(.28,-.42),(.24,-.26),(.36,-.3),(.46,-.36),(.58,-.44),(.68,-.6)]);TAIL=blob([(-.45,-.22),(-.6,-.22),(-.76,-.02),(-.8,.22),(-.72,.3),(-.62,.12),(-.5,.0)])
+COATS=[((124,50,30),(30,20,20),None),((178,94,42),(120,58,26),None),((206,166,112),(70,48,34),None),((222,214,202),(150,140,130),None),((240,234,224),(110,64,44),(132,66,42)),((92,54,38),(26,18,18),None),((196,120,62),(236,214,176),None)]
+def horses(c,z,gap):
+    for x,y,_ in sorted(c.spots(gap,5000),key=lambda p:p[1]):
+        f=c.R.choice([-1,1]);T=c.at(x,y,c.R.uniform(-.1,.1));q=z*c.R.uniform(.88,1.1);b,m,s=COATS[c.R.integers(len(COATS))];g=lambda P,k=1,u=0,v=0:[((a*k+u)*q*f,(e*k+v)*q) for a,e in P];dk=tuple(int(v*.66) for v in b)
+        c.poly(T,[(a,e+q*.64) for a,e in oval(q*.7,q*.07,0)],(168,140,106,120))
+        for P in FAR: c.poly(T,g(P),dk)
+        c.poly(T,g(TAIL),m);c.poly(T,g(HORSE),dk);c.poly(T,g(HORSE,.95,.004,-.022),b);c.poly(T,g(oval(.36,.1,-.03),1,-.04,-.13),mixc(b,(255,244,226),.22))
+        if s: [c.poly(T,g(blob(P)),s) for P in([(-.4,-.2),(-.2,-.24),(-.1,-.1),(-.24,.06),(-.42,.0)],[(.2,-.22),(.38,-.24),(.44,-.06),(.3,.06),(.16,-.04)],[(.66,-.6),(.8,-.6),(.86,-.46),(.72,-.44)])]
+        c.poly(T,g(MANE),m);c.dot(T,.82*q*f,-.57*q,q*.022,(20,14,14))
+def hats(c,z,gap):
+    from pieced import HAT
+    for x,y,_ in c.spots(gap,5000):
+        T=c.at(x,y,c.R.uniform(-.7,.7));b=[(214,188,150),(178,140,100),(232,218,194),(150,112,78)][c.R.integers(4)];P=[((u-.5)*z,(v-.5)*z) for u,v in blob(HAT)];c.poly(T,[(a,e+z*.05) for a,e in P],(12,14,24));c.poly(T,P,tuple(int(v*.72) for v in b));c.poly(T,[(a*.94,e*.93-z*.035) for a,e in P],b)
+        c.poly(T,[(-.2*z,.0),(0,.05*z),(.2*z,.0),(.205*z,.055*z),(0,.11*z),(-.205*z,.055*z)],(70,44,32));c.line(T,[(-.07*z,-.22*z),(0,-.14*z),(.07*z,-.22*z)],tuple(int(v*.66) for v in b),3)
+def ropes(c):
+    for x,y,_ in c.spots(30,6000):
+        r=c.R.uniform(17,29);T=c.at(x,y,c.R.random()*TAU);k=[(150,122,84),(118,90,60),(176,148,106),(98,72,50)][c.R.integers(4)];e=TAU if c.R.random()<.6 else 4.7
+        c.line(T,[(r*math.cos(t),r*math.sin(t)) for t in np.linspace(0,e,24)],(38,26,20),6);c.line(T,[(r*math.cos(t),r*math.sin(t)) for t in np.linspace(0,e,24)],k,3)
+def tiny(c):
+    q=N/64;C=[(178,34,46),(44,112,66),(232,168,60),(120,136,160),(232,168,60),(178,34,46),(44,112,66)]
+    for i in range(64):
+        for j in range(64):
+            if (i+j)%2: c.d.rectangle((i*q,j*q,(i+1)*q-1,(j+1)*q-1),fill=C[c.R.integers(len(C))])
+def squig(c,col): curls(c,col,13,23,2.2)
+REC.update({'vN':((24,29,48),lambda c:hats(c,86,82)),'vB':((62,43,33),ropes),'vH':((234,219,192),lambda c:horses(c,74,86)),'vC':((244,238,224),tiny),'vP':((62,42,62),lambda c:squig(c,(196,172,192))),'vG':((58,82,38),lambda c:squig(c,(142,164,104))),'vR':((164,30,44),lambda c:squig(c,(214,112,112))),
+ 'vO':((222,156,56),lambda c:squig(c,(246,204,124))),'vU':((28,52,118),lambda c:squig(c,(66,98,172))),'vM':((174,16,62),lambda c:squig(c,(210,60,100))),'vT':((140,72,56),lambda c:squig(c,(174,112,92))),'vS':((122,28,44),lambda c:check(c,(110,22,38),128,1)),'vK':((21,23,33),lambda c:None),'vW':((241,233,216),lambda c:None)})
+ALT.update({'vW':(0,(248,243,230),.7),'vK':(0,(14,15,24),.8)})
