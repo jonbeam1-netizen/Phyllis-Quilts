@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Phyllis's Quilts</title>
+<meta name="description" content="Quilts made by Phyllis, in 3D. Turn them, zoom in and look at the back.">
+<meta property="og:title" content="Phyllis's Quilts">
+<meta property="og:description" content="Turn them, zoom in and look at the back.">
+<meta property="og:image" content="https://jonbeam1-netizen.github.io/Phyllis-Quilts/img/share.jpg">
+<meta name="theme-color" content="#3d4a4b">
+<link rel="icon" href="img/t12.jpg">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#3d4a4b;color:#f5f1e8;font:16px/1.35 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overscroll-behavior:none}
+#stage{position:fixed;inset:0;touch-action:none;cursor:grab;display:block;width:100%;height:100%}
+#stage.held{cursor:grabbing}
+header{position:fixed;top:0;left:0;right:0;padding:calc(12px + env(safe-area-inset-top)) 16px 0;text-align:center;pointer-events:none;text-shadow:0 1px 8px #0009}
+h1{font:600 clamp(21px,3.4vh,32px)/1.15 "Palatino Linotype","Iowan Old Style",Palatino,Georgia,serif;letter-spacing:.01em}
+#hint{font-size:14px;opacity:.88;margin-top:3px;transition:opacity .8s}
+#hint.gone{opacity:0}
+footer{position:fixed;left:0;right:0;bottom:0;padding:26px 0 calc(8px + env(safe-area-inset-bottom));background:linear-gradient(#1c232400,#1c2324e0 38%);pointer-events:none}
+footer>*{pointer-events:auto}
+#bar{display:flex;align-items:center;justify-content:center;gap:6px;max-width:560px;margin:0 auto;padding:0 10px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #ffd98a;outline-offset:2px}
+.arrow{width:52px;height:52px;border-radius:50%;background:#ffffff1f;flex:none;display:grid;place-items:center}
+.arrow:hover,#flip:hover{background:#ffffff38}
+.arrow svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#label{flex:1;min-width:0;text-align:center}
+#name{font:600 19px/1.2 "Palatino Linotype","Iowan Old Style",Palatino,Georgia,serif}
+#count{font-size:13px;opacity:.8;font-variant-numeric:tabular-nums}
+#flip{display:block;margin:8px auto 9px;min-height:44px;padding:0 24px;border-radius:22px;background:#ffffff1f;font-weight:600}
+#tray{display:flex;gap:8px;overflow-x:auto;padding:4px 12px 6px;scrollbar-width:none;touch-action:pan-x}
+#tray::-webkit-scrollbar{display:none}
+#tray::before,#tray::after{content:"";margin:auto}
+#tray button{flex:none;width:54px;height:54px;border-radius:7px;overflow:hidden;border:2px solid #ffffff40;padding:0}
+#tray button[aria-current=true]{border-color:#ffd98a;box-shadow:0 0 0 2px #ffd98a}
+#tray img{display:block;width:100%;height:100%;object-fit:cover}
+#wait{position:fixed;left:50%;top:44%;width:38px;height:38px;margin:-19px;border-radius:50%;border:4px solid #ffffff40;border-top-color:#fff;animation:spin 1s linear infinite;opacity:0;transition:opacity .25s;pointer-events:none}
+#wait.on{opacity:1}
+@keyframes spin{to{transform:rotate(1turn)}}
+#plain{position:fixed;inset:70px 12px 210px;display:none;place-items:center}
+#plain img{max-width:100%;max-height:100%}
+@media (min-width:900px) and (min-height:481px){header{text-align:left;padding:18px 0 0 26px}footer{padding-top:14px}#flip{position:absolute;left:calc(50% + 300px);top:18px;margin:0}#bar{margin-bottom:8px}}
+@media (max-height:480px){#tray{display:none}#flip{position:fixed;right:14px;top:calc(10px + env(safe-area-inset-top));margin:0;pointer-events:auto}#hint{display:none}header{text-align:left}footer{padding-top:8px}.arrow{width:44px;height:44px}}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="3D quilt. Drag to turn it."></canvas>
+<header><h1>Phyllis's Quilts</h1><p id="hint"></p></header>
+<div id="plain"><img alt=""></div>
+<div id="wait"></div>
+<footer>
+<div id="bar">
+<button class="arrow" id="prev" aria-label="Previous quilt"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div id="label" aria-live="polite"><div id="name"></div><div id="count"></div></div>
+<button class="arrow" id="next" aria-label="Next quilt"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<button id="flip">See the back</button>
+<nav id="tray" aria-label="All quilts"></nav>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

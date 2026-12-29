@@ -1,0 +1,168 @@
+import * as T from './lib/three.module.min.js';
+import QUILTS from './quilts.js';
+const $=id=>document.getElementById(id), stage=$('stage'), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), TAU=Math.PI*2;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches, touch=matchMedia('(pointer: coarse)').matches;
+$('hint').textContent=touch?'Drag to turn it. Pinch to zoom.':'Drag to turn it. Scroll to zoom.';
+
+let gl;
+try{ gl=new T.WebGLRenderer({canvas:stage,antialias:true,powerPreference:'high-performance'}); }catch(e){ $('plain').style.display='grid'; }
+const scene=new T.Scene(), cam=new T.PerspectiveCamera(32,1,.05,40), loader=new T.TextureLoader();
+const world=new T.Group(), hanger=new T.Group(); scene.add(world); world.add(hanger);
+
+/* ---------- the room ---------- */
+function board(){            // painted beadboard wall
+  const c=document.createElement('canvas');c.width=256;c.height=8;const g=c.getContext('2d');g.fillStyle='#8fa5a3';g.fillRect(0,0,256,8);
+  for(const x of[14,26,38]){const l=g.createLinearGradient(x-5,0,x+5,0);l.addColorStop(0,'#8fa5a3');l.addColorStop(.35,'#a9bcb9');l.addColorStop(.55,'#617473');l.addColorStop(.7,'#768a88');l.addColorStop(1,'#8fa5a3');g.fillStyle=l;g.fillRect(x-5,0,10,8);}
+  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=T.RepeatWrapping;t.repeat.set(26,1);t.anisotropy=8;return t;}
+function wood(){
+  const c=document.createElement('canvas');c.width=512;c.height=64;const g=c.getContext('2d');g.fillStyle='#8a5a34';g.fillRect(0,0,512,64);
+  for(let i=0;i<150;i++){g.strokeStyle=`rgba(${i%3?'58,32,14':'190,136,84'},${.05+Math.random()*.16})`;g.lineWidth=.5+Math.random()*2;const y=Math.random()*64,b=Math.random()*5;g.beginPath();g.moveTo(0,y);g.bezierCurveTo(160,y+b,340,y-b,512,y);g.stroke();}
+  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t;}
+if(gl){
+  gl.outputColorSpace=T.SRGBColorSpace;gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFShadowMap;
+  const wall=new T.Mesh(new T.PlaneGeometry(16,12),new T.MeshStandardMaterial({map:board(),roughness:.8}));wall.position.z=-1.75;wall.receiveShadow=true;scene.add(wall);
+  scene.add(new T.HemisphereLight('#fffaf0','#b9b2a4',2.05));
+  const sun=new T.DirectionalLight('#fff3de',1.75);sun.position.set(-2.6,2.5,4.2);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;
+  Object.assign(sun.shadow.camera,{left:-2.4,right:2.4,top:2.2,bottom:-2.4,near:.5,far:11});scene.add(sun);
+}
+const woodMat=new T.MeshStandardMaterial({map:wood(),roughness:.55}), rod=new T.Mesh(new T.CylinderGeometry(.021,.021,1,20),woodMat);rod.rotation.z=Math.PI/2;
+const ends=[-1,1].map(()=>new T.Mesh(new T.SphereGeometry(.043,22,16),woodMat));
+const cordMat=new T.MeshStandardMaterial({color:'#d8ccb4',roughness:1}), cords=[-1,1].map(()=>new T.Mesh(new T.CylinderGeometry(.0055,.0055,1,8),cordMat));
+const pins=Array.from({length:9},()=>new T.Mesh(new T.BoxGeometry(.034,.092,.062),woodMat));
+for(const m of[rod,...ends,...cords,...pins]){m.castShadow=true;hanger.add(m);}
+
+/* ---------- the cloth ---------- */
+const NU=72,NV=84,THICK=.013,COLS=NU+1,ROWS=NV+1,COUNT=COLS*ROWS;
+const mid=new Float32Array(COUNT*3), nor=new Float32Array(COUNT*3), flat=new Float32Array(COUNT*2), loose=new Float32Array(COUNT);
+function sheet(back){
+  const g=new T.BufferGeometry(),ix=[];g.setAttribute('position',new T.BufferAttribute(new Float32Array(COUNT*3),3).setUsage(T.DynamicDrawUsage));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(COUNT*3),3).setUsage(T.DynamicDrawUsage));g.setAttribute('uv',new T.BufferAttribute(new Float32Array(COUNT*2),2));
+  for(let j=0;j<NV;j++)for(let i=0;i<NU;i++){const a=j*COLS+i,b=a+1,c=a+COLS,d=c+1;back?ix.push(a,b,c,b,d,c):ix.push(a,c,b,b,c,d);}
+  g.setIndex(ix);return g;}
+// walk once round the edge, starting top left and going right
+const rim=[];for(let i=0;i<NU;i++)rim.push(i);for(let j=0;j<NV;j++)rim.push(j*COLS+NU);for(let i=NU;i>0;i--)rim.push(NV*COLS+i);for(let j=NV;j>0;j--)rim.push(j*COLS);
+const RN=rim.length, RING=9;
+function trim(){
+  const g=new T.BufferGeometry(),n=(RN+1)*RING,ix=[];g.setAttribute('position',new T.BufferAttribute(new Float32Array(n*3),3).setUsage(T.DynamicDrawUsage));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(n*3),3).setUsage(T.DynamicDrawUsage));g.setAttribute('uv',new T.BufferAttribute(new Float32Array(n*2),2));
+  for(let k=0;k<RN;k++)for(let r=0;r<RING-1;r++){const a=k*RING+r,b=a+1,c=a+RING,d=c+1;ix.push(a,c,b,b,c,d);}
+  g.setIndex(ix);return g;}
+const gF=sheet(false),gB=sheet(true),gT=trim();
+const mF=new T.MeshStandardMaterial({roughness:.93}),mB=new T.MeshStandardMaterial({roughness:.93}),mT=new T.MeshStandardMaterial({roughness:.9,side:T.DoubleSide});
+const cloth=new T.Group();for(const[g,m]of[[gF,mF],[gB,mB],[gT,mT]]){const o=new T.Mesh(g,m);o.castShadow=o.receiveShadow=true;o.frustumCulled=false;cloth.add(o);}
+hanger.add(cloth);cloth.visible=false;
+let Wd=1.6,Hd=2,top0=1;
+
+function shape(q){           // lay the quilt out flat: where every point of the cloth sits
+  const big=q.inch/50;   // real size: 1 = 50 inches
+  Wd=q.w>=q.h?big:big*q.w/q.h;Hd=q.w>=q.h?big*q.h/q.w:big;top0=Hd/2;
+  const uF=gF.attributes.uv,uB=gB.attributes.uv,R=q.rings||0,out=t=>{const f=t-Math.floor(t);const c=clamp((f-.08)/.84,0,1);return .062+.135*(1-(2*c-1)**2);};
+  for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){const k=j*COLS+i;let u=i/NU,v=j/NV;
+    if(R){let x=u*R,y=v*R;const e=(a)=>clamp((a-(R-.5))/.5,0,1),s=(a)=>clamp((.5-a)/.5,0,1),dx=e(x)*out(y)-s(x)*out(y),dy=e(y)*out(x)-s(y)*out(x);x+=dx;y+=dy;const n=a=>clamp(1-Math.min(a,R-a)/.3,0,1),cn=n(u*R)*n(v*R)*.13;x+=u<.5?cn:-cn;y+=v<.5?cn:-cn;u=x/R;v=y/R;
+      flat[k*2]=(u-.5)*Wd*.93;flat[k*2+1]=(v*Hd-.0)*.93+.035*Hd;uF.setXY(k,(x+.35)/(R+.7),1-(y+.35)/(R+.7));}
+    else{flat[k*2]=(u-.5)*Wd;flat[k*2+1]=v*Hd;uF.setXY(k,u,1-v);}
+    loose[k]=clamp(flat[k*2+1]/Hd,0,1);uB.setXY(k,-flat[k*2]/1.05,-flat[k*2+1]/1.05);}
+  uF.needsUpdate=uB.needsUpdate=true;puffF.repeat.set(1.6*Wd,1.6*Hd);
+  const ut=gT.attributes.uv;let len=0;const per=[];
+  for(let k=0;k<=RN;k++){per.push(len);const a=rim[k%RN],b=rim[(k+1)%RN];len+=Math.hypot(flat[a*2]-flat[b*2],flat[a*2+1]-flat[b*2+1]);}
+  const side=k=>{const W=2*(q.w+q.h);return k<=NU?k/NU*q.w/W:k<=NU+NV?(q.w+(k-NU)/NV*q.h)/W:k<=2*NU+NV?(q.w+q.h+(k-NU-NV)/NU*q.w)/W:(2*q.w+q.h+(k-2*NU-NV)/NV*q.h)/W;};
+  for(let k=0;k<=RN;k++)for(let r=0;r<RING;r++)ut.setXY(k*RING+r,q.once?side(k):per[k]/(q.each||1),r/(RING-1));
+  ut.needsUpdate=true;
+  rod.scale.y=Wd+.11;rod.position.y=ends[0].position.y=ends[1].position.y=top0+.062;ends.forEach((e,i)=>e.position.x=(i?1:-1)*(Wd/2+.055));
+  cords.forEach((c,i)=>{const s=i?1:-1,x=s*(Wd/2+.03),y=top0+.075,h=1.5,l=Math.hypot(x,h);c.scale.y=l;c.position.set(x/2,y+h/2,0);c.rotation.z=Math.atan2(x,h);});
+}
+const drape={wave:0,swing:0,swingV:0,twist:0,twistV:0,phase:0};
+function hang(t){            // folds, breeze, and the lag when it is spun
+  const{swing,twist,phase}=drape,am=.036;
+  for(let k=0;k<COUNT;k++){const x=flat[k*2],y=flat[k*2+1],l=loose[k],f=Math.pow(l,.85)*(.55+.45*l),a=x*3.1+phase,edge=Math.abs(x)/(Wd/2);
+    const z=am*(.12+f)*(Math.sin(a*1.9+Math.sin(t*.55+l*1.2)*.32)+.55*Math.sin(a*4.1+1.3+l*.7)+.25*Math.sin(a*7.3+y*1.1))+.012*l*Math.sin(t*.8+x*2+y)+swing*l*l+.05*l*l*edge*edge*Math.sin(phase+x*2);
+    const xx=x*(1-.022*f)-.008*f*Math.cos(a*1.9)*1.2,tw=twist*l*l,c=Math.cos(tw),s=Math.sin(tw);
+    mid[k*3]=xx*c+z*s;mid[k*3+1]=top0-y+.004*Math.sin(a*1.9)*l;mid[k*3+2]=z*c-xx*s;}
+  for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){const k=j*COLS+i,l=(i?k-1:k)*3,r=(i<NU?k+1:k)*3,u=(j?k-COLS:k)*3,d=(j<NV?k+COLS:k)*3;
+    const ax=mid[r]-mid[l],ay=mid[r+1]-mid[l+1],az=mid[r+2]-mid[l+2],bx=mid[u]-mid[d],by=mid[u+1]-mid[d+1],bz=mid[u+2]-mid[d+2];
+    let x=ay*bz-az*by,y=az*bx-ax*bz,z=ax*by-ay*bx;const m=1/(Math.hypot(x,y,z)||1);nor[k*3]=x*m;nor[k*3+1]=y*m;nor[k*3+2]=z*m;}
+  const pF=gF.attributes.position.array,pB=gB.attributes.position.array,nF=gF.attributes.normal.array,nB=gB.attributes.normal.array;
+  for(let k=0;k<COUNT*3;k++){const o=nor[k]*THICK;pF[k]=mid[k]+o;pB[k]=mid[k]-o;nF[k]=nor[k];nB[k]=-nor[k];}
+  const pT=gT.attributes.position.array,nT=gT.attributes.normal.array;
+  for(let q=0;q<=RN;q++){const w=q%RN,a=rim[w]*3,b=rim[(w+1)%RN]*3,c=rim[(w+RN-1)%RN]*3,nx=nor[a],ny=nor[a+1],nz=nor[a+2];
+    let tx=mid[b]-mid[c],ty=mid[b+1]-mid[c+1],tz=mid[b+2]-mid[c+2];     // along the edge, then outwards
+    let ex=ty*nz-tz*ny,ey=tz*nx-tx*nz,ez=tx*ny-ty*nx;const m=-1/(Math.hypot(ex,ey,ez)||1);ex*=m;ey*=m;ez*=m;
+    for(let r=0;r<RING;r++){let e,h,ne,nh;
+      if(r===0||r===RING-1){const s=r?-1:1;e=-.021;h=s*(THICK+.0012);ne=-.35;nh=s*.94;}
+      else{const g=(r-1)/(RING-3)*Math.PI-Math.PI/2;e=.0065*Math.cos(g)+(r===1||r===RING-2?-.004:0);h=-Math.sin(g)*(THICK+.0042);ne=Math.cos(g);nh=-Math.sin(g);}
+      const o=(q*RING+r)*3;pT[o]=mid[a]+ex*e+nx*h;pT[o+1]=mid[a+1]+ey*e+ny*h;pT[o+2]=mid[a+2]+ez*e+nz*h;nT[o]=ex*ne+nx*nh;nT[o+1]=ey*ne+ny*nh;nT[o+2]=ez*ne+nz*nh;}}
+  for(const g of[gF,gB,gT]){g.attributes.position.needsUpdate=true;g.attributes.normal.needsUpdate=true;}
+  pins.forEach((p,i)=>{const at=Math.round((i+.5)/pins.length*NU);let k=at*3;p.position.set(mid[k],top0+.024,mid[k+2]);});
+}
+
+/* ---------- pictures ---------- */
+const store=new Map(), aniso=gl?Math.min(8,gl.capabilities.getMaxAnisotropy()):1;
+const puffF=loader.load('img/puff.jpg'),puffB=loader.load('img/puff.jpg');for(const p of[puffF,puffB])p.wrapS=p.wrapT=T.RepeatWrapping;
+mF.bumpMap=puffF;mF.bumpScale=.9;mB.bumpMap=puffB;mB.bumpScale=1.1;
+function fetchTex(file,wrap){
+  if(store.has(file)){const p=store.get(file);store.delete(file);store.set(file,p);return p;}
+  const p=loader.loadAsync('img/'+file).then(t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=aniso;if(wrap)t.wrapS=t.wrapT=T.RepeatWrapping;return t;});
+  p.catch(()=>store.delete(file));store.set(file,p);return p;}
+const files=q=>[['q'+q.id+'.jpg',0],['b'+q.id+'.jpg',1],...(q.strip?[[q.strip,1]]:[])];
+function tidy(){             // phones run out of memory if every quilt stays loaded
+  const keep=new Set();for(const d of[0,1,-1])for(const f of files(QUILTS[(now+d+QUILTS.length)%QUILTS.length]))keep.add(f[0]);
+  for(const[f,p]of store)if(!keep.has(f)){store.delete(f);p.then(t=>t.dispose()).catch(()=>{});}}
+
+/* ---------- looking ---------- */
+let now=0,turn=-.2,turnTo=-.2,tilt=.03,tiltTo=.03,zoom=1,zoomTo=1,panX=0,panY=0,panXTo=0,panYTo=0,touched=false,enter=0,ticket=0,lastTouch=-1e9,dist=6,midY=0;
+const isBack=()=>Math.cos(turnTo)<0;
+function label(){$('flip').textContent=isBack()?'See the front':'See the back';}
+async function show(i,first){
+  now=(i+QUILTS.length)%QUILTS.length;const q=QUILTS[now],mine=++ticket;
+  $('name').textContent=q.name;$('count').textContent=`${now+1} of ${QUILTS.length}`;history.replaceState(null,'','#'+(now+1));
+  [...$('tray').children].forEach((b,n)=>{b.setAttribute('aria-current',n===now);if(n===now)b.scrollIntoView({inline:'center',block:'nearest',behavior:first?'auto':'smooth'});});
+  if(!gl){$('plain').querySelector('img').src='img/q'+q.id+'.jpg';return;}
+  const slow=setTimeout(()=>$('wait').classList.add('on'),180);
+  try{
+    const[f,b,s]=await Promise.all(files(q).map(x=>fetchTex(...x)));if(mine!==ticket)return;
+    mF.map=f;mB.map=b;mT.map=s||null;mT.color.set(s?'#ffffff':q.bind);for(const m of[mF,mB,mT])m.needsUpdate=true;
+    shape(q);drape.phase=now*1.7+.6;cloth.visible=true;zoomTo=1;panXTo=panYTo=0;if(!first){turnTo=Math.round(turnTo/TAU)*TAU-.2;turn=turnTo-1.1;}else{turn=-1.5;}tiltTo=.03;drape.swingV=.5;label();fit();
+    for(const d of[1,-1])files(QUILTS[(now+d+QUILTS.length)%QUILTS.length]).forEach(x=>fetchTex(...x).catch(()=>{}));tidy();
+  }catch(e){if(mine===ticket)$('count').textContent='That picture did not load. Tap an arrow to try again.';}
+  finally{clearTimeout(slow);if(mine===ticket)$('wait').classList.remove('on');}
+}
+let vw=1,vh=1,padT=70,padB=170;
+function fit(){
+  if(!gl)return;vw=innerWidth;vh=innerHeight;gl.setPixelRatio(Math.min(devicePixelRatio||1,2));gl.setSize(vw,vh,false);cam.aspect=vw/vh;
+  padT=vw>=900?8:document.querySelector('header').offsetHeight+4;padB=document.querySelector('footer').offsetHeight-14;
+  const free=Math.max(120,vh-padT-padB),tan=Math.tan(cam.fov*Math.PI/360),hNeed=Hd+.17,wNeed=Wd+.07,room=Math.pow(2.08/Math.max(Wd,Hd),.42);   // small quilts stay smaller on screen, big ones fill it
+  dist=Math.max(hNeed*vh/free/(2*tan),wNeed*vh/(vw*.98)/(2*tan))*room+.12;midY=(padB-padT)/2/vh*2*tan;   // sit in the space between title and buttons
+  cam.updateProjectionMatrix();}
+addEventListener('resize',fit);
+function toCentre(cx,cy){const tan=Math.tan(cam.fov*Math.PI/360),d=dist/zoomTo;return[(cx/vw*2-1)*tan*d*vw/vh,-(cy/vh*2-1)*tan*d-midY*d];}
+function zoomAt(z,cx,cy){z=clamp(z,1,7);const a=toCentre(cx,cy),r=zoomTo/z;panXTo+=a[0]*(1-r);panYTo+=a[1]*(1-r);zoomTo=z;keep();}
+function keep(){const k=1-1/zoomTo;panXTo=clamp(panXTo,-Wd/2*k*1.15,Wd/2*k*1.15);panYTo=clamp(panYTo,-Hd/2*k*1.15,Hd/2*k*1.15);}
+const fingers=new Map();let pinch=null,tap=0,moved=0,tapAt=[0,0];
+function used(){lastTouch=performance.now();if(!touched){touched=true;setTimeout(()=>$('hint').classList.add('gone'),2500);}}
+stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);fingers.set(e.pointerId,[e.clientX,e.clientY]);stage.classList.add('held');if(fingers.size===1)moved=0;pinch=null;used();});
+stage.addEventListener('pointermove',e=>{const p=fingers.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);lastTouch=performance.now();
+  if(fingers.size===1&&!e.shiftKey&&!(e.buttons&2)){turnTo+=dx/Math.min(vw,700)*(3.6/Math.pow(zoomTo,.7));tiltTo=clamp(tiltTo+dy/vh*1.1/Math.pow(zoomTo,.6),-.42,.42);label();}
+  else if(fingers.size===1)slide(dx,dy);
+  else if(fingers.size===2){const[a,b]=[...fingers.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(pinch){slide(m[0]-pinch.m[0],m[1]-pinch.m[1]);if(pinch.d>10)zoomAt(zoomTo*d/pinch.d,m[0],m[1]);}pinch={d,m};}});
+function slide(dx,dy){const s=2*Math.tan(cam.fov*Math.PI/360)*dist/zoomTo/vh;panXTo-=dx*s;panYTo+=dy*s;keep();}
+function lift(e){if(!fingers.delete(e.pointerId))return;pinch=null;if(!fingers.size){stage.classList.remove('held');const t=performance.now();
+  if(e.type==='pointerup'&&moved<10){if(t-tap<330&&Math.hypot(e.clientX-tapAt[0],e.clientY-tapAt[1])<40){if(zoomTo>1.4){zoomTo=1;panXTo=panYTo=0;}else zoomAt(3,e.clientX,e.clientY);tap=0;}else{tap=t;tapAt=[e.clientX,e.clientY];}}}}
+stage.addEventListener('pointerup',lift);stage.addEventListener('pointercancel',lift);stage.addEventListener('contextmenu',e=>e.preventDefault());
+stage.addEventListener('wheel',e=>{e.preventDefault();used();zoomAt(zoomTo*Math.exp(-clamp(e.deltaY,-120,120)*.0022),e.clientX,e.clientY);},{passive:false});
+for(const n of['gesturestart','gesturechange'])document.addEventListener(n,e=>e.preventDefault());
+const flip=()=>{used();const side=isBack();turnTo=Math.round(turnTo/Math.PI)*Math.PI+Math.PI;if(!side!==isBack())turnTo+=Math.PI;zoomTo=1;panXTo=panYTo=0;tiltTo=.03;label();};
+$('flip').onclick=flip;$('prev').onclick=()=>show(now-1);$('next').onclick=()=>show(now+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(now+1);else if(e.key==='ArrowLeft')show(now-1);else if(e.key==='f'||e.key==='F')flip();});
+QUILTS.forEach((q,i)=>{const b=document.createElement('button'),m=new Image();m.src='img/t'+q.id+'.jpg';m.alt='';b.append(m);b.setAttribute('aria-label',q.name);b.onclick=()=>show(i);$('tray').append(b);});
+
+/* ---------- every frame ---------- */
+let last=performance.now(),before=turn;
+function frame(t){
+  requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000);last=t;if(!cloth.visible)return;
+  const idle=!touched&&!calm?Math.sin(t/1000*.45)*.26:0,ease=1-Math.exp(-dt*(fingers.size?16:5.5));
+  turn+=(turnTo+idle-turn)*ease;tilt+=(tiltTo-tilt)*ease;zoom+=(zoomTo-zoom)*(1-Math.exp(-dt*12));panX+=(panXTo-panX)*(1-Math.exp(-dt*12));panY+=(panYTo-panY)*(1-Math.exp(-dt*12));
+  const speed=dt?clamp((turn-before)/dt,-7,7):0;before=turn;    // cloth trails behind, then settles
+  drape.twistV+=((-speed*.055-drape.twist)*46-drape.twistV*6.5)*dt;drape.twist+=drape.twistV*dt;drape.swingV+=(-drape.swing*30-drape.swingV*3.4)*dt;drape.swing=clamp(drape.swing+drape.swingV*dt,-.3,.3);
+  hang(calm?0:t/1000);hanger.rotation.y=turn;
+  const d=dist/zoom;cam.position.set(panX,panY-midY*d+Math.sin(tilt)*d,Math.cos(tilt)*d);cam.lookAt(panX,panY-midY*d,0);
+  gl.render(scene,cam);
+}
+fit();show(clamp((parseInt(location.hash.slice(1))||1)-1,0,QUILTS.length-1),true);if(gl)requestAnimationFrame(frame);

@@ -1,0 +1,7 @@
+# original photos stay on this PC: they show the house and people
+/*.jpg
+/*.jpeg
+/*.png
+build/
+__pycache__/
+.claude/
