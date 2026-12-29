@@ -11,9 +11,9 @@ export default [
  {
   "id": "12",
   "name": "Rose Garden",
-  "w": 1514,
-  "h": 1295,
-  "inch": 80,
+  "w": 2048,
+  "h": 1757,
+  "inch": 82,
   "bind": "#4a2250"
  },
  {
@@ -94,24 +94,24 @@ export default [
  {
   "id": "05",
   "name": "Autumn Blocks",
-  "w": 1320,
-  "h": 1536,
-  "inch": 78,
+  "w": 1761,
+  "h": 2048,
+  "inch": 83,
   "bind": "#ece4ce"
  },
  {
   "id": "09",
   "name": "Raspberry",
-  "w": 1145,
-  "h": 1526,
-  "inch": 82,
+  "w": 1585,
+  "h": 2048,
+  "inch": 86,
   "bind": "#faccd8"
  },
  {
   "id": "03",
   "name": "Blue and Orange Stars",
-  "w": 1512,
-  "h": 1524,
+  "w": 2048,
+  "h": 2048,
   "inch": 80,
   "bind": "#5c88d6"
  },

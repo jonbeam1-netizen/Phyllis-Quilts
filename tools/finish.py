@@ -5,7 +5,8 @@ from multiprocessing import Pool
 from PIL import Image,ImageFilter
 from quilts import Q
 from flatten import build,ROOT
-LONG=2048
+LONG=2048;DRAWN={1,3,4,5,7,8,9,10,11,12}
+TOPS={3:'orange',5:'autumn',9:'raspberry',12:'garden'}                  # drawn in tops.py
 def arr(q,long=LONG,m=0): im,k,mm=build(q,long,m); return np.asarray(im,float),k,mm
 def even(a,s=.5,r=.16):
     L=a.mean(2);im=Image.fromarray(L.astype('float32'),'F');h,w=L.shape;f=64/max(h,w)
@@ -35,7 +36,9 @@ def frame(a,strip,t,r,b,l):
 def put(a,src,x,y): h,w=src.shape[:2];a[y:y+h,x:x+w]=src[:a.shape[0]-y,:a.shape[1]-x]
 def make(n):
     q=Q.get(n,Q['7a']);W,H=q['size']
-    if n==1:
+    if n in TOPS:
+        import tops;a=getattr(tops,TOPS[n])()
+    elif n==1:
         import pieced;a=pieced.aqua()
     elif n in (0,2,3,6,12):
         a,k,_=arr(q);a=even(a,*{0:(.6,.16),3:(.75,.09)}.get(n,(.5,.16)))
@@ -71,8 +74,8 @@ def make(n):
         a=frame(a,org,*[c(.95)]*4);a=frame(a,pur,*[c(.74)]*4);t=c(.72);g=rs(g,t,t)
         a[:t,:t]=g;a[:t,-t:]=g[:,::-1];a[-t:,:t]=g[::-1];a[-t:,-t:]=g[::-1,::-1];a=levels(a,mix=.7)
     a=a.clip(0,255).astype('uint8');im=Image.fromarray(a)
-    if max(im.size)>(LONG if n in(1,4,7,8,10,11) else 1536): s=(LONG if n in(1,4,7,8,10,11) else 1536)/max(im.size);im=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS)
-    im=im if n in(1,4,7,8,10,11) else im.filter(ImageFilter.UnsharpMask(1.6,60,2));im.save(f'{ROOT}/build/flat{n:02d}.png');return n,im.size
+    if max(im.size)>(LONG if n in DRAWN else 1536): s=(LONG if n in DRAWN else 1536)/max(im.size);im=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS)
+    im=im if n in DRAWN else im.filter(ImageFilter.UnsharpMask(1.6,60,2));im.save(f'{ROOT}/build/flat{n:02d}.png');return n,im.size
 if __name__=='__main__':
     os.makedirs(ROOT+'/build',exist_ok=True)
     with Pool(5) as p:

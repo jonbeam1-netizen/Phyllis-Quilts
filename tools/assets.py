@@ -8,7 +8,7 @@ LIST=[(8,'Wedding Ring',[22,24,26]),(12,'Rose Garden',[74,34,80]),(4,'Rose Patch
  (15,'Fruit Stand',[66,20,56]),(2,'Blue and Green Diamonds',[196,218,232]),(11,'Christmas Trees',[24,84,52]),(13,'Cowboy Boot',None),(7,'Navy and Gold Stars',[30,28,72]),(5,'Autumn Blocks',[236,228,206]),
  (9,'Raspberry',[250,204,216]),(3,'Blue and Orange Stars',[92,136,214]),(0,'Black and White Steps',None),(14,'Hearts',[112,34,92])]
 # longest side in inches. JUDGED FROM THE PHOTOS (bed, couch, fence, people), not measured: put real ones here when known
-INCH={8:98,12:80,4:104,6:76,10:60,1:80,15:60,2:76,11:94,13:80,7:100,5:78,9:82,3:80,0:75,14:70}
+INCH={8:98,12:82,4:104,6:76,10:60,1:80,15:60,2:76,11:94,13:80,7:100,5:83,9:86,3:80,0:75,14:70}
 def stitches():   # the all-over quilting line and the puff between the lines
     N=1024;R=np.random.default_rng(5);im=Image.new('L',(N,N),0);d=ImageDraw.Draw(im);P=[]
     for _ in range(9000):
