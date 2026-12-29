@@ -10,9 +10,9 @@ O=ROOT+'/docs/img/'
 LIST=[(8,'Wedding Ring',[22,24,26]),(12,'Rose Garden',[74,34,80]),(4,'Rose Patchwork',None),(6,'Snail Trail Stars',None),(10,'Little Cowboy',[24,24,28]),(1,'Red and Aqua Stars',[244,196,186]),
  (15,'Fruit Stand',[66,20,56]),(2,'Blue and Green Diamonds',[196,218,232]),(11,'Christmas Trees',[24,84,52]),(13,'Cowboy Boot',None),(7,'Navy and Gold Stars',[30,28,72]),(5,'Autumn Blocks',[236,228,206]),
  (9,'Raspberry',[250,204,216]),(3,'Blue and Orange Stars',[92,136,214]),(0,'Black and White Steps',None),(14,'Hearts',[112,34,92])]
-# longest side in inches. The fence in the photos is 6 feet (Jon): 12 6 10 1 2 5 3 are measured against it, 13 9 0 judged from the person or stand that holds them, 8 4 15 11 7 14 from bed, couch or floor.
+# longest side in inches, judged by eye; Jon decides. Measuring against the 6 foot fence gave sizes that Jon found far too small.
 # Put real ones here when known
-INCH={8:106,12:82,4:108,6:66,10:48,1:74,15:66,2:70,11:102,13:78,7:106,5:72,9:78,3:78,0:80,14:70}
+INCH={8:106,12:92,4:108,6:86,10:60,1:92,15:66,2:88,11:102,13:92,7:106,5:94,9:96,3:92,0:108,14:70}
 NEW=more.info();LIST+=[(n,q['name'],q.get('bind')) for n,q in NEW.items()];INCH.update({n:q['inch'] for n,q in NEW.items()})
 FIRST=(17,16);LIST.sort(key=lambda l:FIRST.index(l[0]) if l[0] in FIRST else 99)   # her first two quilts open the page (Jon)
 def front(n):

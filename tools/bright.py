@@ -344,5 +344,5 @@ def cream_trim():
     from fabrics import cloth
     return .51,Image.fromarray(cloth('b_cream').clip(0,255).astype('uint8')).crop((0,60,512,100))
 INFO={20:dict(name='Turquoise Stars',inch=66,make=stars,cloth=((20,170,192),(28,178,198),.5),back=back20,bind=(146,22,40)),
- 21:dict(name='Kites and Dots',inch=67,make=kites,cloth=((104,156,206),(86,138,192),.6),back=back21,strip=lime_trim),
- 22:dict(name='Peach Roses',inch=73,make=roses,cloth=((136,164,126),(124,152,114),.6),back=back22,strip=cream_trim)}
+ 21:dict(name='Kites and Dots',inch=90,make=kites,cloth=((104,156,206),(86,138,192),.6),back=back21,strip=lime_trim),
+ 22:dict(name='Peach Roses',inch=92,make=roses,cloth=((136,164,126),(124,152,114),.6),back=back22,strip=cream_trim)}

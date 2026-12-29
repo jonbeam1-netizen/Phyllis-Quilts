@@ -1,13 +1,13 @@
 # Phyllis Quilts: hand-off
 
 **Status**
-- Version: live is 27 (2026-12-28) at https://jonbeam1-netizen.github.io/Phyllis-Quilts/. Ready but NOT published: 31 (2026-12-29), 26 quilts
-- Last change: ten new quilts (items 4 to 12 and 14), her teddy bear on the chair, sizes corrected against the 6 foot fence
+- Version: live is 27 (2026-12-28) at https://jonbeam1-netizen.github.io/Phyllis-Quilts/. Ready but NOT published: 32 (2026-12-29), 26 quilts
+- Last change: ten new quilts (items 4 to 12 and 14), her teddy bear on the chair, new quilts made bigger
 - Next: whatever is open below
 - Waiting on Jon: are the new sizes right, OK to publish, real names, a shorter link (yes or no)
 
 **Open list**
-1. Sizes (`INCH` in `tools/assets.py`, `inch=` in `bright.py`, `early.py`, `winter.py`): Jon said a lot of them were off, and that the fence in the photos is 6 feet. Corrected 2026-12-29. Measured against the fence, a few inches either way: Rose Garden, Snail Trail Stars, Little Cowboy, Red and Aqua Stars, Blue and Green Diamonds, Autumn Blocks, Blue and Orange Stars, Kites and Dots, Peach Roses. Peppermint Trees and Christmas Stars: see 16 and 18. Judged from who or what holds them: Raspberry, Cowboy Boot, Black and White Steps. Unchanged guesses from bed, couch or floor: the rest. Old sizes are in git before this change.
+1. Sizes (`INCH` in `tools/assets.py`, `inch=` in `bright.py`, `early.py`, `winter.py`): by eye, not measured. On 2026-12-29 Jon said a lot were off and that the fence is 6 feet. Claude measured against it and shrank ten earlier quilts; Jon: "bigger!!!!". So those ten went back to their old sizes, and the new ones were made bigger than first drawn. Do not shrink quilts from a fence measurement again.
 2. Quilt names are made up by Claude. Phyllis may have her own.
 3. Shorter link: `phyllisquilts.github.io` needs a free GitHub organisation made by Jon.
 
@@ -27,7 +27,7 @@ New pictures (`new pics`, 2026-12-29), all to be redrawn for the site. Jon said 
 15. Done: `new pics` is in `.gitignore`, so the photos can not be published by mistake.
 16. Peppermint Trees: Jon said its size was very off at 61 x 73 in, then "bigger!" at 55 x 66 (my fence measurement, so that one read too small). Now 72 x 86, chosen by eye: Jon's word counts over the measurement.
 17. Blue and Lime Sampler: Jon thinks it is bigger. Now 60 x 76 in, measured against the bed, taken as a queen (was 52 x 66).
-18. Christmas Stars: Jon: bigger! Now 67 x 86 in, by eye (was 54 x 69 from the fence). So the fence measurements probably read too small in general; the others measured that way are not changed yet.
+18. Jon: bigger! Christmas Stars 67 x 86, Four Patch Diamonds 78 x 78 (was 63). Made bigger along with them, not named by Jon: Kites and Dots 69 x 90, Peach Roses 79 x 92.
 
 Items 4 to 14 and 16 to 18 are built and wait for Jon to look at them. Made up in the new quilts: hidden or blurry parts, all backs except the plain dark blue one of Blue Around the World, the finished edges of Twisting Ribbons and Turquoise Stars, and the little border pictures of Christmas Stars.
 
@@ -37,7 +37,7 @@ Items 4 to 14 and 16 to 18 are built and wait for Jon to look at them. Made up i
 - The crumple is real relief, not a painted shadow. Dark smudges in the picture itself looked dirty on pale patches, so keep `tone()` in `tools/relief.py` very light.
 - The binding (trim sewn over the edge) is not the backing. Backings are drawn prints in each quilt's own colours; the real backs were not photographed.
 - Blue Around the World and Four Patch Diamonds, her first quilts, open the page (Jon; `FIRST` in `tools/assets.py`).
-- Quilts hang at their real size (Jon, 2026-12-29), so a lap quilt looks smaller than a bed quilt. World scale: 1 unit = 50 inches. Every quilt is shown at the same scale.
+- Big quilts must look big. World scale: 1 unit = 50 inches. Every quilt is shown at the same scale.
 - Original photos are never published (house, people). Only `docs` pictures are.
 
 - The room (`docs/room.js`) is like her sewing room, not an exact copy (Jon: "make it look good and similar"). It shows how big the quilts are, so everything in it is built in real inches. No family pictures, mail, papers or brand names in it, and the photos of the room are never published.
