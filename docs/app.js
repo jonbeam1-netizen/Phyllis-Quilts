@@ -14,10 +14,17 @@ function board(){            // painted beadboard wall
   const c=document.createElement('canvas');c.width=256;c.height=8;const g=c.getContext('2d');g.fillStyle='#8fa5a3';g.fillRect(0,0,256,8);
   for(const x of[14,26,38]){const l=g.createLinearGradient(x-5,0,x+5,0);l.addColorStop(0,'#8fa5a3');l.addColorStop(.35,'#a9bcb9');l.addColorStop(.55,'#617473');l.addColorStop(.7,'#768a88');l.addColorStop(1,'#8fa5a3');g.fillStyle=l;g.fillRect(x-5,0,10,8);}
   const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=T.RepeatWrapping;t.repeat.set(26,1);t.anisotropy=8;return t;}
-function wood(){
-  const c=document.createElement('canvas');c.width=512;c.height=64;const g=c.getContext('2d');g.fillStyle='#8a5a34';g.fillRect(0,0,512,64);
-  for(let i=0;i<150;i++){g.strokeStyle=`rgba(${i%3?'58,32,14':'190,136,84'},${.05+Math.random()*.16})`;g.lineWidth=.5+Math.random()*2;const y=Math.random()*64,b=Math.random()*5;g.beginPath();g.moveTo(0,y);g.bezierCurveTo(160,y+b,340,y-b,512,y);g.stroke();}
-  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t;}
+function wood(){             // polished walnut, grain running along the pole
+  const c=document.createElement('canvas');c.width=1024;c.height=128;const g=c.getContext('2d');g.fillStyle='#5b3620';g.fillRect(0,0,1024,128);
+  for(let i=0;i<260;i++){g.strokeStyle=`rgba(${i%3?'30,14,6':'150,96,56'},${.05+Math.random()*.2})`;g.lineWidth=.4+Math.random()*1.8;const y=Math.random()*128,b=Math.random()*9-4;g.beginPath();g.moveTo(0,y);g.bezierCurveTo(330,y+b,690,y-b,1024,y);g.stroke();}
+  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;return t;}
+function rope(){             // twisted cotton rope
+  const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.fillStyle='#d9c7a2';g.fillRect(0,0,64,64);
+  for(let i=-2;i<4;i++){const x=i*32;g.strokeStyle='#8d7650';g.lineWidth=7;g.beginPath();g.moveTo(x,70);g.lineTo(x+76,-6);g.stroke();g.strokeStyle='#f1e4c6';g.lineWidth=5;g.beginPath();g.moveTo(x+15,70);g.lineTo(x+91,-6);g.stroke();}
+  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;return t;}
+function shine(){            // a soft window-lit room for the brass and varnish to reflect
+  const c=document.createElement('canvas');c.width=256;c.height=128;const g=c.getContext('2d'),l=g.createLinearGradient(0,0,0,128);l.addColorStop(0,'#fffaf0');l.addColorStop(.45,'#a9b3ab');l.addColorStop(.6,'#5c5a50');l.addColorStop(1,'#2e2a24');g.fillStyle=l;g.fillRect(0,0,256,128);
+  g.fillStyle='#ffffff';g.fillRect(40,18,34,34);g.fillRect(150,14,46,30);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.mapping=T.EquirectangularReflectionMapping;const p=new T.PMREMGenerator(gl),o=p.fromEquirectangular(t).texture;t.dispose();p.dispose();return o;}
 if(gl){
   gl.outputColorSpace=T.SRGBColorSpace;gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFShadowMap;
   const wall=new T.Mesh(new T.PlaneGeometry(16,12),new T.MeshStandardMaterial({map:board(),roughness:.8}));wall.position.z=-1.75;wall.receiveShadow=true;scene.add(wall);
@@ -25,11 +32,19 @@ if(gl){
   const sun=new T.DirectionalLight('#fff3de',1.75);sun.position.set(-2.6,2.5,4.2);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;
   Object.assign(sun.shadow.camera,{left:-2.4,right:2.4,top:2.2,bottom:-2.4,near:.5,far:11});scene.add(sun);
 }
-const woodMat=new T.MeshStandardMaterial({map:wood(),roughness:.55}), rod=new T.Mesh(new T.CylinderGeometry(.021,.021,1,20),woodMat);rod.rotation.z=Math.PI/2;
-const ends=[-1,1].map(()=>new T.Mesh(new T.SphereGeometry(.043,22,16),woodMat));
-const cordMat=new T.MeshStandardMaterial({color:'#d8ccb4',roughness:1}), cords=[-1,1].map(()=>new T.Mesh(new T.CylinderGeometry(.0055,.0055,1,8),cordMat));
-const pins=Array.from({length:9},()=>new T.Mesh(new T.BoxGeometry(.034,.092,.062),woodMat));
-for(const m of[rod,...ends,...cords,...pins]){m.castShadow=true;hanger.add(m);}
+const room=gl?shine():null, RODR=.025, RODY=.104, RINGR=.043;
+const woodMat=new T.MeshStandardMaterial({map:wood(),roughness:.34,envMap:room,envMapIntensity:.75});
+const brass=new T.MeshStandardMaterial({color:'#c9a255',metalness:1,roughness:.27,envMap:room,envMapIntensity:1.5});
+const ropeMap=rope(), ropeMat=new T.MeshStandardMaterial({map:ropeMap,roughness:.95});
+const part=(g,m,to=hanger)=>{const o=new T.Mesh(g,m);o.castShadow=o.receiveShadow=true;to.add(o);return o;};
+const rod=part(new T.CylinderGeometry(RODR,RODR,1,28),woodMat);rod.rotation.z=Math.PI/2;
+const turned=[[.0001,.15],[.007,.149],[.012,.143],[.013,.137],[.011,.131],[.02,.125],[.033,.112],[.041,.095],[.043,.078],[.04,.061],[.031,.047],[.02,.038],[.0175,.033],[.022,.029],[.031,.026],[.034,.02],[.033,.013],[.0285,.009],[.0285,0]].map(a=>new T.Vector2(a[0],a[1])).reverse();
+const ends=[-1,1].map(s=>{const g=new T.Group();part(new T.LatheGeometry(turned,32),woodMat,g);const c=part(new T.TorusGeometry(.0285,.0045,10,32),brass,g);c.rotation.x=Math.PI/2;c.position.y=-.004;g.rotation.z=-s*Math.PI/2;hanger.add(g);return g;});
+const cords=[-1,1].map(()=>part(new T.CylinderGeometry(.0085,.0085,1,10),ropeMat));
+const knots=[-1,1].map(()=>{const g=new T.Group();for(const d of[-.0085,.0085]){const o=part(new T.TorusGeometry(RODR+.006,.0085,10,28),ropeMat,g);o.rotation.y=Math.PI/2;o.position.x=d;}const k=part(new T.SphereGeometry(.0165,14,10),ropeMat,g);k.position.y=RODR+.014;hanger.add(g);return g;});
+const jaw=new T.CylinderGeometry(.0085,.0155,.05,4,1);jaw.rotateY(Math.PI/4);jaw.scale(1.25,1,2.15);
+const pins=Array.from({length:12},()=>{const g=new T.Group(),o=part(new T.TorusGeometry(RINGR,.0042,10,36),brass,g);o.rotation.y=Math.PI/2+.16;o.position.y=RODY-(RINGR-.0042-RODR);
+  const e=part(new T.TorusGeometry(.0085,.0026,8,18),brass,g);e.position.y=RODY-2*RINGR+RODR+.0005;const j=part(jaw,brass,g);j.position.y=-.002;hanger.add(g);return g;});
 
 /* ---------- the cloth ---------- */
 const NU=72,NV=84,THICK=.013,COLS=NU+1,ROWS=NV+1,COUNT=COLS*ROWS;
@@ -66,8 +81,9 @@ function shape(q){           // lay the quilt out flat: where every point of the
   const side=k=>{const W=2*(q.w+q.h);return k<=NU?k/NU*q.w/W:k<=NU+NV?(q.w+(k-NU)/NV*q.h)/W:k<=2*NU+NV?(q.w+q.h+(k-NU-NV)/NU*q.w)/W:(2*q.w+q.h+(k-2*NU-NV)/NV*q.h)/W;};
   for(let k=0;k<=RN;k++)for(let r=0;r<RING;r++)ut.setXY(k*RING+r,q.once?side(k):per[k]/(q.each||1),r/(RING-1));
   ut.needsUpdate=true;
-  rod.scale.y=Wd+.11;rod.position.y=ends[0].position.y=ends[1].position.y=top0+.062;ends.forEach((e,i)=>e.position.x=(i?1:-1)*(Wd/2+.055));
-  cords.forEach((c,i)=>{const s=i?1:-1,x=s*(Wd/2+.03),y=top0+.075,h=1.5,l=Math.hypot(x,h);c.scale.y=l;c.position.set(x/2,y+h/2,0);c.rotation.z=Math.atan2(x,h);});
+  const X=Wd/2+.075,ry=top0+RODY;rod.scale.y=2*X;rod.position.y=ry;ends.forEach((e,i)=>e.position.set((i?1:-1)*X,ry,0));woodMat.map.repeat.set(1,1);
+  cords.forEach((c,i)=>{const s=i?1:-1,x=s*(X-.032),y=ry+RODR+.012,h=1.6,l=Math.hypot(x*.8,h);c.scale.y=l;c.position.set(x*.6,y+h/2,0);c.rotation.z=Math.atan2(x*.8,h);knots[i].position.set(x,ry,0);ropeMap.repeat.set(2,34);});
+  const n=R?R:clamp(Math.round(Wd/.19),5,12);pins.forEach((p,i)=>{p.visible=i<n;p.userData.k=Math.round(R?(i+.5)/n*NU:(.02+.96*i/(n-1))*NU);});
 }
 const drape={wave:0,swing:0,swingV:0,twist:0,twistV:0,phase:0};
 function hang(t){            // folds, breeze, and the lag when it is spun
@@ -90,7 +106,7 @@ function hang(t){            // folds, breeze, and the lag when it is spun
       else{const g=(r-1)/(RING-3)*Math.PI-Math.PI/2;e=.0065*Math.cos(g)+(r===1||r===RING-2?-.004:0);h=-Math.sin(g)*(THICK+.0042);ne=Math.cos(g);nh=-Math.sin(g);}
       const o=(q*RING+r)*3;pT[o]=mid[a]+ex*e+nx*h;pT[o+1]=mid[a+1]+ey*e+ny*h;pT[o+2]=mid[a+2]+ez*e+nz*h;nT[o]=ex*ne+nx*nh;nT[o+1]=ey*ne+ny*nh;nT[o+2]=ez*ne+nz*nh;}}
   for(const g of[gF,gB,gT]){g.attributes.position.needsUpdate=true;g.attributes.normal.needsUpdate=true;}
-  pins.forEach((p,i)=>{const at=Math.round((i+.5)/pins.length*NU);let k=at*3;p.position.set(mid[k],top0+.024,mid[k+2]);});
+  for(const p of pins){const k=p.userData.k*3;if(p.visible)p.position.set(mid[k],top0,mid[k+2]);}
 }
 
 /* ---------- pictures ---------- */
@@ -128,10 +144,10 @@ let vw=1,vh=1,padT=70,padB=170;
 function fit(){
   if(!gl)return;vw=innerWidth;vh=innerHeight;gl.setPixelRatio(Math.min(devicePixelRatio||1,2));gl.setSize(vw,vh,false);cam.aspect=vw/vh;
   padT=vw>=900?8:document.querySelector('header').offsetHeight+4;padB=document.querySelector('footer').offsetHeight-14;
-  const free=Math.max(120,vh-padT-padB),tan=Math.tan(cam.fov*Math.PI/360),hNeed=Hd+.17,wNeed=Wd+.07,room=Math.pow(2.08/Math.max(Wd,Hd),.42);   // small quilts stay smaller on screen, big ones fill it
+  const free=Math.max(120,vh-padT-padB),tan=Math.tan(cam.fov*Math.PI/360),hNeed=Hd+.29,wNeed=Wd+.09,room=Math.pow(2.08/Math.max(Wd,Hd),.42);   // small quilts stay smaller on screen, big ones fill it
   dist=Math.max(hNeed*vh/free/(2*tan),wNeed*vh/(vw*.98)/(2*tan))*room+.12;midY=(padB-padT)/2/vh*2*tan;   // sit in the space between title and buttons
   cam.updateProjectionMatrix();}
-addEventListener('resize',fit);
+addEventListener('resize',fit);addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n>0&&n<=QUILTS.length&&n-1!==now)show(n-1);});
 function toCentre(cx,cy){const tan=Math.tan(cam.fov*Math.PI/360),d=dist/zoomTo;return[(cx/vw*2-1)*tan*d*vw/vh,-(cy/vh*2-1)*tan*d-midY*d];}
 function zoomAt(z,cx,cy){z=clamp(z,1,7);const a=toCentre(cx,cy),r=zoomTo/z;panXTo+=a[0]*(1-r);panYTo+=a[1]*(1-r);zoomTo=z;keep();}
 function keep(){const k=1-1/zoomTo;panXTo=clamp(panXTo,-Wd/2*k*1.15,Wd/2*k*1.15);panYTo=clamp(panYTo,-Hd/2*k*1.15,Hd/2*k*1.15);}

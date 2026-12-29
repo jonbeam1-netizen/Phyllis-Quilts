@@ -1,8 +1,8 @@
 # Phyllis Quilts: hand-off
 
 **Status**
-- Version: 1 (2026-12-28), live at https://jonbeam1-netizen.github.io/Phyllis-Quilts/
-- Last change: four bed-size quilts redrawn from scratch, true sizes, drawn backings
+- Version: 2 (2026-12-28), live at https://jonbeam1-netizen.github.io/Phyllis-Quilts/
+- Last change: new hanger (walnut pole, brass rings and clips, rope); four bed-size quilts redrawn from scratch; true sizes
 - Next: whatever is open below
 - Waiting on Jon: real sizes, real names, a shorter link (yes or no)
 
