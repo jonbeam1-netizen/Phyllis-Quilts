@@ -164,7 +164,7 @@ export default [
   "name": "Christmas Stars",
   "w": 1575,
   "h": 2010,
-  "inch": 69,
+  "inch": 86,
   "strip": "e19.jpg",
   "each": 0.512
  },
@@ -199,9 +199,9 @@ export default [
   "name": "Peppermint Trees",
   "w": 1674,
   "h": 2000,
-  "inch": 66,
+  "inch": 86,
   "strip": "e23.jpg",
-  "each": 0.152
+  "each": 0.1984
  },
  {
   "id": "25",

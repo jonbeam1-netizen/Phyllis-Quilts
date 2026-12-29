@@ -79,10 +79,10 @@ def peppermint(trees,inner,outer,seed):
                     q.p([(-6,y),(c1,y),(a,y+2),(-6,y+2)],'n_white',o);q.p([(c2,y),(6,y),(6,y+2),(b,y+2)],'n_white',o);q.p([(c1,y),(c2,y),(b,y+2),(a,y+2)],GREEN[g],o)
                 q.b(-6,4,4.95,2,'n_white',o);q.b(1.05,4,4.95,2,'n_white',o);q.b(-1.05,4,2.1,2,'n_bark',o)
     return q.done()
-def candystripe():                                                   # red and white, .95 inch from red to red
+def candystripe():                                                   # red and white, 1.24 inches from red to red
     n=8;im=Image.new('RGB',(512,40),(248,247,244));d=ImageDraw.Draw(im)
     for i in range(n): d.rectangle((i*64,0,i*64+31,40),fill=(186,24,38))
-    return n*.95/50,im
+    return n*1.24/50,im
 def candy(c,T,r,red=(186,24,40)):
     c.dot(T,0,0,r*1.07,(150,170,150));c.dot(T,0,0,r,(250,248,244))
     for i in range(6): a=i*TAU/6;c.poly(T,[(r*u*math.cos(a+u*.9),r*u*math.sin(a+u*.9)) for u in np.linspace(0,1,9)]+[(r*math.cos(a+.9+v),r*math.sin(a+.9+v)) for v in np.linspace(0,.52,5)]+[(r*u*math.cos(a+u*.9+.52),r*u*math.sin(a+u*.9+.52)) for u in np.linspace(1,0,9)],red)
@@ -324,10 +324,10 @@ def back26(c):                                                       # lime, whi
         for a in np.arange(8)*TAU/8+TAU/16: c.dot(T,31*z*math.cos(a),31*z*math.sin(a),2,(248,248,242))
     for x,y,_ in c.spots(30,pre=[(a,q,96) for a,q,_ in b]): c.dot(c.at(x,y),0,0,c.R.choice([2.4,3.6]),(150,192,234) if c.R.random()<.6 else (190,206,92))
 INFO={
- 23:dict(name='Peppermint Trees',inch=66,make=lambda:peppermint(LEFT,'n_holly','n_pale',23),cloth=((190,224,190),(208,234,206),.6),back=back23,strip=candystripe),
+ 23:dict(name='Peppermint Trees',inch=86,make=lambda:peppermint(LEFT,'n_holly','n_pale',23),cloth=((190,224,190),(208,234,206),.6),back=back23,strip=candystripe),
  25:dict(name='Santa',inch=105,make=santa,cloth=((118,34,44),(96,24,36),.8),back=back25,strip=redgreen),
  26:dict(name='Blue and Lime Sampler',inch=76,make=sampler,cloth=((20,108,172),(12,86,150),.8),back=back26,strip=olivetrim),
 }
 SHELVED={                                                            # the second tree quilt: Jon wants only one on the site. Move the line back into INFO to show it
- 24:dict(name='Peppermint Trees, Green Border',inch=66,make=lambda:peppermint(RIGHT,'n_pale','n_holly',24),cloth=((34,82,56),(24,62,42),.8),back=back24,strip=candystripe),
+ 24:dict(name='Peppermint Trees, Green Border',inch=86,make=lambda:peppermint(RIGHT,'n_pale','n_holly',24),cloth=((34,82,56),(24,62,42),.8),back=back24,strip=candystripe),
 }

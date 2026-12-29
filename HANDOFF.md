@@ -1,13 +1,13 @@
 # Phyllis Quilts: hand-off
 
 **Status**
-- Version: live is 27 (2026-12-28) at https://jonbeam1-netizen.github.io/Phyllis-Quilts/. Ready but NOT published: 30 (2026-12-29), 26 quilts
+- Version: live is 27 (2026-12-28) at https://jonbeam1-netizen.github.io/Phyllis-Quilts/. Ready but NOT published: 31 (2026-12-29), 26 quilts
 - Last change: ten new quilts (items 4 to 12 and 14), her teddy bear on the chair, sizes corrected against the 6 foot fence
 - Next: whatever is open below
 - Waiting on Jon: are the new sizes right, OK to publish, real names, a shorter link (yes or no)
 
 **Open list**
-1. Sizes (`INCH` in `tools/assets.py`, `inch=` in `bright.py`, `early.py`, `winter.py`): Jon said a lot of them were off, and that the fence in the photos is 6 feet. Corrected 2026-12-29. Measured against the fence, a few inches either way: Rose Garden, Snail Trail Stars, Little Cowboy, Red and Aqua Stars, Blue and Green Diamonds, Autumn Blocks, Blue and Orange Stars, Kites and Dots, Peach Roses, Peppermint Trees, Christmas Stars. Judged from who or what holds them: Raspberry, Cowboy Boot, Black and White Steps. Unchanged guesses from bed, couch or floor: the rest. Old sizes are in git before this change.
+1. Sizes (`INCH` in `tools/assets.py`, `inch=` in `bright.py`, `early.py`, `winter.py`): Jon said a lot of them were off, and that the fence in the photos is 6 feet. Corrected 2026-12-29. Measured against the fence, a few inches either way: Rose Garden, Snail Trail Stars, Little Cowboy, Red and Aqua Stars, Blue and Green Diamonds, Autumn Blocks, Blue and Orange Stars, Kites and Dots, Peach Roses. Peppermint Trees and Christmas Stars: see 16 and 18. Judged from who or what holds them: Raspberry, Cowboy Boot, Black and White Steps. Unchanged guesses from bed, couch or floor: the rest. Old sizes are in git before this change.
 2. Quilt names are made up by Claude. Phyllis may have her own.
 3. Shorter link: `phyllisquilts.github.io` needs a free GitHub organisation made by Jon.
 
@@ -25,10 +25,11 @@ New pictures (`new pics`, 2026-12-29), all to be redrawn for the site. Jon said 
 13. `20261222_100655`: two teddy bears sewn from Christmas Hawaiian shirts (Jon): palms, fish, hibiscus, pineapples, beach Santas, stockings; brown button eyes, black nose. Not a quilt. Jon: quilt teddy bears she made; put one sitting on the chair in the sewing room. (To check when building: on an upright phone the chair is partly off screen with its back showing, so the bear could be hidden there. No brand words or readable shirt text on the fabric.)
 14. `FriendshpSampler`: 12 different blocks in blue and lime, plus two matching pillows. Jon: call it something else than the file name. My pick: Blue and Lime Sampler.
 15. Done: `new pics` is in `.gitignore`, so the photos can not be published by mistake.
-16. Peppermint Trees: Jon said its size was very off. Now 55 x 66 in, measured against the fence (was 61 x 73).
+16. Peppermint Trees: Jon said its size was very off at 61 x 73 in, then "bigger!" at 55 x 66 (my fence measurement, so that one read too small). Now 72 x 86, chosen by eye: Jon's word counts over the measurement.
 17. Blue and Lime Sampler: Jon thinks it is bigger. Now 60 x 76 in, measured against the bed, taken as a queen (was 52 x 66).
+18. Christmas Stars: Jon: bigger! Now 67 x 86 in, by eye (was 54 x 69 from the fence). So the fence measurements probably read too small in general; the others measured that way are not changed yet.
 
-Items 4 to 14, 16 and 17 are built and wait for Jon to look at them. Made up in the new quilts: hidden or blurry parts, all backs except the plain dark blue one of Blue Around the World, the finished edges of Twisting Ribbons and Turquoise Stars, and the little border pictures of Christmas Stars.
+Items 4 to 14 and 16 to 18 are built and wait for Jon to look at them. Made up in the new quilts: hidden or blurry parts, all backs except the plain dark blue one of Blue Around the World, the finished edges of Twisting Ribbons and Turquoise Stars, and the little border pictures of Christmas Stars.
 
 **Decisions**
 - No photo is pasted anywhere on the site (Jon: "no jumbled up picture anymore"). When something looks messed up, redraw it, do not patch it.
