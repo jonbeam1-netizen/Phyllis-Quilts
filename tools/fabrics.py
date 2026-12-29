@@ -134,16 +134,16 @@ def zigzag(c,col,n,m,amp,w):
     for j in range(-1,n+1):
         y=(j+.5)*N/n;c.d.line([(i*N/m/2,y+(amp if i%2 else -amp)*K) for i in range(-1,2*m+2)],fill=tuple(col),width=round(w*K),joint='curve')
 def scrolls(c,ink,soft):                                             # big black scrolls with beads, little curls, clubs and hearts
-    big=c.spots(168,3000)
+    big=c.spots(150,3000)
     for x,y,_ in big:
-        f=c.R.choice([-1,1]);T=c.at(x,y,c.R.random()*TAU);c.line(T,[(a,b*f) for a,b in spiral(72,1.7,54,.8)],ink,4);c.line(T,[((72+u*34)*math.cos(-u*1.7),(72+u*34)*math.sin(-u*1.7)*f) for u in np.linspace(0,1,16)],ink,4)
-        for a in np.linspace(.3,5.4,19): c.dot(T,84*math.cos(a),84*math.sin(a)*f,3.4,ink)
+        f=c.R.choice([-1,1]);T=c.at(x,y,c.R.random()*TAU);c.line(T,[(a,b*f) for a,b in spiral(72,1.7,54,.8)],ink,5.5);c.line(T,[((72+u*34)*math.cos(-u*1.7),(72+u*34)*math.sin(-u*1.7)*f) for u in np.linspace(0,1,16)],ink,5.5)
+        for a in np.linspace(.3,5.4,19): c.dot(T,84*math.cos(a),84*math.sin(a)*f,4.6,ink)
         for a in np.linspace(.9,4.6,7): c.line(T,[(52*math.cos(a)+u,52*math.sin(a)*f+v) for u,v in spiral(9,1.2,14)],ink,2.4)
         c.poly(T,heart(17),soft)
         for a in(1.2,2.4,3.6): c.dot(T,29*math.cos(a),29*math.sin(a)*f,5,ink)
-    for x,y,_ in c.spots(50,4000,pre=[(a,b,150) for a,b,_ in big]):
+    for x,y,_ in c.spots(36,7000,pre=[(a,b,138) for a,b,_ in big]):
         T=c.at(x,y,c.R.random()*TAU);k=c.R.random()
-        if k<.62: c.line(T,spiral(19,1.5,24),ink,2.8);c.line(T,[(19,0),(24,14),(20,30)],ink,2.8)
+        if k<.62: c.line(T,spiral(17,1.5,24),ink,3.4);c.line(T,[(19,0),(24,14),(20,30)],ink,2.8)
         elif k<.82: [c.dot(T,8*math.cos(a),8*math.sin(a),6.5,ink) for a in(0,2.1,4.2)];c.line(T,[(0,0),(-13,8)],ink,2.6)
         else: c.poly(T,heart(12),soft)
 def tusks(c,g,hi):                                                   # black print with grey banded curls and little bones
@@ -224,7 +224,7 @@ REC.update({
  'dp':((243,242,248),waves),'dr':((122,124,92),bullseye),'ds':((34,82,170),ribbons),'dg':((122,186,56),lambda c:check(c,(82,138,36),64,3.2)),'dk':((76,72,56),lambda c:marble(c,[(96,92,72),(58,54,42)],4000)),'db':((36,114,200),lambda c:None),
  'dz':((210,224,226),lambda c:(sprigs(c,(164,198,216),24,40),sprigs(c,(186,210,220),18,34))),'dc':((240,231,214),lambda c:None),
  # black and white steps
- 'kD':((25,25,28),lambda c:tusks(c,(146,146,150),(214,214,212))),'kF':((243,241,234),lambda c:scrolls(c,(28,27,30),(136,134,138))),'kH':((243,242,239),lambda c:zigzag(c,(148,146,150),30,24,13,16)),
+ 'kD':((25,25,28),lambda c:tusks(c,(146,146,150),(214,214,212))),'kF':((243,241,234),lambda c:scrolls(c,(28,27,30),(136,134,138))),'kH':((243,242,239),lambda c:zigzag(c,(152,150,154),36,26,12,10.5)),
  'kO':((24,23,27),lambda c:[c.dot(c.at(x,y),0,0,10.5,(244,243,238)) for x,y in grid(24,28,True)]),
  # hearts
  'hG':((58,160,62),lambda c:beads(c,(20,102,46),(34,126,52))),'hM':((178,34,130),lambda c:beads(c,(128,18,92),(150,24,108))),'hN':((246,150,52),lambda c:beads(c,(224,108,30),(232,124,36))),

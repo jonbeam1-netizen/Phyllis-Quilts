@@ -127,7 +127,7 @@ export default [
  {
   "id": "14",
   "name": "Hearts",
-  "w": 1472,
+  "w": 1464,
   "h": 2048,
   "inch": 70,
   "bind": "#70225c"

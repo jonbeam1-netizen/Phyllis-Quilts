@@ -166,7 +166,7 @@ def steps():
 # hearts, row by row: upper left, top, corner, right, lower left, bottom left, bottom right, big heart, small heart; then the little corner squares
 HEARTS='rVAWTRYGA DNLAWLRTG WLRWLrMDT GTrLOVWYM/RAMDGYNWr MDTNrOLAW VYLOAMrWL ARWLDTWML/TWYGRATON WOVrNDLTR TMNTYWDLO YGTVLNOLW/NTDMVWARY OLGTMWVrD LWARTGTNV LrWYWLGVT'
 def hearts():
-    w,h,g,m=10.6,15.7,1.15,1.9;s=Sheet(4*w+3*g+2*m,4*h+3*g+2*m,38);s.b(0,0,s.w,s.h,'hS')
+    w,h,g,m=10.6,15.7,1.15,1.4;s=Sheet(4*w+3*g+2*m,4*h+3*g+2*m,38);s.b(0,0,s.w,s.h,'hS')
     for i in range(3):
         for j in range(4): s.b(m+w+i*(w+g),m+j*(h+g),g,h,'hS');s.b(m+j*(w+g),m+h+i*(h+g),w,g,'hS')
     for i,f in enumerate('OMDGDNANA'): s.b(m+w+(i%3)*(w+g),m+h+(i//3)*(h+g),g,g,'h'+f)

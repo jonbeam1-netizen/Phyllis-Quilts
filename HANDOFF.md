@@ -1,7 +1,7 @@
 # Phyllis Quilts: hand-off
 
 **Status**
-- Version: 9 (2026-12-28), live at https://jonbeam1-netizen.github.io/Phyllis-Quilts/
+- Version: 10 (2026-12-28), live at https://jonbeam1-netizen.github.io/Phyllis-Quilts/
 - Last change: all 16 quilts are drawn from scratch, and they hang like real crumpled quilts (puffed patches, puckered stitching, wrinkles, softer edges)
 - Next: whatever is open below
 - Waiting on Jon: real sizes, real names, a shorter link (yes or no)

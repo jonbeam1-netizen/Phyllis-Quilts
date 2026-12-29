@@ -135,11 +135,11 @@ function hang(t){            // folds, breeze, and the lag when it is spun
 
 /* ---------- pictures ---------- */
 const store=new Map(), aniso=gl?Math.min(8,gl.capabilities.getMaxAnisotropy()):1;
-const puffB=loader.load('img/nb.jpg?v=9');puffB.wrapS=puffB.wrapT=T.RepeatWrapping;puffB.anisotropy=aniso;
+const puffB=loader.load('img/nb.jpg?v=10');puffB.wrapS=puffB.wrapT=T.RepeatWrapping;puffB.anisotropy=aniso;
 mB.normalMap=puffB;mB.normalScale.set(1.15,1.15);mF.normalScale.set(1.15,1.15);
 function fetchTex(file,wrap,relief){
   if(store.has(file)){const p=store.get(file);store.delete(file);store.set(file,p);return p;}
-  const p=loader.loadAsync('img/'+file+'?v=9').then(t=>{if(!relief)t.colorSpace=T.SRGBColorSpace;t.anisotropy=aniso;if(wrap)t.wrapS=t.wrapT=T.RepeatWrapping;return t;});
+  const p=loader.loadAsync('img/'+file+'?v=10').then(t=>{if(!relief)t.colorSpace=T.SRGBColorSpace;t.anisotropy=aniso;if(wrap)t.wrapS=t.wrapT=T.RepeatWrapping;return t;});
   p.catch(()=>store.delete(file));store.set(file,p);return p;}
 const files=q=>[['q'+q.id+'.jpg',0],['b'+q.id+'.jpg',1],['n'+q.id+'.jpg',0,1],...(q.strip?[[q.strip,1]]:[])];
 function tidy(){             // phones run out of memory if every quilt stays loaded
@@ -154,7 +154,7 @@ async function show(i,first){
   now=(i+QUILTS.length)%QUILTS.length;const q=QUILTS[now],mine=++ticket;
   $('name').textContent=q.name;$('count').textContent=`${now+1} of ${QUILTS.length}`;history.replaceState(null,'','#'+(now+1));
   [...$('tray').children].forEach((b,n)=>{b.setAttribute('aria-current',n===now);if(n===now)b.scrollIntoView({inline:'center',block:'nearest',behavior:first?'auto':'smooth'});});
-  if(!gl){$('plain').querySelector('img').src='img/q'+q.id+'.jpg?v=9';return;}
+  if(!gl){$('plain').querySelector('img').src='img/q'+q.id+'.jpg?v=10';return;}
   const slow=setTimeout(()=>$('wait').classList.add('on'),180);
   try{
     const[f,b,n,s]=await Promise.all(files(q).map(x=>fetchTex(...x)));if(mine!==ticket)return;
@@ -166,7 +166,7 @@ async function show(i,first){
 }
 let vw=1,vh=1,padT=70,padB=170;
 function fit(){
-  if(!gl)return;vw=innerWidth;vh=innerHeight;gl.setPixelRatio(Math.min(devicePixelRatio||1,2));gl.setSize(vw,vh,false);cam.aspect=vw/vh;
+  if(!gl)return;vw=innerWidth;vh=innerHeight;gl.setPixelRatio(Math.max(.9,Math.min(devicePixelRatio||1,2)*sharp));gl.setSize(vw,vh,false);cam.aspect=vw/vh;
   padT=vw>=900?8:document.querySelector('header').offsetHeight+4;padB=document.querySelector('footer').offsetHeight-14;
   const free=Math.max(120,vh-padT-padB),tan=Math.tan(cam.fov*Math.PI/360),hNeed=Hd+.29,wNeed=Wd+.09,room=Math.pow(2.08/Math.max(Wd,Hd),.42);   // small quilts stay smaller on screen, big ones fill it
   dist=Math.max(hNeed*vh/free/(2*tan),wNeed*vh/(vw*.98)/(2*tan))*room+.12;midY=(padB-padT)/2/vh*2*tan;   // sit in the space between title and buttons
@@ -191,12 +191,16 @@ for(const n of['gesturestart','gesturechange'])document.addEventListener(n,e=>e.
 const flip=()=>{used();const side=isBack();turnTo=Math.round(turnTo/Math.PI)*Math.PI+Math.PI;if(!side!==isBack())turnTo+=Math.PI;zoomTo=1;panXTo=panYTo=0;tiltTo=.03;label();};
 $('flip').onclick=flip;$('prev').onclick=()=>show(now-1);$('next').onclick=()=>show(now+1);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(now+1);else if(e.key==='ArrowLeft')show(now-1);else if(e.key==='f'||e.key==='F')flip();});
-QUILTS.forEach((q,i)=>{const b=document.createElement('button'),m=new Image();m.src='img/t'+q.id+'.jpg?v=9';m.alt='';b.append(m);b.setAttribute('aria-label',q.name);b.onclick=()=>show(i);$('tray').append(b);});
+QUILTS.forEach((q,i)=>{const b=document.createElement('button'),m=new Image();m.src='img/t'+q.id+'.jpg?v=10';m.alt='';b.append(m);b.setAttribute('aria-label',q.name);b.onclick=()=>show(i);$('tray').append(b);});
 
 /* ---------- every frame ---------- */
 let last=performance.now(),before=turn;
+// a slow phone gets slightly softer pictures instead of a stutter; if that does not help it goes back to sharp
+const pace={n:0,sum:0,step:0,was:0,skip:30};let sharp=1;
+function steady(ms){if(pace.step>2||ms>250||document.hidden)return;if(pace.skip-->0)return;pace.sum+=ms;if(++pace.n<80)return;const a=pace.sum/pace.n;pace.n=pace.sum=0;pace.skip=20;
+  if(pace.step&&a>pace.was*.88){sharp=1;pace.step=9;fit();}else if(a>27){pace.was=a;pace.step++;sharp*=.68;fit();}else pace.step=9;}
 function frame(t){
-  requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000);last=t;if(!cloth.visible)return;
+  requestAnimationFrame(frame);const gap=t-last,dt=Math.min(.05,(t-last)/1000);last=t;if(!cloth.visible)return;steady(gap);
   const idle=!touched&&!calm?Math.sin(t/1000*.45)*.26:0,ease=1-Math.exp(-dt*(fingers.size?16:5.5));
   turn+=(turnTo+idle-turn)*ease;tilt+=(tiltTo-tilt)*ease;zoom+=(zoomTo-zoom)*(1-Math.exp(-dt*12));panX+=(panXTo-panX)*(1-Math.exp(-dt*12));panY+=(panYTo-panY)*(1-Math.exp(-dt*12));
   const speed=dt?clamp((turn-before)/dt,-7,7):0;before=turn;    // cloth trails behind, then settles
