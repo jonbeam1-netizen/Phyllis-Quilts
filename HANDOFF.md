@@ -1,7 +1,7 @@
 # Phyllis Quilts: hand-off
 
 **Status**
-- Version: live is 27 (2026-12-28) at https://jonbeam1-netizen.github.io/Phyllis-Quilts/. Ready but NOT published: 29 (2026-12-29), 26 quilts
+- Version: live is 27 (2026-12-28) at https://jonbeam1-netizen.github.io/Phyllis-Quilts/. Ready but NOT published: 30 (2026-12-29), 26 quilts
 - Last change: ten new quilts (items 4 to 12 and 14), her teddy bear on the chair, sizes corrected against the 6 foot fence
 - Next: whatever is open below
 - Waiting on Jon: are the new sizes right, OK to publish, real names, a shorter link (yes or no)
@@ -35,6 +35,7 @@ Items 4 to 14, 16 and 17 are built and wait for Jon to look at them. Made up in 
 - The layouts are copied block by block from the photos. My own choices: the parts the photos do not show (sides of Wedding Ring, Rose Patchwork, Navy and Gold Stars, Christmas Trees; the crumpled bottom of Red and Aqua Stars; the folded corner star of Little Cowboy), some of the small prints inside the Blue and Green Diamonds blocks and its outer strips, and the small print on the Cowboy Boot posters.
 - The crumple is real relief, not a painted shadow. Dark smudges in the picture itself looked dirty on pale patches, so keep `tone()` in `tools/relief.py` very light.
 - The binding (trim sewn over the edge) is not the backing. Backings are drawn prints in each quilt's own colours; the real backs were not photographed.
+- Blue Around the World and Four Patch Diamonds, her first quilts, open the page (Jon; `FIRST` in `tools/assets.py`).
 - Quilts hang at their real size (Jon, 2026-12-29), so a lap quilt looks smaller than a bed quilt. World scale: 1 unit = 50 inches. Every quilt is shown at the same scale.
 - Original photos are never published (house, people). Only `docs` pictures are.
 

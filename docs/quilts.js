@@ -1,5 +1,23 @@
 export default [
  {
+  "id": "17",
+  "name": "Blue Around the World",
+  "w": 2023,
+  "h": 2023,
+  "inch": 84.33149339882605,
+  "strip": "e17.jpg",
+  "each": 0.512
+ },
+ {
+  "id": "16",
+  "name": "Four Patch Diamonds",
+  "w": 2004,
+  "h": 2004,
+  "inch": 62.6,
+  "strip": "e16.jpg",
+  "each": 0.512
+ },
+ {
   "id": "08",
   "name": "Wedding Ring",
   "w": 6,
@@ -131,24 +149,6 @@ export default [
   "h": 2046,
   "inch": 70,
   "bind": "#70225c"
- },
- {
-  "id": "16",
-  "name": "Four Patch Diamonds",
-  "w": 2004,
-  "h": 2004,
-  "inch": 62.6,
-  "strip": "e16.jpg",
-  "each": 0.512
- },
- {
-  "id": "17",
-  "name": "Blue Around the World",
-  "w": 2023,
-  "h": 2023,
-  "inch": 84.33149339882605,
-  "strip": "e17.jpg",
-  "each": 0.512
  },
  {
   "id": "18",

@@ -14,6 +14,7 @@ LIST=[(8,'Wedding Ring',[22,24,26]),(12,'Rose Garden',[74,34,80]),(4,'Rose Patch
 # Put real ones here when known
 INCH={8:106,12:82,4:108,6:66,10:48,1:74,15:66,2:70,11:102,13:78,7:106,5:72,9:78,3:78,0:80,14:70}
 NEW=more.info();LIST+=[(n,q['name'],q.get('bind')) for n,q in NEW.items()];INCH.update({n:q['inch'] for n,q in NEW.items()})
+FIRST=(17,16);LIST.sort(key=lambda l:FIRST.index(l[0]) if l[0] in FIRST else 99)   # her first two quilts open the page (Jon)
 def front(n):
     im=Image.open(f'{ROOT}/build/flat{n:02d}.png').convert('RGB');w,ht=im.size;f=1024/max(w,ht);size=(round(w*f),round(ht*f));p=1024/INCH[n]
     sm=np.asarray(Image.open(f'{ROOT}/build/seam{n:02d}.png').resize(size,Image.BOX),float)/255;sm=np.clip(sm*2.2,0,1)
