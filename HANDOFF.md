@@ -30,6 +30,8 @@ New pictures (`new pics`, 2026-12-29), all to be redrawn for the site. Jon said 
 18. Jon: bigger! Christmas Stars 67 x 86, Four Patch Diamonds 78 x 78 (was 63). Made bigger along with them, not named by Jon: Kites and Dots 69 x 90, Peach Roses 79 x 92. Red and Aqua Stars: back to 92, then "bigger still": 104 x 104.
 19. Wedding Ring: Jon circled a nick in the trim at its round corners. Cause: a crease ran through them. Fixed in `crumple()` and `hang()` in `docs/app.js`.
 20. Blue Around the World looks small on Jon's phone. Phyllis says it is at least 80 x 80 in; it is drawn at 84 x 84, so that fits. The phone view leaves room for quilts of 106 in, so this one fills about 60% of the width. Waiting on Jon: move the phone view closer for all quilts (about 20%), make this quilt bigger, or leave it.
+21. Four Patch Diamonds: 80 x 80 in (from Phyllis, was 78). Done, version 36, NOT published yet.
+22. Wedding Ring: king size, 100 x 100 in (from Phyllis, was 106). Done, version 36, NOT published yet.
 
 Items 4 to 14 and 16 to 18 are built and published (Jon: "Publish it", 2026-12-29). Made up in the new quilts: hidden or blurry parts, all backs except the plain dark blue one of Blue Around the World, the finished edges of Twisting Ribbons and Turquoise Stars, and the little border pictures of Christmas Stars.
 

@@ -13,7 +13,7 @@ export default [
   "name": "Four Patch Diamonds",
   "w": 2004,
   "h": 2004,
-  "inch": 78,
+  "inch": 80,
   "strip": "e16.jpg",
   "each": 0.512
  },
@@ -22,7 +22,7 @@ export default [
   "name": "Wedding Ring",
   "w": 6,
   "h": 6,
-  "inch": 106,
+  "inch": 101,
   "rings": 6,
   "bind": "#16181a"
  },

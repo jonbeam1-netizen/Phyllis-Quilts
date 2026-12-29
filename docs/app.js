@@ -1,6 +1,6 @@
 import * as T from './lib/three.module.min.js';
-import{furnish}from'./room.js?v=35';
-import QUILTS from './quilts.js?v=35';
+import{furnish}from'./room.js?v=36';
+import QUILTS from './quilts.js?v=36';
 const $=id=>document.getElementById(id), stage=$('stage'), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), TAU=Math.PI*2;
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches, touch=matchMedia('(pointer: coarse)').matches;
 $('hint').textContent=touch?'Drag to turn it. Pinch to zoom.':'Drag to turn it. Scroll to zoom.';
@@ -135,11 +135,11 @@ function hang(t){            // folds, breeze, and the lag when it is spun
 
 /* ---------- pictures ---------- */
 const store=new Map(), aniso=gl?Math.min(8,gl.capabilities.getMaxAnisotropy()):1;
-const puffB=loader.load('img/nb.jpg?v=35');puffB.wrapS=puffB.wrapT=T.RepeatWrapping;puffB.anisotropy=aniso;
+const puffB=loader.load('img/nb.jpg?v=36');puffB.wrapS=puffB.wrapT=T.RepeatWrapping;puffB.anisotropy=aniso;
 mB.normalMap=puffB;mB.normalScale.set(1.15,1.15);mF.normalScale.set(1.15,1.15);
 function fetchTex(file,wrap,relief){
   if(store.has(file)){const p=store.get(file);store.delete(file);store.set(file,p);return p;}
-  const p=loader.loadAsync('img/'+file+'?v=35').then(t=>{if(!relief)t.colorSpace=T.SRGBColorSpace;t.anisotropy=aniso;if(wrap)t.wrapS=t.wrapT=T.RepeatWrapping;return t;});
+  const p=loader.loadAsync('img/'+file+'?v=36').then(t=>{if(!relief)t.colorSpace=T.SRGBColorSpace;t.anisotropy=aniso;if(wrap)t.wrapS=t.wrapT=T.RepeatWrapping;return t;});
   p.catch(()=>store.delete(file));store.set(file,p);return p;}
 const files=q=>[['q'+q.id+'.jpg',0],['b'+q.id+'.jpg',1],['n'+q.id+'.jpg',0,1],...(q.strip?[[q.strip,1]]:[])];
 function tidy(){             // phones run out of memory if every quilt stays loaded
@@ -154,7 +154,7 @@ async function show(i,first){
   now=(i+QUILTS.length)%QUILTS.length;const q=QUILTS[now],mine=++ticket;
   $('name').textContent=q.name;$('count').textContent=`${now+1} of ${QUILTS.length}`;history.replaceState(null,'','#'+(now+1));
   [...$('tray').children].forEach((b,n)=>{b.setAttribute('aria-current',n===now);if(n===now)b.scrollIntoView({inline:'center',block:'nearest',behavior:first?'auto':'smooth'});});
-  if(!gl){$('plain').querySelector('img').src='img/q'+q.id+'.jpg?v=35';return;}
+  if(!gl){$('plain').querySelector('img').src='img/q'+q.id+'.jpg?v=36';return;}
   const slow=setTimeout(()=>$('wait').classList.add('on'),180);
   try{
     const[f,b,n,s]=await Promise.all(files(q).map(x=>fetchTex(...x)));if(mine!==ticket)return;
@@ -194,7 +194,7 @@ for(const n of['gesturestart','gesturechange'])document.addEventListener(n,e=>e.
 const flip=()=>{used();const side=isBack();turnTo=Math.round(turnTo/Math.PI)*Math.PI+Math.PI;if(!side!==isBack())turnTo+=Math.PI;zoomTo=1;panXTo=panYTo=0;tiltTo=.03;label();};
 $('flip').onclick=flip;$('prev').onclick=()=>show(now-1);$('next').onclick=()=>show(now+1);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(now+1);else if(e.key==='ArrowLeft')show(now-1);else if(e.key==='f'||e.key==='F')flip();});
-QUILTS.forEach((q,i)=>{const b=document.createElement('button'),m=new Image();m.src='img/t'+q.id+'.jpg?v=35';m.alt='';b.append(m);b.setAttribute('aria-label',q.name);b.onclick=()=>show(i);$('tray').append(b);});
+QUILTS.forEach((q,i)=>{const b=document.createElement('button'),m=new Image();m.src='img/t'+q.id+'.jpg?v=36';m.alt='';b.append(m);b.setAttribute('aria-label',q.name);b.onclick=()=>show(i);$('tray').append(b);});
 
 /* ---------- every frame ---------- */
 let last=performance.now(),before=turn;
