@@ -71,7 +71,9 @@ function shape(q){           // lay the quilt out flat: where every point of the
   Wd=q.w>=q.h?big:big*q.w/q.h;Hd=q.w>=q.h?big*q.h/q.w:big;top0=Hd/2;
   const uF=gF.attributes.uv,uB=gB.attributes.uv,R=q.rings||0,out=t=>{const f=t-Math.floor(t);const c=clamp((f-.08)/.84,0,1);return .062+.135*(1-(2*c-1)**2);};
   for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){const k=j*COLS+i;let u=i/NU,v=j/NV;
-    if(R){let x=u*R,y=v*R;const e=(a)=>clamp((a-(R-.5))/.5,0,1),s=(a)=>clamp((.5-a)/.5,0,1),dx=e(x)*out(y)-s(x)*out(y),dy=e(y)*out(x)-s(y)*out(x);x+=dx;y+=dy;const n=a=>clamp(1-Math.min(a,R-a)/.3,0,1),cn=n(u*R)*n(v*R)*.13;x+=u<.5?cn:-cn;y+=v<.5?cn:-cn;u=x/R;v=y/R;
+    if(R){let x=u*R,y=v*R;const e=(a)=>clamp((a-(R-.5))/.5,0,1),s=(a)=>clamp((.5-a)/.5,0,1),dx=e(x)*out(y)-s(x)*out(y),dy=e(y)*out(x)-s(y)*out(x);x+=dx;y+=dy;const qx=Math.min(u*R,R-u*R),qy=Math.min(v*R,R-v*R);
+      if(qx<.5&&qy<.5){const a=1-qx*2,b=1-qy*2,r=Math.max(a,b)*.697,f=Math.PI/4*Math.min(a,b)/Math.max(a,b),lo=Math.sin(f)*r,hi=Math.cos(f)*r,X=.5-(b>=a?lo:hi),Y=.5-(b>=a?hi:lo);x=u<.5?X:R-X;y=v<.5?Y:R-Y;}   // each corner follows its ring: one round curve
+      u=x/R;v=y/R;
       flat[k*2]=(u-.5)*Wd*.93;flat[k*2+1]=(v*Hd-.0)*.93+.035*Hd;uF.setXY(k,(x+.35)/(R+.7),1-(y+.35)/(R+.7));}
     else{flat[k*2]=(u-.5)*Wd;flat[k*2+1]=v*Hd;uF.setXY(k,u,1-v);}
     loose[k]=clamp(flat[k*2+1]/Hd,0,1);uB.setXY(k,-flat[k*2]/1.05,-flat[k*2+1]/1.05);}
