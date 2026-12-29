@@ -325,7 +325,9 @@ def back26(c):                                                       # lime, whi
     for x,y,_ in c.spots(30,pre=[(a,q,96) for a,q,_ in b]): c.dot(c.at(x,y),0,0,c.R.choice([2.4,3.6]),(150,192,234) if c.R.random()<.6 else (190,206,92))
 INFO={
  23:dict(name='Peppermint Trees',inch=73,make=lambda:peppermint(LEFT,'n_holly','n_pale',23),cloth=((190,224,190),(208,234,206),.6),back=back23,strip=candystripe),
- 24:dict(name='Peppermint Trees, Green Border',inch=73,make=lambda:peppermint(RIGHT,'n_pale','n_holly',24),cloth=((34,82,56),(24,62,42),.8),back=back24,strip=candystripe),
  25:dict(name='Santa',inch=105,make=santa,cloth=((118,34,44),(96,24,36),.8),back=back25,strip=redgreen),
  26:dict(name='Blue and Lime Sampler',inch=66,make=sampler,cloth=((20,108,172),(12,86,150),.8),back=back26,strip=olivetrim),
+}
+SHELVED={                                                            # the second tree quilt: Jon wants only one on the site. Move the line back into INFO to show it
+ 24:dict(name='Peppermint Trees, Green Border',inch=73,make=lambda:peppermint(RIGHT,'n_pale','n_holly',24),cloth=((34,82,56),(24,62,42),.8),back=back24,strip=candystripe),
 }

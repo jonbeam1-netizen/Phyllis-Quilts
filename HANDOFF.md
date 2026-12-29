@@ -19,7 +19,7 @@ New pictures (`new pics`, 2026-12-29), all to be redrawn for the site. Jon said 
 7. `20240415_162633`: twisting ribbons in plum, grey and green-purple on black. An unfinished top in the photo, zigzag at the bottom edge. Jon: probably not done yet in this picture; finish it and make it look good. (So: straight edges, quilting and a binding, which are my choice.)
 8. `20260830_180208`: bright kites and small squares on blue dots, lime binding.
 9. `20260919_111308`: peach and green blocks, black border with roses, peach corners.
-10. `20260919_111520`: two sister quilts, trees and red pinwheels, candy-stripe binding; the two green borders are swapped between them.
+10. `20260919_111520`: two sister quilts, trees and red pinwheels, candy-stripe binding; the two green borders are swapped between them. Jon: only have one Peppermint Trees. The left one is on the site; the right one is drawn but shelved (`SHELVED` in `tools/winter.py`, pictures in git commit 4a3da7b).
 11. `20261111_134632`: Santa faces with holly leaves and berries, plus two matching pillow covers lying on top. Jon: do not add the pillows. (So: draw the Santas, leaves and berries they cover, following the rest of the pattern.)
 12. `20261216_105731`: red, green and cream Christmas stars, red picture border.
 13. `20261222_100655`: two teddy bears sewn from Christmas Hawaiian shirts (Jon): palms, fish, hibiscus, pineapples, beach Santas, stockings; brown button eyes, black nose. Not a quilt. Jon: quilt teddy bears she made; put one sitting on the chair in the sewing room. (To check when building: on an upright phone the chair is partly off screen with its back showing, so the bear could be hidden there. No brand words or readable shirt text on the fabric.)

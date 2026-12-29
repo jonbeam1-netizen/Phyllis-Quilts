@@ -168,15 +168,6 @@ export default [
   "each": 0.168
  },
  {
-  "id": "24",
-  "name": "Peppermint Trees, Green Border",
-  "w": 1674,
-  "h": 2000,
-  "inch": 73,
-  "strip": "e24.jpg",
-  "each": 0.168
- },
- {
   "id": "25",
   "name": "Santa",
   "w": 2000,
