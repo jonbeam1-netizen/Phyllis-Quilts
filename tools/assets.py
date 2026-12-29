@@ -12,9 +12,11 @@ LIST=[(8,'Wedding Ring',[22,24,26]),(12,'Rose Garden',[74,34,80]),(4,'Rose Patch
  (9,'Raspberry',[250,204,216]),(3,'Blue and Orange Stars',[92,136,214]),(0,'Black and White Steps',None),(14,'Hearts',[112,34,92])]
 # longest side in inches, judged by eye; Jon decides. Measuring against the 6 foot fence gave sizes that Jon found far too small.
 # Put real ones here when known
-INCH={8:106,12:92,4:108,6:86,10:60,1:92,15:66,2:88,11:102,13:92,7:106,5:94,9:96,3:92,0:108,14:70}
+INCH={8:106,12:92,4:108,6:86,10:60,1:104,15:66,2:88,11:102,13:92,7:106,5:94,9:96,3:92,0:108,14:70}
 NEW=more.info();LIST+=[(n,q['name'],q.get('bind')) for n,q in NEW.items()];INCH.update({n:q['inch'] for n,q in NEW.items()})
-FIRST=(17,16);LIST.sort(key=lambda l:FIRST.index(l[0]) if l[0] in FIRST else 99)   # her first two quilts open the page (Jon)
+# order on the page (Jon): her first two quilts, then the same colours and styles together with the bigger quilts first, Christmas last
+ORDER=[17,16, 8,0,18, 1,4,12,22,9, 7,3,2,6,26, 5,13,10, 21,15,14,20, 25,11,23,19]   # first two; black; pink, red and roses; blue; autumn and western; brights; Christmas
+LIST.sort(key=lambda l:ORDER.index(l[0]) if l[0] in ORDER else 99)
 def front(n):
     im=Image.open(f'{ROOT}/build/flat{n:02d}.png').convert('RGB');w,ht=im.size;f=1024/max(w,ht);size=(round(w*f),round(ht*f));p=1024/INCH[n]
     sm=np.asarray(Image.open(f'{ROOT}/build/seam{n:02d}.png').resize(size,Image.BOX),float)/255;sm=np.clip(sm*2.2,0,1)

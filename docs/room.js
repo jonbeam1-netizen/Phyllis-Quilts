@@ -1,5 +1,5 @@
 // Phyllis's sewing room, drawn from scratch. Everything is built in real inches so the quilts can be judged against it.
-import{bear}from'./bear.js?v=32';
+import{bear}from'./bear.js?v=35';
 export function furnish(T,envMap){
   const all=new T.Group(),PI=Math.PI,WALL=-1.75;
   const canvas=(w,h,f,color=true)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new T.CanvasTexture(c);if(color)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;return t;};

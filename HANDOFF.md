@@ -1,7 +1,7 @@
 # Phyllis Quilts: hand-off
 
 **Status**
-- Version: live is 27 (2026-12-28) at https://jonbeam1-netizen.github.io/Phyllis-Quilts/. Ready but NOT published: 32 (2026-12-29), 26 quilts
+- Version: live is 27 (2026-12-28) at https://jonbeam1-netizen.github.io/Phyllis-Quilts/. Ready but NOT published: 35 (2026-12-29), 26 quilts
 - Last change: ten new quilts (items 4 to 12 and 14), her teddy bear on the chair, new quilts made bigger
 - Next: whatever is open below
 - Waiting on Jon: are the new sizes right, OK to publish, real names, a shorter link (yes or no)
@@ -27,7 +27,8 @@ New pictures (`new pics`, 2026-12-29), all to be redrawn for the site. Jon said 
 15. Done: `new pics` is in `.gitignore`, so the photos can not be published by mistake.
 16. Peppermint Trees: Jon said its size was very off at 61 x 73 in, then "bigger!" at 55 x 66 (my fence measurement, so that one read too small). Now 72 x 86, chosen by eye: Jon's word counts over the measurement.
 17. Blue and Lime Sampler: Jon thinks it is bigger. Now 60 x 76 in, measured against the bed, taken as a queen (was 52 x 66).
-18. Jon: bigger! Christmas Stars 67 x 86, Four Patch Diamonds 78 x 78 (was 63). Made bigger along with them, not named by Jon: Kites and Dots 69 x 90, Peach Roses 79 x 92.
+18. Jon: bigger! Christmas Stars 67 x 86, Four Patch Diamonds 78 x 78 (was 63). Made bigger along with them, not named by Jon: Kites and Dots 69 x 90, Peach Roses 79 x 92. Red and Aqua Stars: back to 92, then "bigger still": 104 x 104.
+19. Wedding Ring: Jon circled a nick in the trim at its round corners. Cause: a crease ran through them. Fixed in `crumple()` and `hang()` in `docs/app.js`.
 
 Items 4 to 14 and 16 to 18 are built and wait for Jon to look at them. Made up in the new quilts: hidden or blurry parts, all backs except the plain dark blue one of Blue Around the World, the finished edges of Twisting Ribbons and Turquoise Stars, and the little border pictures of Christmas Stars.
 
@@ -36,7 +37,7 @@ Items 4 to 14 and 16 to 18 are built and wait for Jon to look at them. Made up i
 - The layouts are copied block by block from the photos. My own choices: the parts the photos do not show (sides of Wedding Ring, Rose Patchwork, Navy and Gold Stars, Christmas Trees; the crumpled bottom of Red and Aqua Stars; the folded corner star of Little Cowboy), some of the small prints inside the Blue and Green Diamonds blocks and its outer strips, and the small print on the Cowboy Boot posters.
 - The crumple is real relief, not a painted shadow. Dark smudges in the picture itself looked dirty on pale patches, so keep `tone()` in `tools/relief.py` very light.
 - The binding (trim sewn over the edge) is not the backing. Backings are drawn prints in each quilt's own colours; the real backs were not photographed.
-- Blue Around the World and Four Patch Diamonds, her first quilts, open the page (Jon; `FIRST` in `tools/assets.py`).
+- Order on the page (Jon; `ORDER` in `tools/assets.py`): her first two quilts (Blue Around the World, Four Patch Diamonds), then the same colours and styles together, bigger quilts first, Christmas last.
 - Big quilts must look big. World scale: 1 unit = 50 inches. Every quilt is shown at the same scale.
 - Original photos are never published (house, people). Only `docs` pictures are.
 

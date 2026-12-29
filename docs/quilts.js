@@ -27,113 +27,6 @@ export default [
   "bind": "#16181a"
  },
  {
-  "id": "12",
-  "name": "Rose Garden",
-  "w": 2034,
-  "h": 1741,
-  "inch": 92,
-  "bind": "#4a2250"
- },
- {
-  "id": "04",
-  "name": "Rose Patchwork",
-  "w": 1736,
-  "h": 2048,
-  "inch": 108,
-  "strip": "e04.jpg",
-  "each": 0.53
- },
- {
-  "id": "06",
-  "name": "Snail Trail Stars",
-  "w": 1492,
-  "h": 2038,
-  "inch": 86,
-  "strip": "e06.jpg",
-  "once": 1
- },
- {
-  "id": "10",
-  "name": "Little Cowboy",
-  "w": 2048,
-  "h": 2048,
-  "inch": 60,
-  "bind": "#18181c"
- },
- {
-  "id": "01",
-  "name": "Red and Aqua Stars",
-  "w": 2036,
-  "h": 2036,
-  "inch": 92,
-  "bind": "#f4c4ba"
- },
- {
-  "id": "15",
-  "name": "Fruit Stand",
-  "w": 2048,
-  "h": 2048,
-  "inch": 66,
-  "bind": "#421438"
- },
- {
-  "id": "02",
-  "name": "Blue and Green Diamonds",
-  "w": 1738,
-  "h": 2036,
-  "inch": 88,
-  "bind": "#c4dae8"
- },
- {
-  "id": "11",
-  "name": "Christmas Trees",
-  "w": 1720,
-  "h": 1932,
-  "inch": 102,
-  "bind": "#185434"
- },
- {
-  "id": "13",
-  "name": "Cowboy Boot",
-  "w": 1682,
-  "h": 2048,
-  "inch": 92,
-  "strip": "e13.jpg",
-  "each": 0.41
- },
- {
-  "id": "07",
-  "name": "Navy and Gold Stars",
-  "w": 2041,
-  "h": 2041,
-  "inch": 106,
-  "bind": "#1e1c48"
- },
- {
-  "id": "05",
-  "name": "Autumn Blocks",
-  "w": 1745,
-  "h": 2034,
-  "inch": 94,
-  "bind": "#ece4ce"
- },
- {
-  "id": "09",
-  "name": "Raspberry",
-  "w": 1569,
-  "h": 2034,
-  "inch": 96,
-  "bind": "#faccd8"
- },
- {
-  "id": "03",
-  "name": "Blue and Orange Stars",
-  "w": 2034,
-  "h": 2034,
-  "inch": 92,
-  "bind": "#5c88d6"
- },
- {
   "id": "00",
   "name": "Black and White Steps",
   "w": 1622,
@@ -141,14 +34,6 @@ export default [
   "inch": 108,
   "strip": "e00.jpg",
   "each": 0.36
- },
- {
-  "id": "14",
-  "name": "Hearts",
-  "w": 1455,
-  "h": 2046,
-  "inch": 70,
-  "bind": "#70225c"
  },
  {
   "id": "18",
@@ -160,30 +45,29 @@ export default [
   "each": 0.512
  },
  {
-  "id": "19",
-  "name": "Christmas Stars",
-  "w": 1575,
-  "h": 2010,
-  "inch": 86,
-  "strip": "e19.jpg",
-  "each": 0.512
+  "id": "01",
+  "name": "Red and Aqua Stars",
+  "w": 2036,
+  "h": 2036,
+  "inch": 104,
+  "bind": "#f4c4ba"
  },
  {
-  "id": "20",
-  "name": "Turquoise Stars",
-  "w": 1579,
-  "h": 2000,
-  "inch": 66,
-  "bind": "#921628"
+  "id": "04",
+  "name": "Rose Patchwork",
+  "w": 1736,
+  "h": 2048,
+  "inch": 108,
+  "strip": "e04.jpg",
+  "each": 0.53
  },
  {
-  "id": "21",
-  "name": "Kites and Dots",
-  "w": 1526,
-  "h": 2000,
-  "inch": 90,
-  "strip": "e21.jpg",
-  "each": 0.51
+  "id": "12",
+  "name": "Rose Garden",
+  "w": 2034,
+  "h": 1741,
+  "inch": 92,
+  "bind": "#4a2250"
  },
  {
   "id": "22",
@@ -195,13 +79,112 @@ export default [
   "each": 0.51
  },
  {
-  "id": "23",
-  "name": "Peppermint Trees",
-  "w": 1674,
-  "h": 2000,
+  "id": "09",
+  "name": "Raspberry",
+  "w": 1569,
+  "h": 2034,
+  "inch": 96,
+  "bind": "#faccd8"
+ },
+ {
+  "id": "07",
+  "name": "Navy and Gold Stars",
+  "w": 2041,
+  "h": 2041,
+  "inch": 106,
+  "bind": "#1e1c48"
+ },
+ {
+  "id": "03",
+  "name": "Blue and Orange Stars",
+  "w": 2034,
+  "h": 2034,
+  "inch": 92,
+  "bind": "#5c88d6"
+ },
+ {
+  "id": "02",
+  "name": "Blue and Green Diamonds",
+  "w": 1738,
+  "h": 2036,
+  "inch": 88,
+  "bind": "#c4dae8"
+ },
+ {
+  "id": "06",
+  "name": "Snail Trail Stars",
+  "w": 1492,
+  "h": 2038,
   "inch": 86,
-  "strip": "e23.jpg",
-  "each": 0.1984
+  "strip": "e06.jpg",
+  "once": 1
+ },
+ {
+  "id": "26",
+  "name": "Blue and Lime Sampler",
+  "w": 1576,
+  "h": 2000,
+  "inch": 76,
+  "strip": "e26.jpg",
+  "each": 0.34600000000000003
+ },
+ {
+  "id": "05",
+  "name": "Autumn Blocks",
+  "w": 1745,
+  "h": 2034,
+  "inch": 94,
+  "bind": "#ece4ce"
+ },
+ {
+  "id": "13",
+  "name": "Cowboy Boot",
+  "w": 1682,
+  "h": 2048,
+  "inch": 92,
+  "strip": "e13.jpg",
+  "each": 0.41
+ },
+ {
+  "id": "10",
+  "name": "Little Cowboy",
+  "w": 2048,
+  "h": 2048,
+  "inch": 60,
+  "bind": "#18181c"
+ },
+ {
+  "id": "21",
+  "name": "Kites and Dots",
+  "w": 1526,
+  "h": 2000,
+  "inch": 90,
+  "strip": "e21.jpg",
+  "each": 0.51
+ },
+ {
+  "id": "15",
+  "name": "Fruit Stand",
+  "w": 2048,
+  "h": 2048,
+  "inch": 66,
+  "bind": "#421438"
+ },
+ {
+  "id": "14",
+  "name": "Hearts",
+  "w": 1455,
+  "h": 2046,
+  "inch": 70,
+  "bind": "#70225c"
+ },
+ {
+  "id": "20",
+  "name": "Turquoise Stars",
+  "w": 1579,
+  "h": 2000,
+  "inch": 66,
+  "bind": "#921628"
  },
  {
   "id": "25",
@@ -213,12 +196,29 @@ export default [
   "each": 8.4
  },
  {
-  "id": "26",
-  "name": "Blue and Lime Sampler",
-  "w": 1576,
+  "id": "11",
+  "name": "Christmas Trees",
+  "w": 1720,
+  "h": 1932,
+  "inch": 102,
+  "bind": "#185434"
+ },
+ {
+  "id": "23",
+  "name": "Peppermint Trees",
+  "w": 1674,
   "h": 2000,
-  "inch": 76,
-  "strip": "e26.jpg",
-  "each": 0.34600000000000003
+  "inch": 86,
+  "strip": "e23.jpg",
+  "each": 0.1984
+ },
+ {
+  "id": "19",
+  "name": "Christmas Stars",
+  "w": 1575,
+  "h": 2010,
+  "inch": 86,
+  "strip": "e19.jpg",
+  "each": 0.512
  }
 ];

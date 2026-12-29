@@ -1,6 +1,6 @@
 import * as T from './lib/three.module.min.js';
-import{furnish}from'./room.js?v=32';
-import QUILTS from './quilts.js?v=32';
+import{furnish}from'./room.js?v=35';
+import QUILTS from './quilts.js?v=35';
 const $=id=>document.getElementById(id), stage=$('stage'), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), TAU=Math.PI*2;
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches, touch=matchMedia('(pointer: coarse)').matches;
 $('hint').textContent=touch?'Drag to turn it. Pinch to zoom.':'Drag to turn it. Scroll to zoom.';
@@ -70,7 +70,8 @@ function crumple(q,n){       // how a used quilt really hangs: slack between the
     const wx=x+.09*h(x*3+9,y*3),wy=y+.09*h(x*3,y*3+31);          // bend the creases so they wander
     const fold=1-Math.abs(h(wx*3.1+wy*1.2,wy*2.2-wx*.7))*2.6,crease=1-Math.abs(h(wx*6.2-wy*2.6+5,wy*5.1+wx*2+40))*2.4,dent=h(x*9.5+3,y*9.5+11);
     const calmEdge=q.rings?1:clamp(Math.min(Wd/2-Math.abs(x),y,Hd-y)/.07,.25,1);   // the sewn trim keeps the edge smoother
-    wrinkle[k*3+2]=free*(.017*fold+calmEdge*(.0095*crease+.0062*dent));
+    const round=q.rings?clamp((Math.min(Math.hypot(Math.abs(x)-Math.abs(flat[0]),y-flat[1]),Math.hypot(Math.abs(x)-Math.abs(flat[0]),y-flat[NV*COLS*2+1]))-.03)/.2,0,1):1;   // no sharp crease through a round corner, or the trim folds over itself
+    wrinkle[k*3+2]=free*round*(.017*fold+calmEdge*(.0095*crease+.0062*dent));
     const e=Math.max(0,1-(Wd/2-Math.abs(x))/.16),b=Math.max(0,1-(Hd-y)/.16);
     wrinkle[k*3]=.0045*h(x*5+50,y*5)+e*.005*h(7,y*7.5)*Math.sign(x);
     const s=q.rings?i/NU*q.rings-.5:(i/NU-.02)/.96*(n-1),sag=q.rings?0:Math.max(0,.5-.5*Math.cos(s*TAU))*Math.exp(-y*9);
@@ -113,6 +114,11 @@ function hang(t){            // folds, breeze, and the lag when it is spun
   for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){const k=j*COLS+i,l=(i?k-1:k)*3,r=(i<NU?k+1:k)*3,u=(j?k-COLS:k)*3,d=(j<NV?k+COLS:k)*3;
     const ax=mid[r]-mid[l],ay=mid[r+1]-mid[l+1],az=mid[r+2]-mid[l+2],bx=mid[u]-mid[d],by=mid[u+1]-mid[d+1],bz=mid[u+2]-mid[d+2];
     let x=ay*bz-az*by,y=az*bx-ax*bz,z=ax*by-ay*bx;const m=1/(Math.hypot(x,y,z)||1);nor[k*3]=x*m;nor[k*3+1]=y*m;nor[k*3+2]=z*m;}
+  // the scalloped quilt has round corners: both edges run in one line there, so take the direction from the cloth just inside and let the trim turn evenly
+  if(QUILTS[now].rings){for(const j of[0,NV])for(const i of[0,NU]){const k=(j*COLS+i)*3,d=((j?NV-1:1)*COLS+(i?NU-1:1))*3;for(let c=0;c<3;c++)nor[k+c]=nor[d+c];}
+    for(const m of[0,NU,NU+NV,2*NU+NV]){const even=[];
+      for(let q=-5;q<=5;q++){let x=0,y=0,z=0;for(let r=-3;r<=3;r++){const k=rim[(m+q+r+RN)%RN]*3;x+=nor[k];y+=nor[k+1];z+=nor[k+2];}const l=1/(Math.hypot(x,y,z)||1);even.push([x*l,y*l,z*l]);}
+      even.forEach((n,q)=>nor.set(n,rim[(m+q-5+RN)%RN]*3));}}
   const pF=gF.attributes.position.array,pB=gB.attributes.position.array,nF=gF.attributes.normal.array,nB=gB.attributes.normal.array;
   for(let k=0;k<COUNT*3;k++){const o=nor[k]*THICK;pF[k]=mid[k]+o;pB[k]=mid[k]-o;nF[k]=nor[k];nB[k]=-nor[k];}
   const pT=gT.attributes.position.array,nT=gT.attributes.normal.array;
@@ -129,11 +135,11 @@ function hang(t){            // folds, breeze, and the lag when it is spun
 
 /* ---------- pictures ---------- */
 const store=new Map(), aniso=gl?Math.min(8,gl.capabilities.getMaxAnisotropy()):1;
-const puffB=loader.load('img/nb.jpg?v=32');puffB.wrapS=puffB.wrapT=T.RepeatWrapping;puffB.anisotropy=aniso;
+const puffB=loader.load('img/nb.jpg?v=35');puffB.wrapS=puffB.wrapT=T.RepeatWrapping;puffB.anisotropy=aniso;
 mB.normalMap=puffB;mB.normalScale.set(1.15,1.15);mF.normalScale.set(1.15,1.15);
 function fetchTex(file,wrap,relief){
   if(store.has(file)){const p=store.get(file);store.delete(file);store.set(file,p);return p;}
-  const p=loader.loadAsync('img/'+file+'?v=32').then(t=>{if(!relief)t.colorSpace=T.SRGBColorSpace;t.anisotropy=aniso;if(wrap)t.wrapS=t.wrapT=T.RepeatWrapping;return t;});
+  const p=loader.loadAsync('img/'+file+'?v=35').then(t=>{if(!relief)t.colorSpace=T.SRGBColorSpace;t.anisotropy=aniso;if(wrap)t.wrapS=t.wrapT=T.RepeatWrapping;return t;});
   p.catch(()=>store.delete(file));store.set(file,p);return p;}
 const files=q=>[['q'+q.id+'.jpg',0],['b'+q.id+'.jpg',1],['n'+q.id+'.jpg',0,1],...(q.strip?[[q.strip,1]]:[])];
 function tidy(){             // phones run out of memory if every quilt stays loaded
@@ -148,7 +154,7 @@ async function show(i,first){
   now=(i+QUILTS.length)%QUILTS.length;const q=QUILTS[now],mine=++ticket;
   $('name').textContent=q.name;$('count').textContent=`${now+1} of ${QUILTS.length}`;history.replaceState(null,'','#'+(now+1));
   [...$('tray').children].forEach((b,n)=>{b.setAttribute('aria-current',n===now);if(n===now)b.scrollIntoView({inline:'center',block:'nearest',behavior:first?'auto':'smooth'});});
-  if(!gl){$('plain').querySelector('img').src='img/q'+q.id+'.jpg?v=32';return;}
+  if(!gl){$('plain').querySelector('img').src='img/q'+q.id+'.jpg?v=35';return;}
   const slow=setTimeout(()=>$('wait').classList.add('on'),180);
   try{
     const[f,b,n,s]=await Promise.all(files(q).map(x=>fetchTex(...x)));if(mine!==ticket)return;
@@ -188,7 +194,7 @@ for(const n of['gesturestart','gesturechange'])document.addEventListener(n,e=>e.
 const flip=()=>{used();const side=isBack();turnTo=Math.round(turnTo/Math.PI)*Math.PI+Math.PI;if(!side!==isBack())turnTo+=Math.PI;zoomTo=1;panXTo=panYTo=0;tiltTo=.03;label();};
 $('flip').onclick=flip;$('prev').onclick=()=>show(now-1);$('next').onclick=()=>show(now+1);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(now+1);else if(e.key==='ArrowLeft')show(now-1);else if(e.key==='f'||e.key==='F')flip();});
-QUILTS.forEach((q,i)=>{const b=document.createElement('button'),m=new Image();m.src='img/t'+q.id+'.jpg?v=32';m.alt='';b.append(m);b.setAttribute('aria-label',q.name);b.onclick=()=>show(i);$('tray').append(b);});
+QUILTS.forEach((q,i)=>{const b=document.createElement('button'),m=new Image();m.src='img/t'+q.id+'.jpg?v=35';m.alt='';b.append(m);b.setAttribute('aria-label',q.name);b.onclick=()=>show(i);$('tray').append(b);});
 
 /* ---------- every frame ---------- */
 let last=performance.now(),before=turn;
