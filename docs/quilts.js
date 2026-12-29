@@ -27,15 +27,6 @@ export default [
   "bind": "#16181a"
  },
  {
-  "id": "00",
-  "name": "Black and White Steps",
-  "w": 1622,
-  "h": 2030,
-  "inch": 108,
-  "strip": "e00.jpg",
-  "each": 0.36
- },
- {
   "id": "18",
   "name": "Twisting Ribbons",
   "w": 1560,
@@ -43,6 +34,15 @@ export default [
   "inch": 99.85,
   "strip": "e18.jpg",
   "each": 0.512
+ },
+ {
+  "id": "00",
+  "name": "Black and White Steps",
+  "w": 1622,
+  "h": 2030,
+  "inch": 61,
+  "strip": "e00.jpg",
+  "each": 0.36
  },
  {
   "id": "01",
