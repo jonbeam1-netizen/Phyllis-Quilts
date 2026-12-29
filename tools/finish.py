@@ -35,11 +35,13 @@ def frame(a,strip,t,r,b,l):
 def put(a,src,x,y): h,w=src.shape[:2];a[y:y+h,x:x+w]=src[:a.shape[0]-y,:a.shape[1]-x]
 def make(n):
     q=Q.get(n,Q['7a']);W,H=q['size']
-    if n in (0,1,2,3,6,12):
-        a,k,_=arr(q);a=even(a,*{0:(.6,.16),1:(.55,.1),3:(.75,.09)}.get(n,(.5,.16)))
-        a=levels(a,mix={1:.55,3:.35}.get(n,.75),sat=1.0);i={1:8,2:5}.get(n,6);a=a[i:-i,(16 if n==12 else i):-(18 if n==3 else i)]
+    if n==1:
+        import pieced;a=pieced.aqua()
+    elif n in (0,2,3,6,12):
+        a,k,_=arr(q);a=even(a,*{0:(.6,.16),3:(.75,.09)}.get(n,(.5,.16)))
+        a=levels(a,mix={3:.35}.get(n,.75),sat=1.0);i={2:5}.get(n,6);a=a[i:-i,(16 if n==12 else i):-(18 if n==3 else i)]
         if n==3: a[-130:,-200:]=a[-130:,:200][:,::-1]
-        if n in(1,3): a=unfold(a)
+        if n==3: a=unfold(a)
     elif n==4:
         import pieced;a=pieced.rose()
     elif n==5:
@@ -69,8 +71,8 @@ def make(n):
         a=frame(a,org,*[c(.95)]*4);a=frame(a,pur,*[c(.74)]*4);t=c(.72);g=rs(g,t,t)
         a[:t,:t]=g;a[:t,-t:]=g[:,::-1];a[-t:,:t]=g[::-1];a[-t:,-t:]=g[::-1,::-1];a=levels(a,mix=.7)
     a=a.clip(0,255).astype('uint8');im=Image.fromarray(a)
-    if max(im.size)>(LONG if n in(4,7,8,10,11) else 1536): s=(LONG if n in(4,7,8,10,11) else 1536)/max(im.size);im=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS)
-    im=im if n in(4,7,8,10,11) else im.filter(ImageFilter.UnsharpMask(1.6,60,2));im.save(f'{ROOT}/build/flat{n:02d}.png');return n,im.size
+    if max(im.size)>(LONG if n in(1,4,7,8,10,11) else 1536): s=(LONG if n in(1,4,7,8,10,11) else 1536)/max(im.size);im=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS)
+    im=im if n in(1,4,7,8,10,11) else im.filter(ImageFilter.UnsharpMask(1.6,60,2));im.save(f'{ROOT}/build/flat{n:02d}.png');return n,im.size
 if __name__=='__main__':
     os.makedirs(ROOT+'/build',exist_ok=True)
     with Pool(5) as p:

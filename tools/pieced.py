@@ -158,3 +158,42 @@ def cowboy():
     m=m.resize((W,H),Image.BOX);b=np.asarray(m.filter(ImageFilter.GaussianBlur(7)),float)/255;mm=np.asarray(m,float)/255
     out=out*(1-.3*b*(1-mm))[...,None];e=np.asarray(ed.resize((W,H),Image.BOX),float);k=e[...,3:]/255*.85
     return np.pad(out*(1-k)+e[...,:3]*k,((44,44),(44,44),(0,0)),mode='edge')   # the trim covers this much, so the corner stars stay whole
+# ---------- red and aqua stars: 5 x 5 star blocks of 6 units, sashes of 1 unit, white border, checkerboard and big squares: 40 units of 2 inches.
+# arms round each red square (left right top bottom), row by row as in the photo; the bottom edge was crumpled there, so its end pieces are my choice.
+ARMS=['AAGB BBGA ABGA GABB'.split(),'BABG GABG BAGA BGBA'.split(),'BBAB GBBG GABB AABG'.split(),'GAAB BGAA BAGG BBAB'.split()]
+ENDS=dict(top='AABA',bottom='AGGB',left='BAAB',right='ABAA')
+def aqua():
+    z=2.5;t=Top(40*z,40*z,21);R=t.R;P=lambda pts,f:t.poly([(x*z,y*z) for x,y in pts],f)
+    white=lambda:'w'+'0012'[R.integers(4)];red=lambda:'d'+'00123'[R.integers(5)]
+    def sq(x,y,s,f,h=None): P([(x,y),(x+s,y),(x+s,y+(h or s)),(x,y+(h or s))],f)
+    for x in range(40):                                              # outer squares and the checkerboard inside them
+        for y in range(40):
+            if min(x,y,39-x,39-y)==0: sq(x,y,1,red() if (x+y)%2==0 else white())
+    for i in range(2,78):
+        for j in range(2,78):
+            if min(i,j,79-i,79-j) in(2,3): sq(i/2,j/2,.5,red() if (i+j)%2 else white())
+    for a in(((2,2),(38,2),(37,3),(3,3)),((2,38),(38,38),(37,37),(3,37)),((2,2),(3,3),(3,37),(2,38)),((38,2),(37,3),(37,37),(38,38))): P(a,'w1')
+    turn=[lambda x,y:(x,y),lambda x,y:(6-y,x),lambda x,y:(6-x,6-y),lambda x,y:(y,6-x)]
+    for i in range(5):
+        for j in range(5):
+            f='AGB'[(i-j)%3];s='s'+f;c='sQ' if f=='G' else 'sP';r=red();w=white();X,Y=3+7*i,3+7*j
+            for T in turn:
+                q=lambda pts,fab:P([(X+T(x,y)[0],Y+T(x,y)[1]) for x,y in pts],fab)
+                q([(0,0),(1,0),(1,1),(0,1)],w);q([(0,0),(.5,0),(.5,.5),(0,.5)],r);q([(.5,.5),(1,.5),(1,1),(.5,1)],r)     # little chain
+                q([(1,0),(2,0),(1,1)],c);q([(2,0),(2,1),(1,1)],w);q([(2,0),(3,0),(2,1)],w);q([(3,0),(4,1),(2,1)],r)         # top side: coral, white band, red point
+                q([(3,0),(4,0),(4,1)],w);q([(4,0),(5,1),(4,1)],w);q([(4,0),(5,0),(5,1)],c)
+                q([(1,1),(2,1),(1,2)],r);q([(2,1),(2,2),(1,2)],w)                                                          # red corner of the ring
+                q([(2,1),(4,1),(3,2)],w);q([(2,1),(3,2),(2,2)],s);q([(4,1),(4,2),(3,2)],s);q([(2,2),(3,2),(2,3)],c)         # star points
+            P([(X+3,Y+2),(X+4,Y+3),(X+3,Y+4),(X+2,Y+3)],s)
+    def sash(X,Y,A,B,flip):                                          # 6 units long: arm, coral tip, red bow, coral tip, arm
+        q=lambda pts,f:P([(X+(y if flip else x),Y+(x if flip else y)) for x,y in pts],f);w=white();r=red()
+        q([(0,0),(3,0),(3,1),(0,1)],w);q([(3,0),(6,0),(6,1),(3,1)],w)
+        q([(0,0),(1.5,0),(2,.5),(1.5,1),(0,1)],'s'+A);q([(6,0),(4.5,0),(4,.5),(4.5,1),(6,1)],'s'+B)
+        q([(2.5,0),(2.5,1),(2.05,.5)],'sP' if R.random()<.55 else 'sQ');q([(3.5,0),(3.5,1),(3.95,.5)],'sP' if R.random()<.55 else 'sQ')
+        q([(2.5,0),(3,.5),(2.5,1)],w);q([(3.5,0),(3.5,1),(3,.5)],w);q([(2.5,0),(3.5,0),(3,.5)],r);q([(2.5,1),(3.5,1),(3,.5)],r)
+    for a in range(4):
+        for b in range(5):
+            sash(9+7*a,3+7*b,ENDS['top'][a] if b==0 else ARMS[b-1][a][3],ENDS['bottom'][a] if b==4 else ARMS[b][a][2],True)
+            sash(3+7*b,9+7*a,ENDS['left'][a] if b==0 else ARMS[a][b-1][1],ENDS['right'][a] if b==4 else ARMS[a][b][0],False)
+        for b in range(4): sq(9+7*a,9+7*b,1,'d0')
+    return np.pad(t.done(),((32,32),(32,32),(0,0)),mode='edge')       # the trim covers this much

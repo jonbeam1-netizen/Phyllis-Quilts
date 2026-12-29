@@ -45,9 +45,9 @@ export default [
  {
   "id": "01",
   "name": "Red and Aqua Stars",
-  "w": 1520,
-  "h": 1520,
-  "inch": 78,
+  "w": 2048,
+  "h": 2048,
+  "inch": 80,
   "bind": "#f4c4ba"
  },
  {
