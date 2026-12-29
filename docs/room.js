@@ -1,4 +1,5 @@
 // Phyllis's sewing room, drawn from scratch. Everything is built in real inches so the quilts can be judged against it.
+import{bear}from'./bear.js?v=28';
 export function furnish(T,envMap){
   const all=new T.Group(),PI=Math.PI,WALL=-1.75;
   const canvas=(w,h,f,color=true)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new T.CanvasTexture(c);if(color)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;return t;};
@@ -58,7 +59,7 @@ export function furnish(T,envMap){
   const plug=new T.Group();press.add(plug);plug.position.set(-26.2,.55,-4.9);plug.rotation.y=PI+.1;const pb=add(plug,new T.CylinderGeometry(.62,.36,1.5,16),flex,.6,0,0);pb.rotation.z=-PI/2;for(const z of[-.26,.26])box(plug,.75,.3,.07,chrome,1.7,0,z);
 
   /* grey office chair */
-  const chair=piece(),grey=std({color:'#3b3d43',roughness:.55,envMap,envMapIntensity:.35}),back=thick(round(17,18.5,4),.6,.45),bp=back.attributes.position;for(let i=0;i<bp.count;i++){const x=bp.getX(i)/8.5,y=bp.getY(i)/9;bp.setZ(i,bp.getZ(i)+2.6*x*x-.9*y*y);}back.computeVertexNormals();
+  const chair=piece(),grey=std({color:'#3b3d43',roughness:.55,envMap,envMapIntensity:.35}),back=new T.BoxGeometry(17.9,19.4,1.5,20,20,4),bp=back.attributes.position;for(let i=0;i<bp.count;i++){let x=bp.getX(i),y=bp.getY(i),z=bp.getZ(i);const e=Math.hypot(Math.max(0,Math.abs(x)-4.5),Math.max(0,Math.abs(y)-5.25)),m=Math.max(Math.abs(x)-4.5,Math.abs(y)-5.25);if(Math.abs(x)>4.5&&Math.abs(y)>5.25){x=Math.sign(x)*(4.5+(Math.abs(x)-4.5)*m/e);y=Math.sign(y)*(5.25+(Math.abs(y)-5.25)*m/e);}const q=1-.05*(1-Math.sqrt(Math.max(0,1-(z/.75)**2)));x*=q;y*=q;bp.setXYZ(i,x,y,z+2.6*(x/8.5)**2-.9*(y/9)**2);}back.computeVertexNormals();
   const seat=thick(round(19,18,5),1.6,.9);add(chair,seat,grey,0,18.6,0).rotation.x=-PI/2;const b=add(chair,back,grey,0,31,-9.6);b.rotation.x=-.1;
   const net=canvas(64,64,g=>{g.fillStyle='#75787e';g.fillRect(0,0,64,64);g.fillStyle='#2a2c31';for(let y=0;y<8;y++)for(let x=0;x<8;x++){g.beginPath();g.arc(x*8+(y%2)*4+2,y*8+4,2.5,0,7);g.fill();}});net.repeat.set(5,5);
   for(const f of[-1,1]){const q=new T.PlaneGeometry(12.6,13.4,14,14),v=q.attributes.position;for(let i=0;i<v.count;i++){let x=v.getX(i)/6.3,y=v.getY(i)/6.7;const e=Math.max(1,Math.hypot(Math.max(0,Math.abs(x)-.6),Math.max(0,Math.abs(y)-.6))/.4);if(e>1){x=Math.sign(x)*(.6+(Math.abs(x)-.6)/e);y=Math.sign(y)*(.6+(Math.abs(y)-.6)/e);}const X=x*6.3,Y=y*6.7+.6;v.setXYZ(i,X,Y,2.6*(X/8.5)**2-.9*(Y/9)**2+f*.82);}q.computeVertexNormals();const o=new T.Mesh(q,std({map:net,roughness:.9,side:T.DoubleSide}));b.add(o);}tube(chair,[[0,17.4,-3],[0,17.6,-9.6],[0,20.5,-11.4],[0,29,-11.4]],.75,dark,20);
@@ -67,6 +68,8 @@ export function furnish(T,envMap){
     add(chair,new T.SphereGeometry(.78,14,10),chrome,c*11.4,3.6,d*11.4);stick(chair,[c*11.4,3.7,d*11.4],[c*11.4,1.7,d*11.4],.42,steel);const w=new T.Group();chair.add(w);w.position.set(c*11.4,1.25,d*11.4);w.rotation.y=-a+[.5,-.7,.9,.2,-.4][i];
     for(const z of[-.62,.62]){const o=add(w,new T.CylinderGeometry(1.25,1.25,.62,20),dark,0,0,z);o.rotation.x=PI/2;}const cap=add(w,new T.CylinderGeometry(1.42,1.42,1.5,20,1,false,0,PI),dark,0,.12,0);cap.rotation.set(PI/2,PI/2,0);box(w,.5,1.5,.5,dark,0,.5,0);}
 
+  // the teddy bear she sewed, sitting on it
+  const ted=bear(T);ted.position.set(0,19.96,-4.95);ted.rotation.set(-.06,0,0,'YXZ');chair.add(ted);
   /* her blue flowered sewing basket, standing on a wicker one */
   const cane=(a,b,c)=>canvas(256,128,g=>{g.fillStyle=c;g.fillRect(0,0,256,128);for(let r=0;r<8;r++)for(let i=-1;i<9;i++){const x=i*32+(r%2)*16,y=r*16,l=g.createLinearGradient(0,y,0,y+15);l.addColorStop(0,a);l.addColorStop(.45,b);l.addColorStop(1,a);g.fillStyle=l;g.beginPath();g.ellipse(x+16,y+7.5,17,7,0,0,7);g.fill();}});
   const kit=piece(),tan=std({map:cane('#b08a52','#dcbb80','#6d4f28'),roughness:.85}),navy=std({map:cane('#1d2c54','#34487c','#0f1730'),roughness:.7});
@@ -127,10 +130,10 @@ export function furnish(T,envMap){
     all.position.y=low-gap;const tall=gap>.9,k=(d-WALL)/d,near=(half+.08)*k;
     chair.visible=lamp.visible=wall.visible=desk.visible=press.visible=side||tall;kit.visible=true;
     if(side){
-      press.position.set(-half-.4,0,-.06);press.rotation.y=1.12;desk.position.set(near+.42,0,WALL+.235);desk.rotation.y=0;chair.position.set(near+.66,0,-.78);chair.rotation.y=PI-.9;
+      press.position.set(-half-.4,0,-.06);press.rotation.y=1.12;desk.position.set(near+.42,0,WALL+.235);desk.rotation.y=0;chair.position.set(near+.66,0,-.78);chair.rotation.y=-.42;ted.rotation.y=0;
       kit.position.set(-near-.14,0,WALL+.3);kit.rotation.y=.2;
       yin.position.set(-near*50-17,56,0);sign.position.set(-near*50-44,57,0);minis.forEach((o,i)=>{o.position.set(-near*50-12-i*18.5,83+(i%2?-2.5:0),0);});sign.visible=see*k>near+1.02;minis[2].visible=see*k>near+1.1;drape.position.set((near+.5)*50,86,0);}
-    else if(tall){desk.position.set(-see+.5,0,-.42);desk.rotation.y=.22;press.position.set(see-.45,0,-.04);press.rotation.y=2.05;chair.position.set(-see+.1,0,.1);chair.rotation.y=PI-.6;kit.position.set(see-.5,0,-.75);kit.rotation.y=-.25;
+    else if(tall){desk.position.set(-see+.5,0,-.42);desk.rotation.y=.22;press.position.set(see-.45,0,-.04);press.rotation.y=2.05;chair.position.set(-see*(d-.72)/d+.205,0,.72);chair.rotation.y=.86;ted.rotation.y=-.36;kit.position.set(see-.5,0,-.75);kit.rotation.y=-.25;
 const e=see*k*50;minis.forEach((o,i)=>o.position.set(e-[10,14,9.5][i],110-i*22.5,0));yin.position.set(-e+14.5,53,0);sign.position.set(-e-17,101,0);drape.position.set(e+25,112,0);sign.visible=true;}   // the last three show when you pinch out
     else{const x=Math.min(half-.17,see-.22);kit.position.set(-x,0,0);kit.rotation.y=.3;}
   }
