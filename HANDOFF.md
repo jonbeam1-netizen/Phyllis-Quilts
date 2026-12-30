@@ -35,6 +35,7 @@ New pictures (`new pics`, 2026-12-29), all to be redrawn for the site. Jon said 
 23. Black and White Steps: around 50 x 60 in (from Phyllis, was 86 x 108), now 49 x 61. Moved behind Twisting Ribbons, because bigger ones come first. Done, version 36, NOT published yet.
 24. Twisting Ribbons: queen size, around 70 x 90 in (from Phyllis, was 76 x 100). Done, version 36, NOT published yet.
 25. Red and Aqua Stars: 80 x 80 in (from Phyllis, was 104 by eye). Moved to the end of the pink and red group. Done, version 36, NOT published yet.
+26. Rose Patchwork: 70 x 90 in (from Phyllis, was 92 x 108). Now 90 long but 76 wide, because the drawing is wider in shape than hers. Version 36, NOT published yet. Waiting on Jon: redraw it 6 in narrower, or fine like this?
 
 Items 4 to 14 and 16 to 18 are built and published (Jon: "Publish it", 2026-12-29). Made up in the new quilts: hidden or blurry parts, all backs except the plain dark blue one of Blue Around the World, the finished edges of Twisting Ribbons and Turquoise Stars, and the little border pictures of Christmas Stars.
 

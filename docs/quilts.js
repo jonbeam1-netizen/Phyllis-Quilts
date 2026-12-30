@@ -45,15 +45,6 @@ export default [
   "each": 0.36
  },
  {
-  "id": "04",
-  "name": "Rose Patchwork",
-  "w": 1736,
-  "h": 2048,
-  "inch": 108,
-  "strip": "e04.jpg",
-  "each": 0.53
- },
- {
   "id": "12",
   "name": "Rose Garden",
   "w": 2034,
@@ -77,6 +68,15 @@ export default [
   "h": 2034,
   "inch": 96,
   "bind": "#faccd8"
+ },
+ {
+  "id": "04",
+  "name": "Rose Patchwork",
+  "w": 1736,
+  "h": 2048,
+  "inch": 90,
+  "strip": "e04.jpg",
+  "each": 0.53
  },
  {
   "id": "01",
