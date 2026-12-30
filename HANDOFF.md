@@ -1,10 +1,10 @@
 # Phyllis Quilts: hand-off
 
 **Status**
-- Version: 35 (2026-12-29), live at https://jonbeam1-netizen.github.io/Phyllis-Quilts/ , 26 quilts
-- Last change: ten new quilts (items 4 to 12 and 14), her teddy bear on the chair, new sizes, quilts grouped by colour with Christmas last, Wedding Ring corners fixed
+- Version: 36 (2026-12-29), live at https://jonbeam1-netizen.github.io/Phyllis-Quilts/ , 26 quilts
+- Last change: sizes from Phyllis for nearly every quilt (items 21 to 43), Navy and Gold Stars with its real borders, gold edge and back (item 32)
 - Next: whatever is open below
-- Waiting on Jon: real sizes if Phyllis knows them, real names, a shorter link (yes or no)
+- Waiting on Jon: sizes of Christmas Trees, Peppermint Trees and Christmas Stars if one looks wrong (still by eye; Jon: her other sizes are ballpark too), what "Just 3" meant (item 36), phone view closer or not (item 20, left as it is), real names, a shorter link (yes or no)
 
 **Open list**
 1. Sizes (`INCH` in `tools/assets.py`, `inch=` in `bright.py`, `early.py`, `winter.py`): by eye, not measured. On 2026-12-29 Jon said a lot were off and that the fence is 6 feet. Claude measured against it and shrank ten earlier quilts; Jon: "bigger!!!!". So those ten went back to their old sizes, and the new ones were made bigger than first drawn. Do not shrink quilts from a fence measurement again.
@@ -30,28 +30,28 @@ New pictures (`new pics`, 2026-12-29), all to be redrawn for the site. Jon said 
 18. Jon: bigger! Christmas Stars 67 x 86, Four Patch Diamonds 78 x 78 (was 63). Made bigger along with them, not named by Jon: Kites and Dots 69 x 90, Peach Roses 79 x 92. Red and Aqua Stars: back to 92, then "bigger still": 104 x 104.
 19. Wedding Ring: Jon circled a nick in the trim at its round corners. Cause: a crease ran through them. Fixed in `crumple()` and `hang()` in `docs/app.js`.
 20. Blue Around the World looks small on Jon's phone. Phyllis says it is at least 80 x 80 in; it is drawn at 84 x 84, so that fits. The phone view leaves room for quilts of 106 in, so this one fills about 60% of the width. Waiting on Jon: move the phone view closer for all quilts (about 20%), make this quilt bigger, or leave it.
-21. Four Patch Diamonds: 80 x 80 in (from Phyllis, was 78). Done, version 36, NOT published yet.
-22. Wedding Ring: king size, 100 x 100 in (from Phyllis, was 106). Done, version 36, NOT published yet.
-23. Black and White Steps: around 50 x 60 in (from Phyllis, was 86 x 108), now 49 x 61. Moved behind Twisting Ribbons, because bigger ones come first. Done, version 36, NOT published yet.
-24. Twisting Ribbons: queen size, around 70 x 90 in (from Phyllis, was 76 x 100). Done, version 36, NOT published yet.
-25. Red and Aqua Stars: 80 x 80 in (from Phyllis, was 104 by eye). Moved to the end of the pink and red group. Done, version 36, NOT published yet.
-26. Rose Patchwork: 70 x 90 in (from Phyllis, was 92 x 108). To get her shape, one of the made-up side columns was left out (`nx` in `rose()` in `tools/pieced.py`, 11 to 10); the part seen in the photo is unchanged. Done, version 36, NOT published yet.
-27. Rose Garden: 60 x 70 in (from Phyllis, was 79 x 92), 70 is the width as in the photo. Done, version 36, NOT published yet.
-28. Peach Roses: 60 x 70 in (from Phyllis, was 79 x 92). Done, version 36, NOT published yet.
-29. Raspberry: 50 x 60 in (from Phyllis, was 74 x 96). Now 48 x 62, because the drawing is a little longer in shape. Done, version 36, NOT published yet.
-30. Navy and Gold Stars: 60 x 70 in (from Phyllis, was 106 x 106). Jon: no fourth star hangs down the side. Redrawn as 3 x 4 stars instead of 4 x 4, now 58 x 76 (that layout is a little longer in shape); it matches the bed in the photo. Done, version 36, NOT published yet.
-31. Blue and Orange Stars: 80 x 80 in (from Phyllis, was 92). Done, version 36, NOT published yet.
-32. Navy and Gold Stars: two new photos from Jon show its real edge and back. Added the pale border with sea green sprigs, the aqua flowered border and the gold binding, and drew the brushed sea green back. Now 60 x 76. Done, version 36, NOT published yet.
-33. Blue and Green Diamonds: 60 x 70 in (from Phyllis, was 75 x 88). Done, version 36, NOT published yet.
-34. Snail Trail Stars: 50 x 60 in (from Phyllis, was 63 x 86). Now 47 x 64, the drawing is longer in shape. Done, version 36, NOT published yet.
-35. Blue and Lime Sampler: 50 x 60 in (from Phyllis, was 60 x 76). Now 49 x 62. Done, version 36, NOT published yet.
-36. Autumn Blocks: 50 x 60 in (from Phyllis, was 81 x 94). Done, version 36, NOT published yet. Jon also wrote "Just 3": meaning not clear, asked.
-37. Cowboy Boot: 50 x 60 in (from Phyllis, was 76 x 92). Done, version 36, NOT published yet.
-38. Little Cowboy: 50 x 50 in (from Jon, was 60 by eye). Done, version 36, NOT published yet.
-39. Kites and Dots: 50 x 60 in (from Phyllis, was 69 x 90). Now 48 x 62, the drawing is a little longer in shape. Moved to the end of the brights. Done, version 36, NOT published yet.
-40. Fruit Stand: 50 x 50 in (from Phyllis, was 66). Done, version 36, NOT published yet.
+21. Four Patch Diamonds: 80 x 80 in (from Phyllis, was 78). Done, version 36, published.
+22. Wedding Ring: king size, 100 x 100 in (from Phyllis, was 106). Done, version 36, published.
+23. Black and White Steps: around 50 x 60 in (from Phyllis, was 86 x 108), now 49 x 61. Moved behind Twisting Ribbons, because bigger ones come first. Done, version 36, published.
+24. Twisting Ribbons: queen size, around 70 x 90 in (from Phyllis, was 76 x 100). Done, version 36, published.
+25. Red and Aqua Stars: 80 x 80 in (from Phyllis, was 104 by eye). Moved to the end of the pink and red group. Done, version 36, published.
+26. Rose Patchwork: 70 x 90 in (from Phyllis, was 92 x 108). To get her shape, one of the made-up side columns was left out (`nx` in `rose()` in `tools/pieced.py`, 11 to 10); the part seen in the photo is unchanged. Done, version 36, published.
+27. Rose Garden: 60 x 70 in (from Phyllis, was 79 x 92), 70 is the width as in the photo. Done, version 36, published.
+28. Peach Roses: 60 x 70 in (from Phyllis, was 79 x 92). Done, version 36, published.
+29. Raspberry: 50 x 60 in (from Phyllis, was 74 x 96). Now 48 x 62, because the drawing is a little longer in shape. Done, version 36, published.
+30. Navy and Gold Stars: 60 x 70 in (from Phyllis, was 106 x 106). Jon: no fourth star hangs down the side. Redrawn as 3 x 4 stars instead of 4 x 4, now 58 x 76 (that layout is a little longer in shape); it matches the bed in the photo. Done, version 36, published.
+31. Blue and Orange Stars: 80 x 80 in (from Phyllis, was 92). Done, version 36, published.
+32. Navy and Gold Stars: two new photos from Jon show its real edge and back. Added the pale border with sea green sprigs, the aqua flowered border and the gold binding, and drew the brushed sea green back. Now 60 x 76. Done, version 36, published.
+33. Blue and Green Diamonds: 60 x 70 in (from Phyllis, was 75 x 88). Done, version 36, published.
+34. Snail Trail Stars: 50 x 60 in (from Phyllis, was 63 x 86). Now 47 x 64, the drawing is longer in shape. Done, version 36, published.
+35. Blue and Lime Sampler: 50 x 60 in (from Phyllis, was 60 x 76). Now 49 x 62. Done, version 36, published.
+36. Autumn Blocks: 50 x 60 in (from Phyllis, was 81 x 94). Done, version 36, published. Jon also wrote "Just 3": meaning not clear, asked.
+37. Cowboy Boot: 50 x 60 in (from Phyllis, was 76 x 92). Done, version 36, published.
+38. Little Cowboy: 50 x 50 in (from Jon, was 60 by eye). Done, version 36, published.
+39. Kites and Dots: 50 x 60 in (from Phyllis, was 69 x 90). Now 48 x 62, the drawing is a little longer in shape. Moved to the end of the brights. Done, version 36, published.
+40. Fruit Stand: 50 x 50 in (from Phyllis, was 66). Done, version 36, published.
 41. Hearts: 50 x 70 in (confirmed by Phyllis, it already was).
-42. Turquoise Stars: Phyllis thinks 50 x 70 in (was 52 x 66). Now 53 x 67, the drawing is a little wider in shape. Done, version 36, NOT published yet.
+42. Turquoise Stars: Phyllis thinks 50 x 70 in (was 52 x 66). Now 53 x 67, the drawing is a little wider in shape. Done, version 36, published.
 43. Santa: 105 x 105 in is right (Phyllis first said 95, then confirmed 105).
 
 Items 4 to 14 and 16 to 18 are built and published (Jon: "Publish it", 2026-12-29). Made up in the new quilts: hidden or blurry parts, all backs except the plain dark blue one of Blue Around the World, the finished edges of Twisting Ribbons and Turquoise Stars, and the little border pictures of Christmas Stars.
