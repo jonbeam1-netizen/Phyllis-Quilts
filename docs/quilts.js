@@ -155,14 +155,6 @@ export default [
   "bind": "#18181c"
  },
  {
-  "id": "15",
-  "name": "Fruit Stand",
-  "w": 2048,
-  "h": 2048,
-  "inch": 66,
-  "bind": "#421438"
- },
- {
   "id": "14",
   "name": "Hearts",
   "w": 1455,
@@ -186,6 +178,14 @@ export default [
   "inch": 62,
   "strip": "e21.jpg",
   "each": 0.51
+ },
+ {
+  "id": "15",
+  "name": "Fruit Stand",
+  "w": 2048,
+  "h": 2048,
+  "inch": 50,
+  "bind": "#421438"
  },
  {
   "id": "25",
