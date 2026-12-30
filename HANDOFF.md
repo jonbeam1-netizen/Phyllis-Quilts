@@ -1,8 +1,8 @@
 # Phyllis Quilts: hand-off
 
 **Status**
-- Version: 39 (2026-12-29), live at https://jonbeam1-netizen.github.io/Phyllis-Quilts/ , 26 quilts
-- Last change: room things at 65% with a finer wall, phone room arranged like the PC, quilts hang lower on phones, room no longer jumps (items 46, 48, 49)
+- Version: 40 (2026-12-29), live at https://jonbeam1-netizen.github.io/Phyllis-Quilts/ , 26 quilts
+- Last change: longer cables and deeper carpet when zoomed out (item 50); before that room things at 65% with a finer wall, phone room arranged like the PC, quilts hang lower on phones, room no longer jumps (items 46, 48, 49)
 - Next: whatever is open below
 - Waiting on Jon: sizes of Christmas Trees, Peppermint Trees and Christmas Stars if one looks wrong (still by eye; Jon: her other sizes are ballpark too), what "Just 3" meant (item 36), real names, a shorter link (yes or no)
 
@@ -59,7 +59,7 @@ New pictures (`new pics`, 2026-12-29), all to be redrawn for the site. Jon said 
 47. Jon asked about hanging the quilts more in the middle on phones, then: never mind.
 48. Jon: the furniture, the wall and the rest dwarf the quilts and make them look small. Furniture is at real sizes (desk 29 in high, ironing board 36, chair 40), but the bumps in the wall paint are far too coarse (over an inch). Sent three pictures (`build/progress/room-A..C.jpg`): A now, B room things at 80% and a finer wall, C at 65% and a finer wall. Trial code: `build/room-size-trial.patch`. DONE in version 39, published: everything in the room at 65% and a finer wall. Jon said yes to the PC arrangement (ironing board, pictures and sign left; window above the desk right), so phones and tablets now use the same one.
 49. Jon: on the phone the quilts hang too high, even Santa; centre them better (this reopens 47). DONE in version 39, published: `low=.2` in `fit()` hangs all of them about 10 in lower on phones; rod height is still the same for every quilt. The biggest quilts cover part of the wall things; that is their real size.
-50. Jon: zoomed out, the cables come unattached. They were too short; now 8 units long and without a shadow (it stopped in mid-air). Also found: the carpet ended before the viewer on tall phones, zoomed out and tipped; now twice as deep. DONE in version 40, NOT published yet.
+50. Jon: zoomed out, the cables come unattached. They were too short; now 8 units long and without a shadow (it stopped in mid-air). Also found: the carpet ended before the viewer on tall phones, zoomed out and tipped; now twice as deep. DONE in version 40, published.
 
 Items 4 to 14 and 16 to 18 are built and published (Jon: "Publish it", 2026-12-29). Made up in the new quilts: hidden or blurry parts, all backs except the plain dark blue one of Blue Around the World, the finished edges of Twisting Ribbons and Turquoise Stars, and the little border pictures of Christmas Stars.
 
