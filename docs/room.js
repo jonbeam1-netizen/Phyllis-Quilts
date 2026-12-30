@@ -1,5 +1,5 @@
 // Phyllis's sewing room, drawn from scratch. Everything is built in real inches so the quilts can be judged against it.
-import{bear}from'./bear.js?v=36';
+import{bear}from'./bear.js?v=37';
 export function furnish(T,envMap){
   const all=new T.Group(),PI=Math.PI,WALL=-1.75;
   const canvas=(w,h,f,color=true)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new T.CanvasTexture(c);if(color)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;return t;};
@@ -126,15 +126,18 @@ export function furnish(T,envMap){
   for(let k=0;k<12;k++){const x=-17.2+k*3.08;const o=add(drape,new T.TorusGeometry(.95,.2,8,20),chrome,x,-1.6,3.6);o.rotation.y=PI/2-.35*(k%2?1:-1);}
 
   // side: is there space next to the quilt? half: half its width. low: its bottom edge. gap: from there to the floor. see: half the visible width at the quilt. d: how far away the viewer is
-  function place(side,half,low,gap,see,d){
+  function place(side,half,low,gap,see,d,phone){
     all.position.y=low-gap;const tall=gap>.9,k=(d-WALL)/d,near=(half+.08)*k;
-    chair.visible=lamp.visible=wall.visible=desk.visible=press.visible=side||tall;kit.visible=true;
+    chair.visible=lamp.visible=wall.visible=desk.visible=press.visible=side||tall||phone;kit.visible=true;
     if(side){
       press.position.set(-half-.4,0,-.06);press.rotation.y=1.12;desk.position.set(near+.42,0,WALL+.235);desk.rotation.y=0;chair.position.set(near+.66,0,-.78);chair.rotation.y=-.42;ted.rotation.y=0;
       kit.position.set(-near-.14,0,WALL+.3);kit.rotation.y=.2;
       yin.position.set(-near*50-17,56,0);sign.position.set(-near*50-44,57,0);minis.forEach((o,i)=>{o.position.set(-near*50-12-i*18.5,83+(i%2?-2.5:0),0);});sign.visible=see*k>near+1.02;minis[2].visible=see*k>near+1.1;drape.position.set((near+.5)*50,86,0);}
     else if(tall){desk.position.set(-see+.5,0,-.42);desk.rotation.y=.22;press.position.set(see-.45,0,-.04);press.rotation.y=2.05;chair.position.set(-see*(d-.72)/d+.205,0,.72);chair.rotation.y=.86;ted.rotation.y=-.36;kit.position.set(see-.5,0,-.75);kit.rotation.y=-.25;
 const e=see*k*50;minis.forEach((o,i)=>o.position.set(e-[10,14,9.5][i],110-i*22.5,0));yin.position.set(-e+14.5,53,0);sign.position.set(-e-17,101,0);drape.position.set(e+25,112,0);sign.visible=true;}   // the last three show when you pinch out
+    else if(phone){   // a short phone: everything stands back against the wall, behind the biggest quilts, so nothing touches when they turn
+      const r=see*k,e=r*50;desk.position.set(-r+.5,0,WALL+.27);desk.rotation.y=.06;chair.position.set(-r+.36,0,-.98);chair.rotation.y=.62;ted.rotation.y=-.3;press.position.set(r-.56,0,WALL+.3);press.rotation.y=PI-.2;kit.position.set(r-.5,0,WALL+.22);kit.rotation.y=-.2;
+      minis.forEach((o,i)=>o.position.set(e-[10,14,9.5][i],114-i*21,0));yin.position.set(-e+14.5,80,0);sign.position.set(-e-17,101,0);drape.position.set(e+25,112,0);sign.visible=true;}
     else{const x=Math.min(half-.17,see-.22);kit.position.set(-x,0,0);kit.rotation.y=.3;}
   }
   return{all,place};
