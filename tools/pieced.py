@@ -20,15 +20,15 @@ class Top:
         e=np.asarray(Image.fromarray(((e>0)*255).astype('uint8')).filter(ImageFilter.GaussianBlur(2.6)).resize((W//2,H//2),Image.BOX),float)/255
         return out/np.maximum(acc,.01)[...,None]*(1-np.minimum(e*.75,.26))[...,None]
 def navy():
-    b,r=18.2,1.95;p=b+3*r;n=4;t=Top(n*p+3*r,n*p+3*r,7)
+    b,r=18.2,1.95;p=b+3*r;n,m=4,5;t=Top(n*p+3*r,m*p+3*r,7)   # n across, m down
     for i in range(n+1):
-        for j in range(n+1):
+        for j in range(m+1):
             x,y=i*p,j*p
             for a in range(3):
                 for c in range(3): t.box(x+a*r,y+c*r,r,r,'gold' if (a+c)%2==0 else 'navy')
                 if i<n: t.box(x+3*r,y+a*r,b,r,'pin' if a==1 else 'navy')
-                if j<n: t.box(x+a*r,y+3*r,r,b,'pin' if a==1 else 'navy')
-            if i==n or j==n: continue
+                if j<m: t.box(x+a*r,y+3*r,r,b,'pin' if a==1 else 'navy')
+            if i==n or j==m: continue
             X,Y=x+3*r,y+3*r;q=b/4;t.box(X,Y,b,b,'navy');M=lambda pts:[(X+u*b,Y+v*b) for u,v in pts]
             for tri in([(.25,0),(.75,0),(.5,.25)],[(.25,1),(.75,1),(.5,.75)],[(0,.25),(0,.75),(.25,.5)],[(1,.25),(1,.75),(.75,.5)]): t.poly(M(tri),'pin')
             for u in(0,3):

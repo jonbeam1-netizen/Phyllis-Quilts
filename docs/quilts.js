@@ -87,28 +87,20 @@ export default [
   "bind": "#faccd8"
  },
  {
-  "id": "07",
-  "name": "Navy and Gold Stars",
-  "w": 2041,
-  "h": 2041,
-  "inch": 106,
-  "bind": "#1e1c48"
- },
- {
-  "id": "03",
-  "name": "Blue and Orange Stars",
-  "w": 2034,
-  "h": 2034,
-  "inch": 92,
-  "bind": "#5c88d6"
- },
- {
   "id": "02",
   "name": "Blue and Green Diamonds",
   "w": 1738,
   "h": 2036,
   "inch": 88,
   "bind": "#c4dae8"
+ },
+ {
+  "id": "03",
+  "name": "Blue and Orange Stars",
+  "w": 2034,
+  "h": 2034,
+  "inch": 80,
+  "bind": "#5c88d6"
  },
  {
   "id": "06",
@@ -127,6 +119,14 @@ export default [
   "inch": 76,
   "strip": "e26.jpg",
   "each": 0.34600000000000003
+ },
+ {
+  "id": "07",
+  "name": "Navy and Gold Stars",
+  "w": 1657,
+  "h": 2048,
+  "inch": 72,
+  "bind": "#1e1c48"
  },
  {
   "id": "05",
