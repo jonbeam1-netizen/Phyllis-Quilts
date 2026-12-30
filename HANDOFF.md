@@ -1,8 +1,8 @@
 # Phyllis Quilts: hand-off
 
 **Status**
-- Version: 37 (2026-12-29), live at https://jonbeam1-netizen.github.io/Phyllis-Quilts/ , 26 quilts
-- Last change: phone view 20% closer (item 20), sizes from Phyllis for nearly every quilt (items 21 to 43), Navy and Gold Stars with its real borders, gold edge and back (item 32)
+- Version: 38 (2026-12-29), live at https://jonbeam1-netizen.github.io/Phyllis-Quilts/ , 26 quilts
+- Last change: Rose Garden hangs tall (item 44), phone view 20% closer (item 20), sizes from Phyllis for nearly every quilt (items 21 to 43), Navy and Gold Stars with its real borders, gold edge and back (item 32)
 - Next: whatever is open below
 - Waiting on Jon: sizes of Christmas Trees, Peppermint Trees and Christmas Stars if one looks wrong (still by eye; Jon: her other sizes are ballpark too), what "Just 3" meant (item 36), real names, a shorter link (yes or no)
 
@@ -53,7 +53,7 @@ New pictures (`new pics`, 2026-12-29), all to be redrawn for the site. Jon said 
 41. Hearts: 50 x 70 in (confirmed by Phyllis, it already was).
 42. Turquoise Stars: Phyllis thinks 50 x 70 in (was 52 x 66). Now 53 x 67, the drawing is a little wider in shape. Done, version 36, published.
 43. Santa: 105 x 105 in is right (Phyllis first said 95, then confirmed 105).
-44. Rose Garden: Jon: flip it. Turned a quarter turn, now 60 wide x 70 tall (`n==12` in `tools/finish.py`). Done, version 38, NOT published yet.
+44. Rose Garden: Jon: flip it. Turned a quarter turn, now 60 wide x 70 tall (`n==12` in `tools/finish.py`). Done, version 38, published.
 45. Phone view: Jon is looking at version 37 (real sizes compared). Might want the halfway version after: small quilts much bigger, king-size ones still a bit bigger. Waiting on Jon.
 
 Items 4 to 14 and 16 to 18 are built and published (Jon: "Publish it", 2026-12-29). Made up in the new quilts: hidden or blurry parts, all backs except the plain dark blue one of Blue Around the World, the finished edges of Twisting Ribbons and Turquoise Stars, and the little border pictures of Christmas Stars.
