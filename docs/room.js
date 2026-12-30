@@ -12,7 +12,8 @@ export function furnish(T,envMap){
   const box=(to,w,h,d,m,x,y,z)=>add(to,new T.BoxGeometry(w,h,d),m,x,y,z);
   const round=(w,h,r)=>{const q=new T.Shape(),x=-w/2,y=-h/2;q.moveTo(x+r,y);q.lineTo(x+w-r,y);q.quadraticCurveTo(x+w,y,x+w,y+r);q.lineTo(x+w,y+h-r);q.quadraticCurveTo(x+w,y+h,x+w-r,y+h);q.lineTo(x+r,y+h);q.quadraticCurveTo(x,y+h,x,y+h-r);q.lineTo(x,y+r);q.quadraticCurveTo(x,y,x+r,y);return q;};
   const thick=(shape,d,b=.3)=>{const g=new T.ExtrudeGeometry(shape,{depth:d,bevelEnabled:b>0,bevelThickness:b,bevelSize:b,bevelSegments:4,curveSegments:18});g.translate(0,0,-d/2);return g;};
-  const piece=()=>{const g=new T.Group();g.scale.setScalar(.02);all.add(g);return g;};
+  const Z=.65;   // Jon: at real size the room made the quilts look small, so everything in it is drawn at 65%
+  const piece=(z=Z)=>{const g=new T.Group();g.scale.setScalar(.02*z);all.add(g);return g;};
   const chrome=std({color:'#c9ced2',metalness:1,roughness:.22,envMap,envMapIntensity:1.3}),steel=std({color:'#7d8388',metalness:.55,roughness:.42,envMap}),dark=std({color:'#23262a',roughness:.6}),white=std({color:'#f6f6f4',roughness:.32,envMap,envMapIntensity:.45});
 
   /* carpet and white skirting board */
@@ -98,7 +99,7 @@ export function furnish(T,envMap){
     const o=add(to,g,std({map,normalMap,normalScale:new T.Vector2(1.25,1.25),roughness:.95}));for(const e of[-1,1]){const k=new T.Mesh(new T.SphereGeometry(.24,10,8),chrome);k.position.set(e*w*.43,h/2-.15,.95);o.add(k);}return o;}
 
   /* on the wall */
-  const wall=piece(),yin=new T.Group(),sign=new T.Group(),drape=new T.Group();wall.add(yin,sign,drape);wall.position.z=WALL;
+  const wall=piece(1),yin=new T.Group(),sign=new T.Group(),drape=new T.Group();wall.add(yin,sign,drape);wall.position.z=WALL;
   const taiji=canvas(512,512,g=>{g.fillStyle='#16283f';g.fillRect(0,0,512,512);const batik=(a,n,o)=>{for(let i=0;i<n;i++){g.fillStyle=a[rnd()*a.length|0];g.globalAlpha=o*rnd();const x=rnd()*512,y=rnd()*512,r=8+rnd()*34;g.beginPath();g.ellipse(x,y,r,r*.35,rnd()*3,0,7);g.fill();}g.globalAlpha=1;},D=['#2f5b73','#1e3c5c','#4a8090','#0f1c30'],L=['#eef2ee','#a9bcc0','#c9d6d0','#8fa6ad'];batik(D,420,.6);
     const pale=()=>{g.fillStyle='#c4d0cf';g.fillRect(0,0,512,512);batik(L,420,.6);g.strokeStyle='rgba(70,96,106,.4)';g.lineWidth=1.4;for(let r=12;r<420;r+=11){g.beginPath();g.arc(256,256,r,0,7);g.stroke();}};
     g.save();g.beginPath();g.moveTo(0,0);g.lineTo(256,0);g.lineTo(256,512);g.lineTo(0,512);g.clip();pale();g.restore();const R=206;g.save();g.beginPath();g.arc(256,256,R,0,7);g.clip();g.fillStyle='#16283f';g.fillRect(0,0,512,512);batik(D,300,.6);
@@ -126,18 +127,18 @@ export function furnish(T,envMap){
   for(let k=0;k<12;k++){const x=-17.2+k*3.08;const o=add(drape,new T.TorusGeometry(.95,.2,8,20),chrome,x,-1.6,3.6);o.rotation.y=PI/2-.35*(k%2?1:-1);}
 
   // side: is there space next to the quilt? half: half its width. low: its bottom edge. gap: from there to the floor. see: half the visible width at the quilt. d: how far away the viewer is
+  for(const o of[yin,sign,drape,...minis])o.scale.multiplyScalar(Z);
   function place(side,half,low,gap,see,d,phone){
     all.position.y=low-gap;const tall=gap>.9,k=(d-WALL)/d,near=(half+.08)*k;
     chair.visible=lamp.visible=wall.visible=desk.visible=press.visible=side||tall||phone;kit.visible=true;
     if(side){
-      press.position.set(-half-.4,0,-.06);press.rotation.y=1.12;desk.position.set(near+.42,0,WALL+.235);desk.rotation.y=0;chair.position.set(near+.66,0,-.78);chair.rotation.y=-.42;ted.rotation.y=0;
+      press.position.set(-half-.4,0,-.06);press.rotation.y=1.12;desk.position.set(near+.42,0,WALL+.235);desk.rotation.y=0;chair.position.set(near+.58,0,-1.02);chair.rotation.y=-.42;ted.rotation.y=0;
       kit.position.set(-near-.14,0,WALL+.3);kit.rotation.y=.2;
-      yin.position.set(-near*50-17,56,0);sign.position.set(-near*50-44,57,0);minis.forEach((o,i)=>{o.position.set(-near*50-12-i*18.5,83+(i%2?-2.5:0),0);});sign.visible=see*k>near+1.02;minis[2].visible=see*k>near+1.1;drape.position.set((near+.5)*50,86,0);}
-    else if(tall){desk.position.set(-see+.5,0,-.42);desk.rotation.y=.22;press.position.set(see-.45,0,-.04);press.rotation.y=2.05;chair.position.set(-see*(d-.72)/d+.205,0,.72);chair.rotation.y=.86;ted.rotation.y=-.36;kit.position.set(see-.5,0,-.75);kit.rotation.y=-.25;
-const e=see*k*50;minis.forEach((o,i)=>o.position.set(e-[10,14,9.5][i],110-i*22.5,0));yin.position.set(-e+14.5,53,0);sign.position.set(-e-17,101,0);drape.position.set(e+25,112,0);sign.visible=true;}   // the last three show when you pinch out
-    else if(phone){   // a short phone: everything stands back against the wall, behind the biggest quilts, so nothing touches when they turn
-      const r=see*k,e=r*50;desk.position.set(-r+.5,0,WALL+.27);desk.rotation.y=.06;chair.position.set(-r+.36,0,-.98);chair.rotation.y=.62;ted.rotation.y=-.3;press.position.set(r-.56,0,WALL+.3);press.rotation.y=PI-.2;kit.position.set(r-.5,0,WALL+.22);kit.rotation.y=-.2;
-      minis.forEach((o,i)=>o.position.set(e-[10,14,9.5][i],114-i*21,0));yin.position.set(-e+14.5,80,0);sign.position.set(-e-17,101,0);drape.position.set(e+25,112,0);sign.visible=true;}
+      yin.position.set(-near*50-16,41,0);sign.position.set(-near*50-38,41,0);sign.scale.setScalar(Z*1.4);minis.forEach((o,i)=>{o.position.set(-near*50-13-i*13.5,63,0);});sign.visible=see*k>near+1.02;minis[2].visible=see*k>near+1.1;drape.position.set((near+.37)*50,73,0);drape.scale.setScalar(Z);}
+    else if(phone||tall){   // a screen held upright: the same arrangement as on a wide one (Jon picked it), pushed together and back against the wall, so nothing touches the biggest quilts when they turn
+      const r=see*k,e=r*50;press.position.set(-r+.52,0,-1.12);press.rotation.y=1.12;kit.position.set(-r+.74,0,WALL+.2);kit.rotation.y=.2;
+      desk.position.set(r-.48,0,WALL+.235);desk.rotation.y=0;chair.position.set(r-.32,0,-1.1);chair.rotation.y=-.42;ted.rotation.y=0;drape.position.set(e-31,57,0);drape.scale.setScalar(Z*.8);
+      sign.position.set(-e+10,32.5,0);sign.scale.setScalar(Z*1.25);yin.position.set(-e+28,32.5,0);minis.forEach((o,i)=>o.position.set(-e+31-i*11.5,50,0));sign.visible=minis[2].visible=true;}
     else{const x=Math.min(half-.17,see-.22);kit.position.set(-x,0,0);kit.rotation.y=.3;}
   }
   return{all,place};

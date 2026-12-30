@@ -14,7 +14,7 @@ const world=new T.Group(), hanger=new T.Group(); scene.add(world); world.add(han
 function board(){            // plain painted wall: no lines, because boards or stripes make the quilts look small
   const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#8dbcd8';g.fillRect(0,0,256,256);
   for(let i=0;i<2600;i++){const x=Math.random()*256,y=Math.random()*256,r=1+Math.random()*2.6;g.fillStyle='rgba(255,255,255,.05)';g.beginPath();g.arc(x-.6,y-.6,r,0,7);g.fill();g.fillStyle='rgba(30,70,86,.05)';g.beginPath();g.arc(x+.7,y+.7,r,0,7);g.fill();}   // rolled paint, like hers
-  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(16,12);t.anisotropy=8;return t;}
+  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(40,30);t.anisotropy=8;return t;}
 function shine(){            // a soft window-lit room for the brass and varnish to reflect
   const c=document.createElement('canvas');c.width=256;c.height=128;const g=c.getContext('2d'),l=g.createLinearGradient(0,0,0,128);l.addColorStop(0,'#fffaf0');l.addColorStop(.45,'#a9b3ab');l.addColorStop(.6,'#5c5a50');l.addColorStop(1,'#2e2a24');g.fillStyle=l;g.fillRect(0,0,256,128);
   g.fillStyle='#ffffff';g.fillRect(40,18,34,34);g.fillRect(150,14,46,30);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.mapping=T.EquirectangularReflectionMapping;const p=new T.PMREMGenerator(gl),o=p.fromEquirectangular(t).texture;t.dispose();p.dispose();return o;}
@@ -173,7 +173,8 @@ function fit(){
   upright=vw<vh*.85;dist=Math.max((hNeed+(phone?.38:upright?.9:0))*vh/free/(2*tan),wNeed*vh/(vw*.99)/(2*tan))+.12;midY=(padB-padT)/2/vh*2*tan;   // sit in the space between title and buttons
   const see=tan*dist*vw/vh,side=see>WIDE/2+.5,spare=2*tan*dist*free/vh-hNeed,gap=side?.1:clamp(spare+.12,.44,.98);   // furniture beside the quilt, or under it on a narrow screen
   if(!side)midY+=clamp((spare-(gap>.9?Math.max(0,spare-.98):0))/2,0,1)/dist;
-  ground=-TALL/2-gap;den.place(side,WIDE/2,-TALL/2,gap,see,dist,phone);
+  const low=phone?.2:0;midY-=low/dist;const under=gap-low*.8;   // Jon: on a phone the quilts hang lower, nearer the middle; the floor stays about where it was
+  ground=-TALL/2-under;den.place(side,WIDE/2,-TALL/2,under,see,dist,phone);
   cam.updateProjectionMatrix();}
 addEventListener('resize',fit);addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n>0&&n<=QUILTS.length&&n-1!==now)show(n-1);});
 function toCentre(cx,cy){const tan=Math.tan(cam.fov*Math.PI/360),d=dist/zoomTo;return[(cx/vw*2-1)*tan*d*vw/vh,-(cy/vh*2-1)*tan*d-midY*d];}
