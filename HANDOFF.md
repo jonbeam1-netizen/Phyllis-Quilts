@@ -51,6 +51,7 @@ New pictures (`new pics`, 2026-12-29), all to be redrawn for the site. Jon said 
 39. Kites and Dots: 50 x 60 in (from Phyllis, was 69 x 90). Now 48 x 62, the drawing is a little longer in shape. Moved to the end of the brights. Done, version 36, NOT published yet.
 40. Fruit Stand: 50 x 50 in (from Phyllis, was 66). Done, version 36, NOT published yet.
 41. Hearts: 50 x 70 in (confirmed by Phyllis, it already was).
+42. Turquoise Stars: Phyllis thinks 50 x 70 in (was 52 x 66). Now 53 x 67, the drawing is a little wider in shape. Done, version 36, NOT published yet.
 
 Items 4 to 14 and 16 to 18 are built and published (Jon: "Publish it", 2026-12-29). Made up in the new quilts: hidden or blurry parts, all backs except the plain dark blue one of Blue Around the World, the finished edges of Twisting Ribbons and Turquoise Stars, and the little border pictures of Christmas Stars.
 

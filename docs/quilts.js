@@ -167,7 +167,7 @@ export default [
   "name": "Turquoise Stars",
   "w": 1579,
   "h": 2000,
-  "inch": 66,
+  "inch": 67,
   "bind": "#921628"
  },
  {
