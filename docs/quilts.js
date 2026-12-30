@@ -155,15 +155,6 @@ export default [
   "bind": "#18181c"
  },
  {
-  "id": "21",
-  "name": "Kites and Dots",
-  "w": 1526,
-  "h": 2000,
-  "inch": 90,
-  "strip": "e21.jpg",
-  "each": 0.51
- },
- {
   "id": "15",
   "name": "Fruit Stand",
   "w": 2048,
@@ -186,6 +177,15 @@ export default [
   "h": 2000,
   "inch": 66,
   "bind": "#921628"
+ },
+ {
+  "id": "21",
+  "name": "Kites and Dots",
+  "w": 1526,
+  "h": 2000,
+  "inch": 62,
+  "strip": "e21.jpg",
+  "each": 0.51
  },
  {
   "id": "25",

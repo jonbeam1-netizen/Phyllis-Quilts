@@ -48,6 +48,7 @@ New pictures (`new pics`, 2026-12-29), all to be redrawn for the site. Jon said 
 36. Autumn Blocks: 50 x 60 in (from Phyllis, was 81 x 94). Done, version 36, NOT published yet. Jon also wrote "Just 3": meaning not clear, asked.
 37. Cowboy Boot: 50 x 60 in (from Phyllis, was 76 x 92). Done, version 36, NOT published yet.
 38. Little Cowboy: 50 x 50 in (from Jon, was 60 by eye). Done, version 36, NOT published yet.
+39. Kites and Dots: 50 x 60 in (from Phyllis, was 69 x 90). Now 48 x 62, the drawing is a little longer in shape. Moved to the end of the brights. Done, version 36, NOT published yet.
 
 Items 4 to 14 and 16 to 18 are built and published (Jon: "Publish it", 2026-12-29). Made up in the new quilts: hidden or blurry parts, all backs except the plain dark blue one of Blue Around the World, the finished edges of Twisting Ribbons and Turquoise Stars, and the little border pictures of Christmas Stars.
 
