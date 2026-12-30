@@ -39,7 +39,7 @@ New pictures (`new pics`, 2026-12-29), all to be redrawn for the site. Jon said 
 27. Rose Garden: 60 x 70 in (from Phyllis, was 79 x 92), 70 is the width as in the photo. Done, version 36, NOT published yet.
 28. Peach Roses: 60 x 70 in (from Phyllis, was 79 x 92). Done, version 36, NOT published yet.
 29. Raspberry: 50 x 60 in (from Phyllis, was 74 x 96). Now 48 x 62, because the drawing is a little longer in shape. Done, version 36, NOT published yet.
-30. Navy and Gold Stars: 60 x 70 in (from Phyllis, was 106 x 106). Redrawn as 4 x 5 stars instead of 4 x 4, now 58 x 72. Version 36, NOT published yet. To ask: in the photo it covers her bed and hangs over both sides, which a 60 x 70 quilt would not do on a queen bed. Is 60 x 70 really this one?
+30. Navy and Gold Stars: 60 x 70 in (from Phyllis, was 106 x 106). Jon: no fourth star hangs down the side. Redrawn as 3 x 4 stars instead of 4 x 4, now 58 x 76 (that layout is a little longer in shape); it matches the bed in the photo. Done, version 36, NOT published yet.
 31. Blue and Orange Stars: 80 x 80 in (from Phyllis, was 92). Done, version 36, NOT published yet.
 
 Items 4 to 14 and 16 to 18 are built and published (Jon: "Publish it", 2026-12-29). Made up in the new quilts: hidden or blurry parts, all backs except the plain dark blue one of Blue Around the World, the finished edges of Twisting Ribbons and Turquoise Stars, and the little border pictures of Christmas Stars.

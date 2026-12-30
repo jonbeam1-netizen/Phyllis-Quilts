@@ -20,7 +20,7 @@ class Top:
         e=np.asarray(Image.fromarray(((e>0)*255).astype('uint8')).filter(ImageFilter.GaussianBlur(2.6)).resize((W//2,H//2),Image.BOX),float)/255
         return out/np.maximum(acc,.01)[...,None]*(1-np.minimum(e*.75,.26))[...,None]
 def navy():
-    b,r=18.2,1.95;p=b+3*r;n,m=4,5;t=Top(n*p+3*r,m*p+3*r,7)   # n across, m down
+    b,r=18.2,1.95;p=b+3*r;n,m=3,4;t=Top(n*p+3*r,m*p+3*r,7)   # n across, m down
     for i in range(n+1):
         for j in range(m+1):
             x,y=i*p,j*p

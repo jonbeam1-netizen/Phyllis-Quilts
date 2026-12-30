@@ -123,9 +123,9 @@ export default [
  {
   "id": "07",
   "name": "Navy and Gold Stars",
-  "w": 1657,
-  "h": 2048,
-  "inch": 72,
+  "w": 1560,
+  "h": 2041,
+  "inch": 76,
   "bind": "#1e1c48"
  },
  {
