@@ -130,21 +130,21 @@ export default [
   "each": 0.34600000000000003
  },
  {
-  "id": "13",
-  "name": "Cowboy Boot",
-  "w": 1682,
-  "h": 2048,
-  "inch": 92,
-  "strip": "e13.jpg",
-  "each": 0.41
- },
- {
   "id": "10",
   "name": "Little Cowboy",
   "w": 2048,
   "h": 2048,
   "inch": 60,
   "bind": "#18181c"
+ },
+ {
+  "id": "13",
+  "name": "Cowboy Boot",
+  "w": 1682,
+  "h": 2048,
+  "inch": 60,
+  "strip": "e13.jpg",
+  "each": 0.41
  },
  {
   "id": "05",

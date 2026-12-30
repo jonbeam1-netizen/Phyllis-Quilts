@@ -11,11 +11,11 @@ LIST=[(8,'Wedding Ring',[22,24,26]),(12,'Rose Garden',[74,34,80]),(4,'Rose Patch
  (15,'Fruit Stand',[66,20,56]),(2,'Blue and Green Diamonds',[196,218,232]),(11,'Christmas Trees',[24,84,52]),(13,'Cowboy Boot',None),(7,'Navy and Gold Stars',None),(5,'Autumn Blocks',[236,228,206]),
  (9,'Raspberry',[250,204,216]),(3,'Blue and Orange Stars',[92,136,214]),(0,'Black and White Steps',None),(14,'Hearts',[112,34,92])]
 # longest side in inches, judged by eye; Jon decides. Measuring against the 6 foot fence gave sizes that Jon found far too small.
-# Put real ones here when known. From Phyllis: 8 is 100 x 100 (101 here, the scallops draw in a little), 16 is 80 x 80, 17 at least 80 x 80, 0 around 50 x 60, 18 around 70 x 90 (queen), 1 is 80 x 80, 4 is 70 x 90, 12 and 22 are 60 x 70, 9 is about 50 x 60, 7 is 60 x 70, 3 is 80 x 80, 2 is 60 x 70, 6, 26 and 5 are about 50 x 60
-INCH={8:101,12:70,4:90,6:64,10:60,1:80,15:66,2:70,11:102,13:92,7:76,5:59,9:62,3:80,0:61,14:70}
+# Put real ones here when known. From Phyllis: 8 is 100 x 100 (101 here, the scallops draw in a little), 16 is 80 x 80, 17 at least 80 x 80, 0 around 50 x 60, 18 around 70 x 90 (queen), 1 is 80 x 80, 4 is 70 x 90, 12 and 22 are 60 x 70, 9 is about 50 x 60, 7 is 60 x 70, 3 is 80 x 80, 2 is 60 x 70, 6, 26, 5 and 13 are about 50 x 60
+INCH={8:101,12:70,4:90,6:64,10:60,1:80,15:66,2:70,11:102,13:60,7:76,5:59,9:62,3:80,0:61,14:70}
 NEW=more.info();LIST+=[(n,q['name'],q.get('bind')) for n,q in NEW.items()];INCH.update({n:q['inch'] for n,q in NEW.items()})
 # order on the page (Jon): her first two quilts, then the same colours and styles together with the bigger quilts first, Christmas last
-ORDER=[17,16, 8,18,0, 4,1,12,22,9, 3,7,2,6,26, 13,10,5, 21,15,14,20, 25,11,23,19]   # first two; black; pink, red and roses; blue; autumn and western; brights; Christmas
+ORDER=[17,16, 8,18,0, 4,1,12,22,9, 3,7,2,6,26, 10,13,5, 21,15,14,20, 25,11,23,19]   # first two; black; pink, red and roses; blue; autumn and western; brights; Christmas
 LIST.sort(key=lambda l:ORDER.index(l[0]) if l[0] in ORDER else 99)
 def front(n):
     im=Image.open(f'{ROOT}/build/flat{n:02d}.png').convert('RGB');w,ht=im.size;f=1024/max(w,ht);size=(round(w*f),round(ht*f));p=1024/INCH[n]

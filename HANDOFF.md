@@ -46,6 +46,7 @@ New pictures (`new pics`, 2026-12-29), all to be redrawn for the site. Jon said 
 34. Snail Trail Stars: 50 x 60 in (from Phyllis, was 63 x 86). Now 47 x 64, the drawing is longer in shape. Done, version 36, NOT published yet.
 35. Blue and Lime Sampler: 50 x 60 in (from Phyllis, was 60 x 76). Now 49 x 62. Done, version 36, NOT published yet.
 36. Autumn Blocks: 50 x 60 in (from Phyllis, was 81 x 94). Done, version 36, NOT published yet. Jon also wrote "Just 3": meaning not clear, asked.
+37. Cowboy Boot: 50 x 60 in (from Phyllis, was 76 x 92). Done, version 36, NOT published yet.
 
 Items 4 to 14 and 16 to 18 are built and published (Jon: "Publish it", 2026-12-29). Made up in the new quilts: hidden or blurry parts, all backs except the plain dark blue one of Blue Around the World, the finished edges of Twisting Ribbons and Turquoise Stars, and the little border pictures of Christmas Stars.
 
