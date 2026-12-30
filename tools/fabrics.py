@@ -384,3 +384,32 @@ def squig(c,col): curls(c,col,13,23,2.2)
 REC.update({'vN':((24,29,48),lambda c:hats(c,86,82)),'vB':((62,43,33),ropes),'vH':((234,219,192),lambda c:horses(c,74,86)),'vC':((244,238,224),tiny),'vP':((62,42,62),lambda c:squig(c,(196,172,192))),'vG':((58,82,38),lambda c:squig(c,(142,164,104))),'vR':((164,30,44),lambda c:squig(c,(214,112,112))),
  'vO':((222,156,56),lambda c:squig(c,(246,204,124))),'vU':((28,52,118),lambda c:squig(c,(66,98,172))),'vM':((174,16,62),lambda c:squig(c,(210,60,100))),'vT':((140,72,56),lambda c:squig(c,(174,112,92))),'vS':((122,28,44),lambda c:check(c,(110,22,38),128,1)),'vK':((21,23,33),lambda c:None),'vW':((241,233,216),lambda c:None)})
 ALT.update({'vW':(0,(248,243,230),.7),'vK':(0,(14,15,24),.8)})
+def poppies(c):                                                       # aqua with white and gold poppies, navy hearts, small flowers and teal leaves
+    NV=(38,42,92);GO=(222,196,62);WH=(246,248,244);TE=(66,166,164)
+    def disc(T,r,n,wob,col,a0): c.poly(T,[(r*(1+wob*math.cos(n*a+a0))*math.cos(a),r*(1+wob*math.cos(n*a+a0))*math.sin(a)) for a in np.linspace(0,TAU,64)[:-1]],col)
+    big=c.spots(148);small=c.spots(92,pre=[(x,y,122) for x,y,_ in big])
+    for x,y,_ in c.spots(56,9000,pre=[(x,y,104) for x,y,_ in big]+[(x,y,74) for x,y,_ in small]):
+        T=c.at(x,y,c.R.random()*TAU);c.line(T,[(-17,3),(0,0),(12,-1)],TE,1.6)
+        for a,q in((0,1),(1.15,.9),(-1.15,.9))[:int(c.R.integers(2,4))]: c.leaf(T,2*math.cos(a),2*math.sin(a),a,27*q,14*q,TE,(48,142,146))
+    for i,(x,y,_) in enumerate(small):
+        T=c.at(x,y,c.R.random()*TAU);gold=i%2==0;z=c.R.uniform(.9,1.1)
+        for k in range(5): a=k*TAU/5;c.dot(T,15*z*math.cos(a),15*z*math.sin(a),12*z,GO if gold else WH)
+        c.dot(T,0,0,14*z,GO if gold else WH);c.dot(T,0,0,8.5*z,(196,234,226))
+        for k in range(4): a=k*TAU/4+.5;c.dot(T,4.6*z*math.cos(a),4.6*z*math.sin(a),2.5,NV)
+    for i,(x,y,_) in enumerate(big):
+        T=c.at(x,y,c.R.random()*TAU);z=c.R.uniform(.88,1.08);o,n=(GO,WH) if i%2 else (WH,GO);a0=c.R.random()*TAU
+        disc(T,49*z,7,.05,o,a0);disc(T,32*z,9,.03,n,a0)
+        for k in range(26):
+            a=k*TAU/26;c.leaf(T,30*z*math.cos(a),30*z*math.sin(a),a,7.5*z,5.2*z,NV)
+            if k%3==0: c.line(T,[(17*z*math.cos(a),17*z*math.sin(a)),(29*z*math.cos(a),29*z*math.sin(a))],NV,1)
+            if k%4==1: c.line(T,[(36*z*math.cos(a),36*z*math.sin(a)),(44*z*math.cos(a),44*z*math.sin(a))],NV,.9)
+        disc(T,14.5*z,5,.13,NV,a0)
+def mist(c):                                                          # cream with tiny sea green sprigs that gather in clouds
+    from prints import noise
+    f=noise(c.R,1.3,3);f=f/f.std();h=len(f)
+    for x,y,_ in c.spots(11.5,30000):
+        v=f[int(y)%h,int(x)%h]
+        if c.R.random()>.62+.3*v: continue
+        T=c.at(x,y,c.R.random()*TAU);k=int(150+55*min(1,max(0,v*.5+.5)))
+        for a in(0,2.1,4.2): c.leaf(T,0,0,a,7.2,2.9,(112,190,168,k))
+REC.update({'n_pop':((142,220,206),poppies),'n_mist':((236,237,226),mist)});ALT.update({'n_pop':(0,(154,228,214),.6),'n_mist':(0,(228,233,221),.6)})

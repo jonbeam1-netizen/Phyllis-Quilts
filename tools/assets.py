@@ -8,14 +8,14 @@ from fabrics import cloth
 O=ROOT+'/docs/img/'
 # order on the page: (number, name, binding colour or None for a cloth binding, repeat length of the binding cloth)
 LIST=[(8,'Wedding Ring',[22,24,26]),(12,'Rose Garden',[74,34,80]),(4,'Rose Patchwork',None),(6,'Snail Trail Stars',None),(10,'Little Cowboy',[24,24,28]),(1,'Red and Aqua Stars',[244,196,186]),
- (15,'Fruit Stand',[66,20,56]),(2,'Blue and Green Diamonds',[196,218,232]),(11,'Christmas Trees',[24,84,52]),(13,'Cowboy Boot',None),(7,'Navy and Gold Stars',[30,28,72]),(5,'Autumn Blocks',[236,228,206]),
+ (15,'Fruit Stand',[66,20,56]),(2,'Blue and Green Diamonds',[196,218,232]),(11,'Christmas Trees',[24,84,52]),(13,'Cowboy Boot',None),(7,'Navy and Gold Stars',None),(5,'Autumn Blocks',[236,228,206]),
  (9,'Raspberry',[250,204,216]),(3,'Blue and Orange Stars',[92,136,214]),(0,'Black and White Steps',None),(14,'Hearts',[112,34,92])]
 # longest side in inches, judged by eye; Jon decides. Measuring against the 6 foot fence gave sizes that Jon found far too small.
-# Put real ones here when known. From Phyllis: 8 is 100 x 100 (101 here, the scallops draw in a little), 16 is 80 x 80, 17 at least 80 x 80, 0 around 50 x 60, 18 around 70 x 90 (queen), 1 is 80 x 80, 4 is 70 x 90, 12 and 22 are 60 x 70, 9 is about 50 x 60, 7 is 60 x 70, 3 is 80 x 80
-INCH={8:101,12:70,4:90,6:86,10:60,1:80,15:66,2:88,11:102,13:92,7:76,5:94,9:62,3:80,0:61,14:70}
+# Put real ones here when known. From Phyllis: 8 is 100 x 100 (101 here, the scallops draw in a little), 16 is 80 x 80, 17 at least 80 x 80, 0 around 50 x 60, 18 around 70 x 90 (queen), 1 is 80 x 80, 4 is 70 x 90, 12 and 22 are 60 x 70, 9 is about 50 x 60, 7 is 60 x 70, 3 is 80 x 80, 2 is 60 x 70, 6, 26 and 5 are about 50 x 60
+INCH={8:101,12:70,4:90,6:64,10:60,1:80,15:66,2:70,11:102,13:92,7:76,5:59,9:62,3:80,0:61,14:70}
 NEW=more.info();LIST+=[(n,q['name'],q.get('bind')) for n,q in NEW.items()];INCH.update({n:q['inch'] for n,q in NEW.items()})
 # order on the page (Jon): her first two quilts, then the same colours and styles together with the bigger quilts first, Christmas last
-ORDER=[17,16, 8,18,0, 4,1,12,22,9, 2,3,6,26,7, 5,13,10, 21,15,14,20, 25,11,23,19]   # first two; black; pink, red and roses; blue; autumn and western; brights; Christmas
+ORDER=[17,16, 8,18,0, 4,1,12,22,9, 3,7,2,6,26, 13,10,5, 21,15,14,20, 25,11,23,19]   # first two; black; pink, red and roses; blue; autumn and western; brights; Christmas
 LIST.sort(key=lambda l:ORDER.index(l[0]) if l[0] in ORDER else 99)
 def front(n):
     im=Image.open(f'{ROOT}/build/flat{n:02d}.png').convert('RGB');w,ht=im.size;f=1024/max(w,ht);size=(round(w*f),round(ht*f));p=1024/INCH[n]
@@ -48,7 +48,7 @@ if __name__=='__main__':
             q(0,.38*W,Y);q(.38*W,W+.15*H,B);q(W+.15*H,W+.78*H,Y);q(W+.78*H,W+H+.53*W,B);q(W+H+.53*W,2*W+H+.03*H,Y);q(2*W+H+.03*H,2*W+H+.63*H,B);q(2*W+H+.63*H,per+1,Y);Image.fromarray(S.astype('uint8')).save(O+'e06.jpg',quality=92,subsampling=0)
         elif n in NEW: e['strip']=f'e{n:02d}.jpg';e['each'],s=NEW[n]['strip']();s.convert('RGB').save(O+e['strip'],quality=90,subsampling=0)
         else:
-            e['strip']=f'e{n:02d}.jpg';e['each'],s={0:lambda:(.36,Image.open(f'{ROOT}/build/bind00.png').convert('RGB').crop((0,0,192,32))),4:lambda:(.53,Image.fromarray(cloth('F').astype('uint8')).crop((0,100,512,138))),13:lambda:(.41,Image.fromarray(cloth('vN').astype('uint8')).crop((0,60,512,112)))}[n]();s.save(O+e['strip'],quality=90,subsampling=0)
+            e['strip']=f'e{n:02d}.jpg';e['each'],s={0:lambda:(.36,Image.open(f'{ROOT}/build/bind00.png').convert('RGB').crop((0,0,192,32))),7:lambda:(.335,Image.fromarray(cloth('gold').astype('uint8')).crop((0,100,512,138))),4:lambda:(.53,Image.fromarray(cloth('F').astype('uint8')).crop((0,100,512,138))),13:lambda:(.41,Image.fromarray(cloth('vN').astype('uint8')).crop((0,60,512,112)))}[n]();s.save(O+e['strip'],quality=90,subsampling=0)
         out.append(e)
     open(ROOT+'/docs/quilts.js','w').write('export default '+json.dumps(out,indent=1)+';\n')
     print(len(out),sum(os.path.getsize(O+f) for f in os.listdir(O))//1024,'KB')

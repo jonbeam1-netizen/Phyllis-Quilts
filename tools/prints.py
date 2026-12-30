@@ -103,13 +103,20 @@ def make(n):
             if k<.5: c.poly(T,star(19*z,.38,4),(150,190,234));c.poly(T,star(9*z,.4,4),(232,242,252))
             else: c.poly(T,star(16*z,.45,5),(242,214,118) if k<.8 else (226,132,44))
         for x,y,_ in c.spots(15,9000,pre=[(a,q,58) for a,q,_ in b]): c.dot(c.at(x,y),0,0,c.R.choice([1.2,1.8,2.4]),(128,164,214))
-    elif n==7: # gold with cream blossom, as in the stars
-        c=Cloth(8,(222,184,92),(206,164,70),.7);b=c.spots(96)
-        for x,y,_ in b:
-            T=c.at(x,y,c.R.random()*TAU)
-            for a in(.2,1.4,2.9,4.4): c.leaf(T,16*math.cos(a),16*math.sin(a),a+.35,36,12,(250,238,206),(222,184,92))
-            c.flower(T,0,0,24,5,(255,248,230),(206,150,52),w=.82,line=(238,214,160))
-        for x,y,_ in c.spots(30,pre=[(a,q,104) for a,q,_ in b]): c.leaf(c.at(x,y,c.R.random()*TAU),-10,0,0,21,8,(246,226,176))
+    elif n==7: # her real backing: sea green, white and sky blue in loose brush strokes
+        c=Cloth(8,(120,204,178),(158,220,204),.7);f,g,h,d=(noise(c.R,p,l) for p,l in((1.7,3),(1.5,5),(1.5,6),(1.9,2)));f,g,h,d=(v/v.std() for v in(f,g,h,d))
+        for lay,(m,gap) in enumerate(((7600,0),(9000,0),(5200,0))):
+            for _ in range(m):
+                x,y=c.R.random(2)*N;q=(int(y)%N,int(x)%N);v=f[q]+c.R.normal(0,.55);a=.95*d[q]+c.R.normal(0,.22);l=c.R.uniform(16,44)*(1.15-.25*lay);w=c.R.uniform(3,8)*(1.2-.3*lay)
+                if g[q]>1.15 and c.R.random()<.6: col=(150,202,236) if c.R.random()<.8 else (176,214,240)
+                elif h[q]>1.5 and c.R.random()<.4: col=(206,230,178)
+                elif v>.75: col=(214,238,230) if c.R.random()<.7 else (232,244,240)
+                elif v>-.15: col=(158,222,204)
+                elif v>-1.1: col=(116,204,176)
+                else: col=(86,182,152)
+                k=c.R.uniform(-.5,.5);P=[(l*(t-.5),k*l*.5*(1-(2*t-1)**2)) for t in np.linspace(0,1,7)];T=c.at(x,y,a);c.line(T,P,(*col,150 if lay<2 else 120),w)
+                if lay==2: c.line(T,[(u,z+w*.45) for u,z in P[1:-1]],tuple(int(b*.86) for b in col)+(90,),.9)
+        for x,y,_ in c.spots(150): c.leaf(c.at(x,y,c.R.normal(0,.5)),-6,0,0,14,4.5,(104,134,218,190))
     elif n==8: # teal batik with ferns and hearts (her quilting stitches are hearts)
         c=Cloth(9,(22,112,118),(10,72,82),1,1.9);b=c.spots(140)
         for x,y,_ in b:

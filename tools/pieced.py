@@ -20,10 +20,11 @@ class Top:
         e=np.asarray(Image.fromarray(((e>0)*255).astype('uint8')).filter(ImageFilter.GaussianBlur(2.6)).resize((W//2,H//2),Image.BOX),float)/255
         return out/np.maximum(acc,.01)[...,None]*(1-np.minimum(e*.75,.26))[...,None]
 def navy():
-    b,r=18.2,1.95;p=b+3*r;n,m=3,4;t=Top(n*p+3*r,m*p+3*r,7)   # n across, m down
+    b,r=18.2,1.95;p=b+3*r;n,m=3,4;e,o=3.,4.3;g=e+o;W,H=n*p+3*r,m*p+3*r;t=Top(W+2*g,H+2*g,7)   # n across, m down; e pale border, o flowered border
+    for q,z,fab in((0,o,'n_pop'),(o,e,'n_mist')): t.box(q,q,z,H+2*g-2*q,fab,0);t.box(W+2*g-q-z,q,z,H+2*g-2*q,fab,2);t.box(q+z,q,W+2*g-2*q-2*z,z,fab,1);t.box(q+z,H+2*g-q-z,W+2*g-2*q-2*z,z,fab,3)
     for i in range(n+1):
         for j in range(m+1):
-            x,y=i*p,j*p
+            x,y=i*p+e+o,j*p+e+o
             for a in range(3):
                 for c in range(3): t.box(x+a*r,y+c*r,r,r,'gold' if (a+c)%2==0 else 'navy')
                 if i<n: t.box(x+3*r,y+a*r,b,r,'pin' if a==1 else 'navy')

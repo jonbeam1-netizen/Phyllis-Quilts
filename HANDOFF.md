@@ -41,6 +41,11 @@ New pictures (`new pics`, 2026-12-29), all to be redrawn for the site. Jon said 
 29. Raspberry: 50 x 60 in (from Phyllis, was 74 x 96). Now 48 x 62, because the drawing is a little longer in shape. Done, version 36, NOT published yet.
 30. Navy and Gold Stars: 60 x 70 in (from Phyllis, was 106 x 106). Jon: no fourth star hangs down the side. Redrawn as 3 x 4 stars instead of 4 x 4, now 58 x 76 (that layout is a little longer in shape); it matches the bed in the photo. Done, version 36, NOT published yet.
 31. Blue and Orange Stars: 80 x 80 in (from Phyllis, was 92). Done, version 36, NOT published yet.
+32. Navy and Gold Stars: two new photos from Jon show its real edge and back. Added the pale border with sea green sprigs, the aqua flowered border and the gold binding, and drew the brushed sea green back. Now 60 x 76. Done, version 36, NOT published yet.
+33. Blue and Green Diamonds: 60 x 70 in (from Phyllis, was 75 x 88). Done, version 36, NOT published yet.
+34. Snail Trail Stars: 50 x 60 in (from Phyllis, was 63 x 86). Now 47 x 64, the drawing is longer in shape. Done, version 36, NOT published yet.
+35. Blue and Lime Sampler: 50 x 60 in (from Phyllis, was 60 x 76). Now 49 x 62. Done, version 36, NOT published yet.
+36. Autumn Blocks: 50 x 60 in (from Phyllis, was 81 x 94). Done, version 36, NOT published yet. Jon also wrote "Just 3": meaning not clear, asked.
 
 Items 4 to 14 and 16 to 18 are built and published (Jon: "Publish it", 2026-12-29). Made up in the new quilts: hidden or blurry parts, all backs except the plain dark blue one of Blue Around the World, the finished edges of Twisting Ribbons and Turquoise Stars, and the little border pictures of Christmas Stars.
 

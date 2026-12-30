@@ -87,14 +87,6 @@ export default [
   "bind": "#faccd8"
  },
  {
-  "id": "02",
-  "name": "Blue and Green Diamonds",
-  "w": 1738,
-  "h": 2036,
-  "inch": 88,
-  "bind": "#c4dae8"
- },
- {
   "id": "03",
   "name": "Blue and Orange Stars",
   "w": 2034,
@@ -103,11 +95,28 @@ export default [
   "bind": "#5c88d6"
  },
  {
+  "id": "07",
+  "name": "Navy and Gold Stars",
+  "w": 1626,
+  "h": 2048,
+  "inch": 76,
+  "strip": "e07.jpg",
+  "each": 0.335
+ },
+ {
+  "id": "02",
+  "name": "Blue and Green Diamonds",
+  "w": 1738,
+  "h": 2036,
+  "inch": 70,
+  "bind": "#c4dae8"
+ },
+ {
   "id": "06",
   "name": "Snail Trail Stars",
   "w": 1492,
   "h": 2038,
-  "inch": 86,
+  "inch": 64,
   "strip": "e06.jpg",
   "once": 1
  },
@@ -116,25 +125,9 @@ export default [
   "name": "Blue and Lime Sampler",
   "w": 1576,
   "h": 2000,
-  "inch": 76,
+  "inch": 62,
   "strip": "e26.jpg",
   "each": 0.34600000000000003
- },
- {
-  "id": "07",
-  "name": "Navy and Gold Stars",
-  "w": 1560,
-  "h": 2041,
-  "inch": 76,
-  "bind": "#1e1c48"
- },
- {
-  "id": "05",
-  "name": "Autumn Blocks",
-  "w": 1745,
-  "h": 2034,
-  "inch": 94,
-  "bind": "#ece4ce"
  },
  {
   "id": "13",
@@ -152,6 +145,14 @@ export default [
   "h": 2048,
   "inch": 60,
   "bind": "#18181c"
+ },
+ {
+  "id": "05",
+  "name": "Autumn Blocks",
+  "w": 1745,
+  "h": 2034,
+  "inch": 59,
+  "bind": "#ece4ce"
  },
  {
   "id": "21",
