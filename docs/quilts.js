@@ -45,14 +45,6 @@ export default [
   "each": 0.36
  },
  {
-  "id": "09",
-  "name": "Raspberry",
-  "w": 1569,
-  "h": 2034,
-  "inch": 96,
-  "bind": "#faccd8"
- },
- {
   "id": "04",
   "name": "Rose Patchwork",
   "w": 1580,
@@ -85,6 +77,14 @@ export default [
   "inch": 70,
   "strip": "e22.jpg",
   "each": 0.51
+ },
+ {
+  "id": "09",
+  "name": "Raspberry",
+  "w": 1569,
+  "h": 2034,
+  "inch": 62,
+  "bind": "#faccd8"
  },
  {
   "id": "07",

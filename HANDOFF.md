@@ -38,6 +38,7 @@ New pictures (`new pics`, 2026-12-29), all to be redrawn for the site. Jon said 
 26. Rose Patchwork: 70 x 90 in (from Phyllis, was 92 x 108). To get her shape, one of the made-up side columns was left out (`nx` in `rose()` in `tools/pieced.py`, 11 to 10); the part seen in the photo is unchanged. Done, version 36, NOT published yet.
 27. Rose Garden: 60 x 70 in (from Phyllis, was 79 x 92), 70 is the width as in the photo. Done, version 36, NOT published yet.
 28. Peach Roses: 60 x 70 in (from Phyllis, was 79 x 92). Done, version 36, NOT published yet.
+29. Raspberry: 50 x 60 in (from Phyllis, was 74 x 96). Now 48 x 62, because the drawing is a little longer in shape. Done, version 36, NOT published yet.
 
 Items 4 to 14 and 16 to 18 are built and published (Jon: "Publish it", 2026-12-29). Made up in the new quilts: hidden or blurry parts, all backs except the plain dark blue one of Blue Around the World, the finished edges of Twisting Ribbons and Turquoise Stars, and the little border pictures of Christmas Stars.
 
