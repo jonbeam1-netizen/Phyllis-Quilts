@@ -1,5 +1,5 @@
 // Phyllis's sewing room, drawn from scratch. Everything is built in real inches so the quilts can be judged against it.
-import{bear}from'./bear.js?v=39';
+import{bear}from'./bear.js?v=40';
 export function furnish(T,envMap){
   const all=new T.Group(),PI=Math.PI,WALL=-1.75;
   const canvas=(w,h,f,color=true)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new T.CanvasTexture(c);if(color)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;return t;};
@@ -17,8 +17,8 @@ export function furnish(T,envMap){
   const chrome=std({color:'#c9ced2',metalness:1,roughness:.22,envMap,envMapIntensity:1.3}),steel=std({color:'#7d8388',metalness:.55,roughness:.42,envMap}),dark=std({color:'#23262a',roughness:.6}),white=std({color:'#f6f6f4',roughness:.32,envMap,envMapIntensity:.45});
 
   /* carpet and white skirting board */
-  const pile=canvas(256,256,g=>{g.fillStyle='#a2978d';g.fillRect(0,0,256,256);for(let i=0;i<15000;i++){const v=rnd();g.fillStyle=v<.4?'rgba(92,80,72,.32)':v<.75?'rgba(214,204,192,.34)':'rgba(150,136,124,.4)';g.fillRect(rnd()*256,rnd()*256,1+rnd()*2,1+rnd()*2);}});pile.repeat.set(26,20);
-  const floor=new T.Mesh(new T.PlaneGeometry(16,12),std({map:pile,roughness:1}));floor.rotation.x=-PI/2;floor.position.z=4.25;floor.receiveShadow=true;all.add(floor);
+  const pile=canvas(256,256,g=>{g.fillStyle='#a2978d';g.fillRect(0,0,256,256);for(let i=0;i<15000;i++){const v=rnd();g.fillStyle=v<.4?'rgba(92,80,72,.32)':v<.75?'rgba(214,204,192,.34)':'rgba(150,136,124,.4)';g.fillRect(rnd()*256,rnd()*256,1+rnd()*2,1+rnd()*2);}});pile.repeat.set(26,40);
+  const floor=new T.Mesh(new T.PlaneGeometry(16,24),std({map:pile,roughness:1}));floor.rotation.x=-PI/2;floor.position.z=10.25;floor.receiveShadow=true;all.add(floor);
   const paint=std({color:'#f3f1ea',roughness:.55});box(all,16,.066,.018,paint,0,.033,WALL+.009);box(all,16,.012,.012,paint,0,.07,WALL+.006);
 
   /* sewing desk, 29 inches high, with the white machine on it */

@@ -1,6 +1,6 @@
 import * as T from './lib/three.module.min.js';
-import{furnish}from'./room.js?v=39';
-import QUILTS from './quilts.js?v=39';
+import{furnish}from'./room.js?v=40';
+import QUILTS from './quilts.js?v=40';
 const $=id=>document.getElementById(id), stage=$('stage'), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), TAU=Math.PI*2;
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches, touch=matchMedia('(pointer: coarse)').matches;
 $('hint').textContent=touch?'Drag to turn it. Pinch to zoom.':'Drag to turn it. Scroll to zoom.';
@@ -32,7 +32,7 @@ const part=(g,m,to=hanger)=>{const o=new T.Mesh(g,m);o.castShadow=o.receiveShado
 const rod=part(new T.CylinderGeometry(RODR*.8,RODR*.8,1,28),pewter);rod.rotation.z=Math.PI/2;
 const ends=[-1,1].map(s=>{const g=new T.Group(),c=part(new T.CylinderGeometry(.031,.031,.05,24),pewter,g);c.position.y=.01;const n=part(new T.CylinderGeometry(.014,.024,.03,20),pewter,g);n.position.y=.05;
   for(let k=0;k<4;k++){const o=part(new T.TorusGeometry(.044,.0052,8,30),pewter,g);o.position.y=.1;o.rotation.y=k*Math.PI/4;}const t=part(new T.SphereGeometry(.013,14,10),pewter,g);t.position.y=.15;g.rotation.z=-s*Math.PI/2;g.scale.setScalar(S);hanger.add(g);return g;});   // little cage ends
-const cords=[-1,1].map(()=>part(new T.CylinderGeometry(.0024,.0024,1,8),pewter));
+const cords=[-1,1].map(()=>part(new T.CylinderGeometry(.0024,.0024,1,8),pewter));cords.forEach(c=>c.castShadow=false);   // longer than any view shows, also zoomed out; a shadow would stop in mid-air
 const knots=[-1,1].map(()=>{const g=new T.Group(),o=part(new T.TorusGeometry(RODR*.8+.003,.0034,10,28),pewter,g);o.rotation.y=Math.PI/2;hanger.add(g);return g;});
 const jaw=new T.CylinderGeometry(.0085*S,.0155*S,.05*S,4,1);jaw.rotateY(Math.PI/4);jaw.scale(1.25,1,2.15);
 const pins=Array.from({length:20},()=>{const g=new T.Group(),o=part(new T.TorusGeometry(RINGR,.0044*S,10,36),brass,g);o.rotation.y=Math.PI/2+.16;o.position.y=RODY-(RINGR-.0044*S-RODR);
@@ -94,7 +94,7 @@ function shape(q){           // lay the quilt out flat: where every point of the
   for(let k=0;k<=RN;k++)for(let r=0;r<RING;r++)ut.setXY(k*RING+r,q.once?side(k):per[k]/(q.each||1),r/(RING-1));
   ut.needsUpdate=true;
   const X=Wd/2+.1,ry=top0+RODY;rod.scale.y=2*X;rod.position.y=ry;ends.forEach((e,i)=>e.position.set((i?1:-1)*X,ry,0));
-  cords.forEach((c,i)=>{const s=i?1:-1,x=s*(X-.045),y=ry+RODR*.8,h=1.6;c.scale.y=h;c.position.set(x,y+h/2,0);knots[i].position.set(x,ry,0);});
+  cords.forEach((c,i)=>{const s=i?1:-1,x=s*(X-.045),y=ry+RODR*.8,h=8;c.scale.y=h;c.position.set(x,y+h/2,0);knots[i].position.set(x,ry,0);});
   const n=R?R:clamp(Math.round(Wd/.125),6,20);pins.forEach((p,i)=>{p.visible=i<n;p.userData.k=Math.round(R?(i+.5)/n*NU:(.02+.96*i/(n-1))*NU);});
   crumple(q,n);
 }
@@ -135,11 +135,11 @@ function hang(t){            // folds, breeze, and the lag when it is spun
 
 /* ---------- pictures ---------- */
 const store=new Map(), aniso=gl?Math.min(8,gl.capabilities.getMaxAnisotropy()):1;
-const puffB=loader.load('img/nb.jpg?v=39');puffB.wrapS=puffB.wrapT=T.RepeatWrapping;puffB.anisotropy=aniso;
+const puffB=loader.load('img/nb.jpg?v=40');puffB.wrapS=puffB.wrapT=T.RepeatWrapping;puffB.anisotropy=aniso;
 mB.normalMap=puffB;mB.normalScale.set(1.15,1.15);mF.normalScale.set(1.15,1.15);
 function fetchTex(file,wrap,relief){
   if(store.has(file)){const p=store.get(file);store.delete(file);store.set(file,p);return p;}
-  const p=loader.loadAsync('img/'+file+'?v=39').then(t=>{if(!relief)t.colorSpace=T.SRGBColorSpace;t.anisotropy=aniso;if(wrap)t.wrapS=t.wrapT=T.RepeatWrapping;return t;});
+  const p=loader.loadAsync('img/'+file+'?v=40').then(t=>{if(!relief)t.colorSpace=T.SRGBColorSpace;t.anisotropy=aniso;if(wrap)t.wrapS=t.wrapT=T.RepeatWrapping;return t;});
   p.catch(()=>store.delete(file));store.set(file,p);return p;}
 const files=q=>[['q'+q.id+'.jpg',0],['b'+q.id+'.jpg',1],['n'+q.id+'.jpg',0,1],...(q.strip?[[q.strip,1]]:[])];
 function tidy(){             // phones run out of memory if every quilt stays loaded
@@ -155,7 +155,7 @@ async function show(i,first){
   const nm=$('name');nm.textContent=q.name;nm.style.fontSize='';if(nm.scrollWidth>nm.clientWidth)nm.style.fontSize=Math.floor(186*nm.clientWidth/nm.scrollWidth)/10+'px';   // always one line: a second line made the bar taller and moved the room
   $('count').textContent=`${now+1} of ${QUILTS.length}`;history.replaceState(null,'','#'+(now+1));
   [...$('tray').children].forEach((b,n)=>{b.setAttribute('aria-current',n===now);if(n===now)b.scrollIntoView({inline:'center',block:'nearest',behavior:first?'auto':'smooth'});});
-  if(!gl){$('plain').querySelector('img').src='img/q'+q.id+'.jpg?v=39';return;}
+  if(!gl){$('plain').querySelector('img').src='img/q'+q.id+'.jpg?v=40';return;}
   const slow=setTimeout(()=>$('wait').classList.add('on'),180);
   try{
     const[f,b,n,s]=await Promise.all(files(q).map(x=>fetchTex(...x)));if(mine!==ticket)return;
@@ -196,7 +196,7 @@ for(const n of['gesturestart','gesturechange'])document.addEventListener(n,e=>e.
 const flip=()=>{used();const side=isBack();turnTo=Math.round(turnTo/Math.PI)*Math.PI+Math.PI;if(!side!==isBack())turnTo+=Math.PI;zoomTo=1;panXTo=panYTo=0;tiltTo=.03;label();};
 $('flip').onclick=flip;$('prev').onclick=()=>show(now-1);$('next').onclick=()=>show(now+1);
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(now+1);else if(e.key==='ArrowLeft')show(now-1);else if(e.key==='f'||e.key==='F')flip();});
-QUILTS.forEach((q,i)=>{const b=document.createElement('button'),m=new Image();m.src='img/t'+q.id+'.jpg?v=39';m.alt='';b.append(m);b.setAttribute('aria-label',q.name);b.onclick=()=>show(i);$('tray').append(b);});
+QUILTS.forEach((q,i)=>{const b=document.createElement('button'),m=new Image();m.src='img/t'+q.id+'.jpg?v=40';m.alt='';b.append(m);b.setAttribute('aria-label',q.name);b.onclick=()=>show(i);$('tray').append(b);});
 
 /* ---------- every frame ---------- */
 let last=performance.now(),before=turn;
