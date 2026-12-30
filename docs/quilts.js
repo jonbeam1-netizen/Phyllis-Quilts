@@ -45,14 +45,6 @@ export default [
   "each": 0.36
  },
  {
-  "id": "01",
-  "name": "Red and Aqua Stars",
-  "w": 2036,
-  "h": 2036,
-  "inch": 104,
-  "bind": "#f4c4ba"
- },
- {
   "id": "04",
   "name": "Rose Patchwork",
   "w": 1736,
@@ -85,6 +77,14 @@ export default [
   "h": 2034,
   "inch": 96,
   "bind": "#faccd8"
+ },
+ {
+  "id": "01",
+  "name": "Red and Aqua Stars",
+  "w": 2036,
+  "h": 2036,
+  "inch": 80,
+  "bind": "#f4c4ba"
  },
  {
   "id": "07",
