@@ -1,8 +1,8 @@
 # Phyllis Quilts: hand-off
 
 **Status**
-- Version: 38 (2026-12-29), live at https://jonbeam1-netizen.github.io/Phyllis-Quilts/ , 26 quilts
-- Last change: Rose Garden hangs tall (item 44), phone view 20% closer (item 20), sizes from Phyllis for nearly every quilt (items 21 to 43), Navy and Gold Stars with its real borders, gold edge and back (item 32)
+- Version: 39 (2026-12-29), live at https://jonbeam1-netizen.github.io/Phyllis-Quilts/ , 26 quilts
+- Last change: room things at 65% with a finer wall, phone room arranged like the PC, quilts hang lower on phones, room no longer jumps (items 46, 48, 49)
 - Next: whatever is open below
 - Waiting on Jon: sizes of Christmas Trees, Peppermint Trees and Christmas Stars if one looks wrong (still by eye; Jon: her other sizes are ballpark too), what "Just 3" meant (item 36), real names, a shorter link (yes or no)
 
@@ -55,10 +55,10 @@ New pictures (`new pics`, 2026-12-29), all to be redrawn for the site. Jon said 
 43. Santa: 105 x 105 in is right (Phyllis first said 95, then confirmed 105).
 44. Rose Garden: Jon: flip it. Turned a quarter turn, now 60 wide x 70 tall (`n==12` in `tools/finish.py`). Done, version 38, published.
 45. Phone view: Jon looked at version 37 and keeps it: real sizes compared to each other, no zooming in per quilt. Settled.
-46. Jon: the room jumps on the phone, only at Blue and Green Diamonds. Cause: the longest name wrapped onto two lines in the phone's wider font, the bar got taller and the view was set again for every quilt. Now names always stay on one line (smaller if needed) and the view is only set again when the screen changes size. Done, version 39, NOT published yet. (Dragging up or down still tips the view and the next quilt levels it again; Jon did not ask to change that.)
+46. Jon: the room jumps on the phone, only at Blue and Green Diamonds. Cause: the longest name wrapped onto two lines in the phone's wider font, the bar got taller and the view was set again for every quilt. Now names always stay on one line (smaller if needed) and the view is only set again when the screen changes size. Done, version 39, published. (Dragging up or down still tips the view and the next quilt levels it again; Jon did not ask to change that.)
 47. Jon asked about hanging the quilts more in the middle on phones, then: never mind.
-48. Jon: the furniture, the wall and the rest dwarf the quilts and make them look small. Furniture is at real sizes (desk 29 in high, ironing board 36, chair 40), but the bumps in the wall paint are far too coarse (over an inch). Sent three pictures (`build/progress/room-A..C.jpg`): A now, B room things at 80% and a finer wall, C at 65% and a finer wall. Trial code: `build/room-size-trial.patch`. DONE in version 39, NOT published yet: everything in the room at 65% and a finer wall. Jon said yes to the PC arrangement (ironing board, pictures and sign left; window above the desk right), so phones and tablets now use the same one.
-49. Jon: on the phone the quilts hang too high, even Santa; centre them better (this reopens 47). DONE in version 39, NOT published yet: `low=.2` in `fit()` hangs all of them about 10 in lower on phones; rod height is still the same for every quilt. The biggest quilts cover part of the wall things; that is their real size.
+48. Jon: the furniture, the wall and the rest dwarf the quilts and make them look small. Furniture is at real sizes (desk 29 in high, ironing board 36, chair 40), but the bumps in the wall paint are far too coarse (over an inch). Sent three pictures (`build/progress/room-A..C.jpg`): A now, B room things at 80% and a finer wall, C at 65% and a finer wall. Trial code: `build/room-size-trial.patch`. DONE in version 39, published: everything in the room at 65% and a finer wall. Jon said yes to the PC arrangement (ironing board, pictures and sign left; window above the desk right), so phones and tablets now use the same one.
+49. Jon: on the phone the quilts hang too high, even Santa; centre them better (this reopens 47). DONE in version 39, published: `low=.2` in `fit()` hangs all of them about 10 in lower on phones; rod height is still the same for every quilt. The biggest quilts cover part of the wall things; that is their real size.
 
 Items 4 to 14 and 16 to 18 are built and published (Jon: "Publish it", 2026-12-29). Made up in the new quilts: hidden or blurry parts, all backs except the plain dark blue one of Blue Around the World, the finished edges of Twisting Ribbons and Turquoise Stars, and the little border pictures of Christmas Stars.
 
