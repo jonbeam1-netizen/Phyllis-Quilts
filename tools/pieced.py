@@ -44,7 +44,7 @@ def navy():
 # <XY_Z: two blocks wide, X and Y above a long Z.  <Z_XY: long Z above X and Y.  ^X,Y|Z / ^Z|X,Y: two blocks tall with a long Z right / left.
 ROSE=['^B,R|C T S B ^F,E|S E *','. T <T_PF . . R T/S','<TF_R . S ^T|E,R <TS_F . C','P E * . B T P','^C,E|F T B F ^E,T|T C E','. R <C_SB . . B R/S','<TB_E . R ^T|F,B <CT_P . C','F T C . R F *','S|P * F P ^E,B|T T R','C B B/T C . R F/B']
 def rose():
-    nx,ny,s,b=11,13,1.,7.;p=b+s;t=Top(nx*p+s,ny*p+s,4);t.box(0,0,t.w,t.h,'sash');G=[[None]*nx for _ in range(ny)]
+    nx,ny,s,b=10,13,1.,7.;p=b+s;t=Top(nx*p+s,ny*p+s,4);t.box(0,0,t.w,t.h,'sash');G=[[None]*nx for _ in range(ny)]
     for j,row in enumerate(ROSE):
         for i,c in enumerate(row.split()): G[j+1][i+2]=c
     R=np.random.default_rng(12);F=list('BTSCRPEFT');last=[]

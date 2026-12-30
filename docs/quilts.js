@@ -45,23 +45,6 @@ export default [
   "each": 0.36
  },
  {
-  "id": "12",
-  "name": "Rose Garden",
-  "w": 2034,
-  "h": 1741,
-  "inch": 92,
-  "bind": "#4a2250"
- },
- {
-  "id": "22",
-  "name": "Peach Roses",
-  "w": 1715,
-  "h": 2000,
-  "inch": 92,
-  "strip": "e22.jpg",
-  "each": 0.51
- },
- {
   "id": "09",
   "name": "Raspberry",
   "w": 1569,
@@ -72,7 +55,7 @@ export default [
  {
   "id": "04",
   "name": "Rose Patchwork",
-  "w": 1736,
+  "w": 1580,
   "h": 2048,
   "inch": 90,
   "strip": "e04.jpg",
@@ -85,6 +68,23 @@ export default [
   "h": 2036,
   "inch": 80,
   "bind": "#f4c4ba"
+ },
+ {
+  "id": "12",
+  "name": "Rose Garden",
+  "w": 2034,
+  "h": 1741,
+  "inch": 70,
+  "bind": "#4a2250"
+ },
+ {
+  "id": "22",
+  "name": "Peach Roses",
+  "w": 1715,
+  "h": 2000,
+  "inch": 70,
+  "strip": "e22.jpg",
+  "each": 0.51
  },
  {
   "id": "07",
