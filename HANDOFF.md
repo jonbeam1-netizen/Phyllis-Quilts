@@ -55,6 +55,8 @@ New pictures (`new pics`, 2026-12-29), all to be redrawn for the site. Jon said 
 43. Santa: 105 x 105 in is right (Phyllis first said 95, then confirmed 105).
 44. Rose Garden: Jon: flip it. Turned a quarter turn, now 60 wide x 70 tall (`n==12` in `tools/finish.py`). Done, version 38, published.
 45. Phone view: Jon looked at version 37 and keeps it: real sizes compared to each other, no zooming in per quilt. Settled.
+46. Jon: the room jumps on the phone, only at Blue and Green Diamonds. Cause: the longest name wrapped onto two lines in the phone's wider font, the bar got taller and the view was set again for every quilt. Now names always stay on one line (smaller if needed) and the view is only set again when the screen changes size. Done, version 39, NOT published yet. (Dragging up or down still tips the view and the next quilt levels it again; Jon did not ask to change that.)
+47. Jon asked about hanging the quilts more in the middle on phones, then: never mind.
 
 Items 4 to 14 and 16 to 18 are built and published (Jon: "Publish it", 2026-12-29). Made up in the new quilts: hidden or blurry parts, all backs except the plain dark blue one of Blue Around the World, the finished edges of Twisting Ribbons and Turquoise Stars, and the little border pictures of Christmas Stars.
 
