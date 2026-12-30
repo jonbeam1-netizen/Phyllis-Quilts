@@ -130,12 +130,12 @@ export default [
   "each": 0.34600000000000003
  },
  {
-  "id": "10",
-  "name": "Little Cowboy",
-  "w": 2048,
-  "h": 2048,
-  "inch": 60,
-  "bind": "#18181c"
+  "id": "05",
+  "name": "Autumn Blocks",
+  "w": 1745,
+  "h": 2034,
+  "inch": 59,
+  "bind": "#ece4ce"
  },
  {
   "id": "13",
@@ -147,12 +147,12 @@ export default [
   "each": 0.41
  },
  {
-  "id": "05",
-  "name": "Autumn Blocks",
-  "w": 1745,
-  "h": 2034,
-  "inch": 59,
-  "bind": "#ece4ce"
+  "id": "10",
+  "name": "Little Cowboy",
+  "w": 2048,
+  "h": 2048,
+  "inch": 50,
+  "bind": "#18181c"
  },
  {
   "id": "21",
