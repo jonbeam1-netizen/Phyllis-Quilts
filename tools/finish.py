@@ -12,6 +12,7 @@ def make(n):
     if n==8: a,e=a
     else:
         e=pieced.SEAMS;p=(a.shape[0]-e.shape[0])//2,(a.shape[1]-e.shape[1])//2;e=np.pad(e,((p[0],a.shape[0]-e.shape[0]-p[0]),(p[1],a.shape[1]-e.shape[1]-p[1])))
+    if n==12: a,e=np.rot90(a),np.rot90(e)                                # Rose Garden hangs upright (Jon); her photo shows it sideways
     im=Image.fromarray(a.clip(0,255).astype('uint8'));s=LONG/max(im.size);size=(round(im.width*s),round(im.height*s)) if s<1 else im.size
     im.resize(size,Image.LANCZOS).save(f'{ROOT}/build/flat{n:02d}.png');Image.fromarray((e*255).astype('uint8')).save(f'{ROOT}/build/seam{n:02d}.png');return n,size
 if __name__=='__main__':

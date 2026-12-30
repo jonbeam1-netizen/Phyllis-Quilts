@@ -64,8 +64,8 @@ export default [
  {
   "id": "12",
   "name": "Rose Garden",
-  "w": 2034,
-  "h": 1741,
+  "w": 1741,
+  "h": 2034,
   "inch": 70,
   "bind": "#4a2250"
  },
