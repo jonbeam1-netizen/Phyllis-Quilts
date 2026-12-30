@@ -192,7 +192,7 @@ export default [
   "name": "Santa",
   "w": 2000,
   "h": 2000,
-  "inch": 95,
+  "inch": 105,
   "strip": "e25.jpg",
   "each": 8.4
  },
