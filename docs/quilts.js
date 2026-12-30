@@ -31,7 +31,7 @@ export default [
   "name": "Twisting Ribbons",
   "w": 1560,
   "h": 2048,
-  "inch": 99.85,
+  "inch": 90,
   "strip": "e18.jpg",
   "each": 0.512
  },

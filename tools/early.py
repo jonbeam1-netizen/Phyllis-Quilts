@@ -533,6 +533,6 @@ def strip(name,y=100,h=38,n=1): return lambda:(.512,Image.fromarray(tex(name)).r
 INFO={
  16:dict(name='Four Patch Diamonds',inch=80,make=fourpatch,cloth=((250,208,186),(246,196,172),.7),back=back16,strip=strip('a_bind')),
  17:dict(name='Blue Around the World',inch=26*4.5/2**.5+1.6,make=world,cloth=((38,45,78),(33,39,69),.3),back=back17,strip=strip('a_bd17')),
- 18:dict(name='Twisting Ribbons',inch=14.5*6.5+5.6,make=ribbons,cloth=((96,28,72),(118,40,92),.6),back=back18,strip=strip('a_plumL')),
+ 18:dict(name='Twisting Ribbons',inch=90,make=ribbons,cloth=((96,28,72),(118,40,92),.6),back=back18,strip=strip('a_plumL')),
  19:dict(name='Christmas Stars',inch=86,make=spinstars,cloth=((32,84,54),(24,68,44),.7),back=back19,strip=strip('a_xG')),
 }

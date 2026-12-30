@@ -11,7 +11,7 @@ LIST=[(8,'Wedding Ring',[22,24,26]),(12,'Rose Garden',[74,34,80]),(4,'Rose Patch
  (15,'Fruit Stand',[66,20,56]),(2,'Blue and Green Diamonds',[196,218,232]),(11,'Christmas Trees',[24,84,52]),(13,'Cowboy Boot',None),(7,'Navy and Gold Stars',[30,28,72]),(5,'Autumn Blocks',[236,228,206]),
  (9,'Raspberry',[250,204,216]),(3,'Blue and Orange Stars',[92,136,214]),(0,'Black and White Steps',None),(14,'Hearts',[112,34,92])]
 # longest side in inches, judged by eye; Jon decides. Measuring against the 6 foot fence gave sizes that Jon found far too small.
-# Put real ones here when known. From Phyllis: 8 is 100 x 100 (101 here, the scallops draw in a little), 16 is 80 x 80, 17 at least 80 x 80, 0 around 50 x 60
+# Put real ones here when known. From Phyllis: 8 is 100 x 100 (101 here, the scallops draw in a little), 16 is 80 x 80, 17 at least 80 x 80, 0 around 50 x 60, 18 around 70 x 90 (queen)
 INCH={8:101,12:92,4:108,6:86,10:60,1:104,15:66,2:88,11:102,13:92,7:106,5:94,9:96,3:92,0:61,14:70}
 NEW=more.info();LIST+=[(n,q['name'],q.get('bind')) for n,q in NEW.items()];INCH.update({n:q['inch'] for n,q in NEW.items()})
 # order on the page (Jon): her first two quilts, then the same colours and styles together with the bigger quilts first, Christmas last
